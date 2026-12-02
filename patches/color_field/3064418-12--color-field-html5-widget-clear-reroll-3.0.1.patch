@@ -1,0 +1,144 @@
+diff --git a/color_field.libraries.yml b/color_field.libraries.yml
+index a9ed276..10c9c9b 100644
+--- a/color_field.libraries.yml
++++ b/color_field.libraries.yml
+@@ -53,6 +53,16 @@ color-field-widget-grid:
+     - core/drupalSettings
+     - core/once
+ 
++color-field-widget-html5:
++  js:
++    js/color_field_widget_html5.jquery.js: {}
++  css:
++    component:
++      css/color_field_widget_html5.css: {}
++  dependencies:
++    - core/jquery
++    - core/drupalSettings
++
+ color-field-formatter-swatch:
+   css:
+     component:
+diff --git a/css/color_field_widget_html5.css b/css/color_field_widget_html5.css
+new file mode 100644
+index 0000000..c5e8a94
+--- /dev/null
++++ b/css/color_field_widget_html5.css
+@@ -0,0 +1,27 @@
++.field--widget-color-field-widget-html5 .js-form-item {
++  margin-bottom: .25rem;
++}
++
++.field--widget-color-field-widget-html5 input[name$='[color]'] {
++  width: 48px;
++  height: 48px;
++  padding: 0;
++}
++
++.field--widget-color-field-widget-html5 .js-color-field-widget-html5__clear {
++  font-size: .8rem;
++  text-decoration: none;
++}
++
++.field--widget-color-field-widget-html5 .js-color-field-widget-html5__clear:hover,
++.field--widget-color-field-widget-html5 .js-color-field-widget-html5__clear:active {
++  text-decoration: none;
++}
++
++.field--widget-color-field-widget-html5 .form-item[class*=-opacity] {
++  display: none;
++}
++
++.field--widget-color-field-widget-html5 input[name$='[opacity]'] {
++  max-width: 6rem;
++}
+\ No newline at end of file
+diff --git a/js/color_field_widget_html5.jquery.js b/js/color_field_widget_html5.jquery.js
+new file mode 100644
+index 0000000..8415aa5
+--- /dev/null
++++ b/js/color_field_widget_html5.jquery.js
+@@ -0,0 +1,65 @@
++/**
++ * @file
++ * Javascript for HTML5 Color Field.
++ */
++
++(function ($, Drupal) {
++
++  'use strict';
++
++  /**
++   * Enables clear action on HTML5 color elements, as it's not natively supported.
++   *
++   * @type {Drupal~behavior}
++   *
++   * @prop {Drupal~behaviorAttach} attach
++   *   Attaches a clear handler to button after color input element.
++   */
++  Drupal.behaviors.color_field_html5 = {
++    attach: function (context, settings) {
++      $('.field--widget-color-field-widget-html5', context).each(function () {
++        var container = $(this);
++        var color = container.find('input[name$="[color]"]');
++        var opacity = container.find('input[name$="[opacity]"]');
++        var clearLink = container.find('.js-color-field-widget-html5__clear');
++        var activating = false;
++
++        // if field is clicked, change to color input and activate picker
++        color.on('click', function () {
++          if ($(this).attr('type') != 'color' && !activating) {
++            activating = true;
++            $(this).attr('type', 'color');
++            opacity.parent().show();
++
++            setTimeout(function () {
++              $(this).click();
++              activating = false;
++            });
++
++            return false;
++          }
++        });
++
++        // if clear clicked, clear value and set to text input
++        var clear = function () {
++          var currentColor = $(this).siblings('div').find('input[name$="[color]"]')
++          currentColor.attr("type", "text");
++          currentColor.val("");
++          opacity.parent().hide();
++          return false;
++        };
++        clearLink.on('click', clear);
++
++        // init widget depending on value
++        color.each(function () {
++          if (!$(this).val()) clear();
++          else {
++            $(this).attr("type", "color");
++            opacity.parent().show();
++          }
++        });
++      });
++    }
++  };
++
++})(jQuery, Drupal);
+\ No newline at end of file
+diff --git a/src/Plugin/Field/FieldWidget/ColorFieldWidgetHTML5.php b/src/Plugin/Field/FieldWidget/ColorFieldWidgetHTML5.php
+index c701cf8..d0836b2 100644
+--- a/src/Plugin/Field/FieldWidget/ColorFieldWidgetHTML5.php
++++ b/src/Plugin/Field/FieldWidget/ColorFieldWidgetHTML5.php
+@@ -108,7 +108,11 @@ class ColorFieldWidgetHTML5 extends ColorFieldWidgetBase {
+    */
+   public function formElement(FieldItemListInterface $items, $delta, array $element, array &$form, FormStateInterface $form_state): array {
+     $element = parent::formElement($items, $delta, $element, $form, $form_state);
+-    $element['color']['#type'] = 'color';
++    $element['#attached']['library'][] = 'color_field/color-field-widget-html5';
++    $element['clear'] = [
++      '#markup' => '<a href="#" class="js-color-field-widget-html5__clear button button--small button button--extrasmall">' . $this->t('Clear')->render() . '</a>',
++      '#weight' => 3,
++    ];
+ 
+     return $element;
+   }

@@ -1,0 +1,13 @@
+diff --git a/src/FontColorsManager.php b/src/FontColorsManager.php
+index f6ec40c..e6e6e9d 100644
+--- a/src/FontColorsManager.php
++++ b/src/FontColorsManager.php
+@@ -136,6 +136,8 @@ class FontColorsManager extends CKEditor5PluginDefault implements CKEditor5Plugi
+ 
+     public function getValidColors($colors): array
+     {
++        if (empty($colors)) return [];
++
+         return array_filter($colors, function ($clr) {
+             return preg_match('/^#(?:[0-9a-f]{3}){1,2}$/i', $clr['color']);
+         });
