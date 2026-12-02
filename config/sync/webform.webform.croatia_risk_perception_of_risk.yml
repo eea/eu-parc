@@ -28,7 +28,7 @@ elements: |-
     '#title': '1. odjeljak: Radno iskustvo'
     county:
       '#type': textfield
-      '#title': '1. Your country of residence:'
+      '#title': '1.1 Vaša država prebivališta:'
       '#size': 1
       '#required': true
     age:

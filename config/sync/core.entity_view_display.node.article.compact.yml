@@ -34,15 +34,6 @@ targetEntityType: node
 bundle: article
 mode: compact
 content:
-  field_paragraphs:
-    type: entity_reference_revisions_entity_view
-    label: hidden
-    settings:
-      view_mode: default
-      link: ''
-    third_party_settings: {  }
-    weight: 2
-    region: content
   field_image:
     type: image_caption
     label: hidden
@@ -53,6 +44,15 @@ content:
         attribute: lazy
     third_party_settings: {  }
     weight: 0
+    region: content
+  field_paragraphs:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 2
     region: content
   field_tags:
     type: entity_reference_entity_view
@@ -68,8 +68,8 @@ hidden:
   body: true
   comment: true
   field_metatags: true
-  field_slideshow_items: true
   field_seo_keyword: true
+  field_slideshow_items: true
   field_survey: true
   field_svg_hover: true
   links: true

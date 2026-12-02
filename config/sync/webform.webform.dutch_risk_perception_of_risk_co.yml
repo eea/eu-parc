@@ -28,18 +28,18 @@ elements: |-
     '#title': "1.\tSegment: beroepsachtergrond"
     county:
       '#type': textfield
-      '#title': 'Uw woonland:'
+      '#title': '1.1 Uw woonland:'
       '#size': 1
       '#required': true
     age:
       '#type': number
-      '#title': 'Uw huidige leeftijd:'
+      '#title': '1.2 Uw huidige leeftijd:'
       '#required': true
       '#min': 16
       '#max': 99
     in_which_sector_are_you_working_other:
       '#type': webform_checkboxes_other
-      '#title': "1.1.\tIn welke sector werkt u?"
+      '#title': "1.3\tIn welke sector werkt u?"
       '#multiple': 2
       '#options':
         Overheidsinstantie: Overheidsinstantie
@@ -52,7 +52,7 @@ elements: |-
       '#required': true
     the_chemical_hazards_risks_that_you_are_communicating_are_relate:
       '#type': webform_checkboxes_other
-      '#title': "1.2.\tDe chemische gevaren/risico’s waarover u communiceert, hebben betrekking op: (kies alle antwoorden die van toepassing zijn)"
+      '#title': "1.4\tDe chemische gevaren/risico’s waarover u communiceert, hebben betrekking op: (kies alle antwoorden die van toepassing zijn)"
       '#options':
         'Voedsel (voedselveiligheid)': 'Voedsel (voedselveiligheid)'
         'Milieu (bodem, lucht, water enz.)': 'Milieu (bodem, lucht, water enz.)'
@@ -63,7 +63,7 @@ elements: |-
       '#required': true
     6_how_many_years_of_experience_do_you_have_in_risk_communication:
       '#type': radios
-      '#title': "1.3.\tHoeveel jaar ervaring hebt u op het gebied van risicocommunicatie?"
+      '#title': "1.5\tHoeveel jaar ervaring hebt u op het gebied van risicocommunicatie?"
       '#options':
         'Minder dan 2 jaar': 'Minder dan 2 jaar'
         '2 tot 5 jaar': '2 tot 5 jaar'
@@ -73,7 +73,7 @@ elements: |-
       '#required': true
     7_how_often_do_you_practice_risk_communication:
       '#type': radios
-      '#title': "1.4.\tHoe vaak doet u aan risicocommunicatie?"
+      '#title': "1.6\tHoe vaak doet u aan risicocommunicatie?"
       '#options':
         'Dagelijks/ wekelijks': 'Dagelijks/ wekelijks'
         Maandelijks: Maandelijks
@@ -83,7 +83,7 @@ elements: |-
       '#required': true
     8_who_is_the_main_audience_that_you_address_your_communication_t:
       '#type': webform_radios_other
-      '#title': "1.5.\tTot wie is uw communicatie hoofdzakelijk gericht?"
+      '#title': "1.7\tTot wie is uw communicatie hoofdzakelijk gericht?"
       '#options':
         'Algemeen publiek': 'Algemeen publiek'
       '#other__option_label': 'Specifiek publiek'
@@ -91,7 +91,7 @@ elements: |-
       '#required': true
     9_what_is_your_scientific_discipline_choose_all_that_apply:
       '#type': webform_checkboxes_other
-      '#title': "1.6.\tWat is uw wetenschappelijk vakgebied? (kies alle antwoorden die van toepassing zijn)"
+      '#title': "1.8\tWat is uw wetenschappelijk vakgebied? (kies alle antwoorden die van toepassing zijn)"
       '#multiple': 2
       '#options':
         'Chemisch ingenieur/chemicus/toxicoloog': 'Chemisch ingenieur/chemicus/toxicoloog'
@@ -105,7 +105,7 @@ elements: |-
       '#required': true
     9_how_often_do_you_receive_communication_training_e_g_training_b:
       '#type': radios
-      '#title': "1.7.\tHoe vaak volgt u communicatieopleidingen (bijv. opleidingen gegeven door communicatiedeskundigen, bezoeken aan andere communicatieafdelingen, bijwonen van seminars/webinars/cursussen enz.)?"
+      '#title': "1.9\tHoe vaak volgt u communicatieopleidingen (bijv. opleidingen gegeven door communicatiedeskundigen, bezoeken aan andere communicatieafdelingen, bijwonen van seminars/webinars/cursussen enz.)?"
       '#options':
         Nooit: Nooit
         'Af en toe (bijv. om de 2-5 jaar)': 'Af en toe (bijv. om de 2-5 jaar)'
@@ -113,7 +113,7 @@ elements: |-
       '#required': true
     11_how_satisfied_were_you_with_the_communication_training_provid:
       '#type': radios
-      '#title': "1.8.\tHoe tevreden was u over de communicatieopleiding die u hebt gevolgd?"
+      '#title': "1.10\tHoe tevreden was u over de communicatieopleiding die u hebt gevolgd?"
       '#options':
         'Helemaal niet tevreden': 'Helemaal niet tevreden'
         'Enigszins tevreden': 'Enigszins tevreden'
@@ -127,7 +127,7 @@ elements: |-
             '!value': Nooit
     12_do_you_believe_that_communication_training_is_necessary_for_y:
       '#type': radios
-      '#title': "1.9.\tBent u van mening dat communicatieopleiding noodzakelijk is voor uw huidige functie?"
+      '#title': "1.11\tBent u van mening dat communicatieopleiding noodzakelijk is voor uw huidige functie?"
       '#options':
         Ja: Ja
         Nee: Nee
@@ -167,7 +167,7 @@ elements: |-
             value: Ja
     14_do_you_evaluate_each_time_whether_the_chemical_hazard_risk_yo:
       '#type': radios
-      '#title': "2.4.\tBeoordeelt u telkens of het chemische gevaar/risico waarover u communiceert, invloed/effect heeft of niet? (Reactie van het publiek?)"
+      '#title': "2.4.\tBeoordeelt u elke keer of de communicatie over een chemisch gevaar/ risico invloed of effect heeft op het publiek, bijvoorbeeld door de reactie van het publiek te peilen?"
       '#options':
         Ja: Ja
         Nee: Nee
@@ -187,7 +187,7 @@ elements: |-
         'Geen enkele invloed': 'Geen enkele invloed'
         'Enige invloed ': 'Enige invloed '
         'Redelijke invloed': 'Redelijke invloed'
-        'Aanzienlijke invloed[M': 'Aanzienlijke invloed[M'
+        'Aanzienlijke invloed': 'Aanzienlijke invloed'
         'Grote invloed': 'Grote invloed'
       '#required': true
     in_regard_to_the_previous_question_on_what_do_you_base_your_answ:
