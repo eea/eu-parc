@@ -1,0 +1,798 @@
+diff --git a/facets.module b/facets.module
+--- a/facets.module	(revision 8c7dca93bd08910f84c41f36bff1a81b011a1723)
++++ b/facets.module	(date 1756335213063)
+@@ -125,20 +125,27 @@
+ /**
+  * Implements hook_preprocess_block().
+  *
+- * Adds a class for the widget to the facet block to allow for more specific
+- * styling.
++ * Adds some classes for hiding empty blocks, working ajax, and more.
+  */
+ function facets_preprocess_block(&$variables) {
+   if ($variables['configuration']['provider'] == 'facets') {
+     // Hide the block if it's empty.
+-    if (!empty($variables['elements']['content'][0]['#attributes']['class']) && in_array('facet-hidden', $variables['elements']['content'][0]['#attributes']['class'])) {
+-      // Add the Drupal class for hiding this for everyone, including screen
+-      // readers. See hidden.module.css in the core system module.
+-      $variables['attributes']['class'][] = 'hidden';
++    if (!empty($variables['content']['facet_block']['#attributes'])) {
++      $attributes = $variables['content']['facet_block']['#attributes'];
++      if (isset($attributes['class'])) {
++        if (in_array('hidden', $attributes['class'])) {
++          // Add the Drupal class for hiding this for everyone, including screen
++          // readers. See hidden.module.css in the core system module.
++          $variables['attributes']['class'][] = 'hidden';
++        }
++      }
+     }
++
+     if (!empty($variables['derivative_plugin_id'])) {
+       $facet = Facet::load($variables['derivative_plugin_id']);
+       $variables['attributes']['class'][] = 'block-facet--' . Html::cleanCssIdentifier($facet->getWidget()['type']);
++      // For use ajax.
++      $variables['attributes']['data-drupal-block-facet-id'] = $facet->id();
+     }
+   }
+ }
+diff --git a/js/facets-views-ajax.js b/js/facets-views-ajax.js
+--- a/js/facets-views-ajax.js	(revision 8c7dca93bd08910f84c41f36bff1a81b011a1723)
++++ b/js/facets-views-ajax.js	(date 1756335499028)
+@@ -26,9 +26,11 @@
+           $.each(settings.views.ajaxViews, function (domId, viewSettings) {
+             // Check if we have facet for this view.
+             if (facetSettings.view_id == viewSettings.view_name && facetSettings.current_display_id == viewSettings.view_display_id) {
+-              view = $('.js-view-dom-id-' + viewSettings.view_dom_id);
+-              current_dom_id = viewSettings.view_dom_id;
+-              view_path = facetSettings.ajax_path;
++              if ($('.js-view-dom-id-' + viewSettings.view_dom_id).length > 0) {
++                view = $('.js-view-dom-id-' + viewSettings.view_dom_id);
++                current_dom_id = viewSettings.view_dom_id;
++                view_path = facetSettings.ajax_path;
++              }
+             }
+           });
+         }
+@@ -37,22 +39,80 @@
+           return;
+         }
+ 
+-        // Update view on summary block click.
+-        if (updateFacetsSummaryBlock() && (facetId === 'facets_summary_ajax')) {
+-          $(once(facetId, '[data-drupal-facets-summary-id=' + facetSettings.facets_summary_id + '] ul li')).click(function (e) {
+-            e.preventDefault();
+-            var facetLink = $(this).find('a');
+-            updateFacetsView(facetLink.attr('href'), current_dom_id, view_path);
+-          });
++        // Update view on range slider stop event.
++        if (typeof settings.facets !== "undefined" && settings.facets.sliders && settings.facets.sliders[facetId]) {
++          settings.facets.sliders[facetId].stop = function (e, ui) {
++            const sliderSettings = settings.facets.sliders[facetId];
++            var href = sliderSettings.url.replace('__range_slider_min__', Math.round(ui.values[0])).replace('__range_slider_max__', Math.round(ui.values[1]));
++
++            // Update facet query params on the request.
++            var currentHref = window.location.href;
++            var currentQueryParams = Drupal.Views.parseQueryString(currentHref);
++            var newQueryParams = Drupal.Views.parseQueryString(href);
++
++            var queryParams = {};
++            var facetPositions = [];
++            var fCount = 0;
++            var value = '';
++            var facetKey = '';
++            for (var paramName in currentQueryParams) {
++              if (paramName.substr(0, 1) === 'f') {
++                value = currentQueryParams[paramName];
++                // Store the facet position so we can override it later.
++                facetKey = value.substr(0, value.indexOf(':'));
++                facetPositions[facetKey] = fCount;
++                queryParams['f[' + fCount + ']'] = value;
++                fCount++;
++              }
++              else {
++                queryParams[paramName] = currentQueryParams[paramName];
++              }
++            }
++
++            var paramKey = '';
++            for (let paramName in newQueryParams) {
++              if (paramName.substr(0, 1) === 'f') {
++                value = newQueryParams[paramName];
++                // Replace.
++                facetKey = value.substr(0, value.indexOf(':'));
++                if (typeof facetPositions[facetKey] !== 'undefined') {
++                  paramKey = 'f[' + facetPositions[facetKey] + ']';
++                }
++                else {
++                  paramKey = 'f[' + fCount + ']';
++                  fCount++;
++                }
++                queryParams[paramKey] = newQueryParams[paramName];
++              }
++              else {
++                queryParams[paramName] = newQueryParams[paramName];
++              }
++            }
++
++            href = settings.path.baseUrl + Drupal.Views.getPath(href) + '?' + $.param(queryParams);
++
++            updateFacetsView(href, current_dom_id, view_path);
++          };
++        }
++        else if (facetId == 'facets_summary_ajax_summary' || facetId == 'facets_summary_ajax_summary_count') {
++          if (updateFacetsSummaryBlock()) {
++            $(once('data-drupal-facets-summary-id', '[data-drupal-facets-summary-id=' + facetSettings.facets_summary_id + ']')).children('ul').children('li').click(function (e) {
++              e.preventDefault();
++              var facetLink = $(this).find('a');
++              updateFacetsView(facetLink.attr('href'), current_dom_id, view_path);
++            });
++          }
+         }
+         // Update view on facet item click.
+         else {
+-          $('[data-drupal-facet-id=' + facetId + ']').each(function (index, facet_item) {
++          $('[data-drupal-facet-id |= ' + facetId + ']').each(function (index, facet_item) {
+             if ($(facet_item).hasClass('js-facets-widget')) {
+               $(facet_item).unbind('facets_filter.facets');
+               $(facet_item).on('facets_filter.facets', function (event, url) {
+                 $('.js-facets-widget').trigger('facets_filtering');
+-
++                if (typeof url["0"]["href"] !== 'undefined') {
++                  url = url["0"]["href"];
++                }
+                 updateFacetsView(url, current_dom_id, view_path);
+               });
+             }
+@@ -64,11 +124,7 @@
+   };
+ 
+   // Helper function to update views output & Ajax facets.
+-  var updateFacetsView = function (href, current_dom_id, view_path) {
+-    // Update url.
+-    window.historyInitiated = true;
+-    window.history.pushState(null, document.title, href);
+-    
++  var updateFacetsView = function (href, current_dom_id, view_path, pushstate = true) {
+     // Refresh view.
+     var views_parameters = Drupal.Views.parseQueryString(href);
+     var views_arguments = Drupal.Views.parseViewArgs(href, 'search');
+@@ -86,13 +142,39 @@
+ 
+     Drupal.ajax(views_ajax_settings).execute();
+ 
+-    // ToDo: Update views+facets with ajax on history back.
+-    // For now we will reload the full page.
+-    window.addEventListener("popstate", function (e) {
+-      if (window.historyInitiated) {
+-        window.location.reload();
+-      }
+-    });
++    if (pushstate) {
++      // Update url.
++      window.historyInitiated = true;
++      const url = new URL(href, window.location.origin);
++
++      if (url) {
++        const view_state = {
++          view_href: url.pathname,
++          current_dom_id: current_dom_id,
++          view_path: view_path
++        };
++        // replace the current history state so that it is available on popstate when clicking back after first
++        window.history.replaceState(view_state, document.title);
++        window.history.pushState(view_state, document.title, window.location.origin + url.pathname + url.search);
++
++      }
++
++      if (once('facetsViewsAjaxPopstate', 'body').length) {
++        $(document).each( function() {
++          window.addEventListener("popstate", function (e) {
++            if (window.historyInitiated) {
++              if (e.state) {
++                updateFacetsView(e.state.view_href + this.window.location.search, e.state.current_dom_id, e.state.view_path, false);
++              }
++              else {
++                // if the current history "page" doesn't have a state just reload
++                window.location.reload();
++              }
++            }
++          });
++        });
++      }
++    }
+ 
+     // Refresh facets blocks.
+     updateFacetsBlocks(href);
+@@ -104,7 +186,7 @@
+     var facets_blocks = facetsBlocks();
+ 
+     // Remove All Range Input Form Facet Blocks from being updated.
+-    if(settings.facets && settings.facets.rangeInput) {
++    if (settings.facets && settings.facets.rangeInput) {
+       $.each(settings.facets.rangeInput, function (index, value) {
+         delete facets_blocks[value.facetId];
+       });
+@@ -121,17 +203,17 @@
+ 
+     // Update facets summary block.
+     if (updateFacetsSummaryBlock()) {
+-      var facet_summary_wrapper_id = $('[data-drupal-facets-summary-id=' + settings.facets_views_ajax.facets_summary_ajax.facets_summary_id + ']').attr('id');
+-      var facet_summary_block_id = '';
+-      if (facet_summary_wrapper_id.indexOf('--') !== -1) {
+-        facet_summary_block_id = facet_summary_wrapper_id.substring(0, facet_summary_wrapper_id.indexOf('--')).replace('block-', '');
+-      }
+-      else {
+-        facet_summary_block_id = facet_summary_wrapper_id.replace('block-', '');
+-      }
+       facet_settings.submit.update_summary_block = true;
+-      facet_settings.submit.facet_summary_block_id = facet_summary_block_id;
+-      facet_settings.submit.facet_summary_wrapper_id = settings.facets_views_ajax.facets_summary_ajax.facets_summary_id;
++      facet_settings.submit.facet_summary_plugin_ids = {};
++      let summary_selector = '[data-drupal-facets-summary-id=' + settings.facets_views_ajax.facets_summary_ajax_summary.facets_summary_id + ']';
++      if (settings.facets_views_ajax.facets_summary_ajax_summary_count !== undefined) {
++        summary_selector += ', [data-drupal-facets-summary-id=' + settings.facets_views_ajax.facets_summary_ajax_summary_count.facets_summary_id + ']';
++      }
++      $(summary_selector).each(function (index, summaryWrapper) {
++        let summaryPluginId = $(summaryWrapper).attr('data-drupal-facets-summary-plugin-id');
++        let summaryPluginIdWrapper = $(summaryWrapper).attr('id');
++        facet_settings.submit.facet_summary_plugin_ids[summaryPluginIdWrapper] = summaryPluginId;
++      });
+     }
+ 
+     Drupal.ajax(facet_settings).execute();
+@@ -143,7 +225,7 @@
+     var settings = drupalSettings;
+     var update_summary = false;
+ 
+-    if (settings.facets_views_ajax.facets_summary_ajax) {
++    if (settings.facets_views_ajax.facets_summary_ajax_summary || settings.facets_views_ajax.facets_summary_ajax_summary_count) {
+       update_summary = true;
+     }
+ 
+@@ -162,8 +244,8 @@
+           return v.slice(block_id_start.length, v.length);
+         }
+       }).join();
+-      var block_selector = '#' + $(this).attr('id');
+-      facets_blocks[block_id] = block_selector;
++      var block_selector = $(this).attr('id');
++      facets_blocks[block_selector] = block_id;
+     });
+ 
+     return facets_blocks;
+diff --git a/modules/facets_summary/facets_summary.services.yml b/modules/facets_summary/facets_summary.services.yml
+--- a/modules/facets_summary/facets_summary.services.yml	(revision 8c7dca93bd08910f84c41f36bff1a81b011a1723)
++++ b/modules/facets_summary/facets_summary.services.yml	(date 1756335213021)
+@@ -8,6 +8,8 @@
+       - '@plugin.manager.facets.facet_source'
+       - '@plugin.manager.facets_summary.processor'
+       - '@facets.manager'
++      - '@plugin.manager.facets.url_processor'
++      - '@facets.utility.url_generator'
+   facets_summary.search_api_subscriber:
+     class: Drupal\facets_summary\EventSubscriber\SearchApiSubscriber
+     arguments: ['@entity_type.manager']
+diff --git a/src/Plugin/Block/FacetBlock.php b/src/Plugin/Block/FacetBlock.php
+--- a/src/Plugin/Block/FacetBlock.php	(revision 8c7dca93bd08910f84c41f36bff1a81b011a1723)
++++ b/src/Plugin/Block/FacetBlock.php	(date 1756335213049)
+@@ -2,13 +2,14 @@
+ 
+ namespace Drupal\facets\Plugin\Block;
+ 
++use Drupal\Component\Utility\Html;
+ use Drupal\Core\Access\AccessResult;
+ use Drupal\Core\Block\BlockBase;
+ use Drupal\Core\Cache\Cache;
+ use Drupal\Core\Cache\CacheableMetadata;
+ use Drupal\Core\Entity\EntityStorageInterface;
+-use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
+ use Drupal\Core\Form\FormStateInterface;
++use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
+ use Drupal\Core\Session\AccountInterface;
+ use Drupal\facets\FacetInterface;
+ use Drupal\facets\FacetManager\DefaultFacetManager;
+@@ -39,6 +40,8 @@
+   protected $facetStorage;
+ 
+   /**
++   * The facet entity.
++   *
+    * @var \Drupal\facets\FacetInterface
+    */
+   protected $facet;
+@@ -87,43 +90,63 @@
+ 
+     $facet = $this->getFacet();
+ 
++    $build = [];
++
+     // Let the facet_manager build the facets.
+-    $build = $this->facetManager->build($facet);
++    $facet_build = $this->facetManager->build($facet);
+ 
+-    if (!empty($build)) {
++    if ($facet_build) {
+       CacheableMetadata::createFromObject($this)->applyTo($build);
+ 
+       // Add extra elements from facet source, for example, ajax scripts.
+       // @see Drupal\facets\Plugin\facets\facet_source\SearchApiDisplay
+       /** @var \Drupal\facets\FacetSource\FacetSourcePluginInterface $facet_source */
+       $facet_source = $facet->getFacetSource();
+-      $build += $facet_source->buildFacet();
++      $facet_build += $facet_source->buildFacet();
+ 
+-      // Add contextual links only when we have results.
+-      $build['#contextual_links']['facets_facet'] = [
+-        'route_parameters' => ['facets_facet' => $facet->id()],
++      $build = [
++        '#type' => 'container',
++        '#contextual_links' => [
++          'facets_facet' => [
++            'route_parameters' => ['facets_facet' => $facet->id()],
++          ],
++        ],
++        '#attributes' => [
++          'class' => ['block-facet__wrapper'],
++        ],
++        0 => $facet_build,
+       ];
+ 
+-      if (!empty($build[0]['#attributes']['class']) && in_array('facet-active', $build[0]['#attributes']['class'], TRUE)) {
+-        $build['#attributes']['class'][] = 'facet-active';
+-      }
+-      else {
+-        $build['#attributes']['class'][] = 'facet-inactive';
++      // Add css classes.
++      if (!empty($facet_build[0]['#attributes']['class'])) {
++        $css_classes = $facet_build[0]['#attributes']['class'];
++        // Active/inactive css classes.
++        if (in_array('facet-active', $css_classes)) {
++          $build['#attributes']['class'][] = 'facet-active';
++        }
++        else {
++          $build['#attributes']['class'][] = 'facet-inactive';
++        }
++        // Whether it is necessary to add hide css class.
++        if (in_array('facet-hidden', $css_classes)) {
++          $build['#attributes']['class'][] = 'hidden';
++        }
+       }
+ 
+       // Add classes needed for ajax.
+-      if (!empty($build['#use_ajax'])) {
++      if (!empty($facet_build['#use_ajax'])) {
+         $build['#attributes']['class'][] = 'block-facets-ajax';
+-        // The configuration block id isn't always set in the configuration.
+-        if (isset($this->configuration['block_id'])) {
+-          $build['#attributes']['class'][] = 'js-facet-block-id-' . $this->configuration['block_id'];
+-        }
+-        else {
+-          $build['#attributes']['class'][] = 'js-facet-block-id-' . $this->pluginId;
+-        }
++        $block_id = str_replace(':', '--', $this->pluginId);
++        $block_id = Html::cleanCssIdentifier($block_id);
++        $build['#attributes']['class'][] = 'js-facet-block-id-' . $block_id;
++        $build['#attributes']['id'] = Html::getUniqueId($block_id);
+       }
+-    }
+ 
++      // To render correctly in different situations.
++      $build = [
++        'facet_block' => $build,
++      ];
++    }
+     return $build;
+   }
+
+diff --git a/modules/facets_summary/facets_summary.module b/modules/facets_summary/facets_summary.module
+--- a/modules/facets_summary/facets_summary.module	(revision 8c7dca93bd08910f84c41f36bff1a81b011a1723)
++++ b/modules/facets_summary/facets_summary.module	(date 1756335213009)
+@@ -119,3 +119,26 @@
+     }
+   }
+ }
++
++/**
++ * Implements hook_preprocess_block().
++ *
++ * Adds some classes for hiding empty blocks, working ajax, and more.
++ */
++function facets_summary_preprocess_block(&$variables) {
++  if ($variables['configuration']['provider'] == 'facets_summary') {
++    // Hide the block if it's empty.
++    if (!empty($variables['content']['facets_summary']['#attributes'])) {
++      $attributes = $variables['content']['facets_summary']['#attributes'];
++      if (isset($attributes['class'])) {
++        if (in_array('hidden', $attributes['class'])) {
++          // Add the Drupal class for hiding this for everyone, including screen
++          // readers. See hidden.module.css in the core system module.
++          $variables['attributes']['class'][] = 'hidden';
++        }
++      }
++    }
++    // For use ajax.
++    $variables['attributes']['data-drupal-block-facet-summary-id'] = $variables['configuration']['id'];
++  }
++}
+diff --git a/modules/facets_summary/src/FacetsSummaryManager/DefaultFacetsSummaryManager.php b/modules/facets_summary/src/FacetsSummaryManager/DefaultFacetsSummaryManager.php
+--- a/modules/facets_summary/src/FacetsSummaryManager/DefaultFacetsSummaryManager.php	(revision 8c7dca93bd08910f84c41f36bff1a81b011a1723)
++++ b/modules/facets_summary/src/FacetsSummaryManager/DefaultFacetsSummaryManager.php	(date 1756335212982)
+@@ -4,13 +4,17 @@
+ 
+ use Drupal\Core\Link;
+ use Drupal\Core\StringTranslation\StringTranslationTrait;
++use Drupal\Core\Url;
+ use Drupal\facets\Exception\InvalidProcessorException;
+ use Drupal\facets\FacetManager\DefaultFacetManager;
+ use Drupal\facets\FacetSource\FacetSourcePluginManager;
++use Drupal\facets\Result\Result;
+ use Drupal\facets_summary\Processor\BuildProcessorInterface;
+ use Drupal\facets_summary\Processor\ProcessorInterface;
+ use Drupal\facets_summary\Processor\ProcessorPluginManager;
+ use Drupal\facets_summary\FacetsSummaryInterface;
++use Drupal\facets\UrlProcessor\UrlProcessorPluginManager;
++use Drupal\facets\Utility\FacetsUrlGenerator;
+ use Drupal\Component\Utility\Xss;
+ 
+ /**
+@@ -46,6 +50,20 @@
+    */
+   protected $facetManager;
+ 
++  /**
++   * The url processor plugin manager.
++   *
++   * @var \Drupal\facets\UrlProcessor\UrlProcessorPluginManager
++   */
++  protected $urlProcessorPluginManager;
++
++  /**
++   * The facets url generator.
++   *
++   * @var \Drupal\facets\Utility\FacetsUrlGenerator
++   */
++  protected $facetsUrlGenerator;
++
+   /**
+    * @var \Drupal\facets\FacetInterface[]
+    */
+@@ -60,11 +78,17 @@
+    *   The facets summary processor plugin manager.
+    * @param \Drupal\facets\FacetManager\DefaultFacetManager $facet_manager
+    *   The facet manager service.
++   * @param \Drupal\facets\UrlProcessor\UrlProcessorPluginManager $url_processor_plugin_manager
++   *   The url processor plugin manager.
++   * @param \Drupal\facets\Utility\FacetsUrlGenerator $facets_url_generator
++   *   The facets url generator.
+    */
+-  public function __construct(FacetSourcePluginManager $facet_source_manager, ProcessorPluginManager $processor_plugin_manager, DefaultFacetManager $facet_manager) {
++  public function __construct(FacetSourcePluginManager $facet_source_manager, ProcessorPluginManager $processor_plugin_manager, DefaultFacetManager $facet_manager, UrlProcessorPluginManager $url_processor_plugin_manager, FacetsUrlGenerator $facets_url_generator) {
+     $this->facetSourcePluginManager = $facet_source_manager;
+     $this->processorPluginManager = $processor_plugin_manager;
+     $this->facetManager = $facet_manager;
++    $this->urlProcessorPluginManager = $url_processor_plugin_manager;
++    $this->facetsUrlGenerator = $facets_url_generator;
+   }
+ 
+   /**
+@@ -115,7 +139,7 @@
+       '#theme' => 'facets_summary_item_list',
+       '#facet_summary_id' => $facets_summary->id(),
+       '#attributes' => [
+-        'data-drupal-facets-summary-id' => $facets_summary->id(),
++        'class' => ['facet-summary__items'],
+       ],
+     ];
+ 
+@@ -126,8 +150,36 @@
+ 
+     $results = [];
+     foreach ($facets as $facet) {
+-      $show_count = $facets_config[$facet->id()]['show_count'];
+-      $results = array_merge($results, $this->buildResultTree($show_count, $facet->getResults()));
++      $enabled_processors = $facet->getProcessors(TRUE);
++      if (isset($enabled_processors["range_slider"])) {
++        $active_values = $facet->getActiveItems();
++        if ($active_values) {
++          $min = $active_values[0][0];
++          $max = $active_values[0][1];
++          $url_processor = $this->urlProcessorPluginManager->createInstance($facet->getFacetSourceConfig()->getUrlProcessorName(), ['facet' => $facet]);
++          $active_filters = $url_processor->getActiveFilters();
++          if (isset($active_filters[''])) {
++            unset($active_filters['']);
++          }
++          unset($active_filters[$facet->id()]);
++          // Only if there are still active filters, use url generator.
++          if ($active_filters) {
++            $url = $this->facetsUrlGenerator->getUrl($active_filters, FALSE);
++          }
++          else {
++            // @todo Keep non-facet related get params.
++            $url = Url::fromUserInput($facets_summary->getFacetSource()->getPath());
++          }
++          $result_without_current_rangeslider = new Result($facet, "(min:$min,max:$max)", " $min - $max", 1);
++          $result_without_current_rangeslider->setActiveState(TRUE);
++          $result_without_current_rangeslider->setUrl($url);
++          $results = array_merge($results, $this->buildResultTree(FALSE, [$result_without_current_rangeslider]));
++        }
++      }
++      else {
++        $show_count = $facets_config[$facet->id()]['show_count'];
++        $results = array_merge($results, $this->buildResultTree($show_count, $facet->getResults()));
++      }
+     }
+     $build['#items'] = $results;
+
+diff --git a/src/Controller/FacetBlockAjaxController.php b/src/Controller/FacetBlockAjaxController.php
+--- a/src/Controller/FacetBlockAjaxController.php	(revision 8c7dca93bd08910f84c41f36bff1a81b011a1723)
++++ b/src/Controller/FacetBlockAjaxController.php	(date 1756335213035)
+@@ -5,6 +5,8 @@
+ use Drupal\Core\Ajax\AjaxResponse;
+ use Drupal\Core\Ajax\InvokeCommand;
+ use Drupal\Core\Ajax\ReplaceCommand;
++use Drupal\Core\Block\BlockManager;
++use Drupal\Core\Block\Plugin\Block\Broken;
+ use Drupal\Core\Controller\ControllerBase;
+ use Drupal\Core\Path\CurrentPathStack;
+ use Drupal\Core\PathProcessor\PathProcessorManager;
+@@ -28,13 +30,6 @@
+    */
+   protected $storage;
+ 
+-  /**
+-   * The renderer.
+-   *
+-   * @var \Drupal\Core\Render\RendererInterface
+-   */
+-  protected $renderer;
+-
+   /**
+    * The current path.
+    *
+@@ -63,11 +58,16 @@
+    */
+   protected $currentRouteMatch;
+ 
++  /**
++   * The block manager service.
++   *
++   * @var \Drupal\Core\Block\BlockManager
++   */
++  protected $blockManager;
++
+   /**
+    * Constructs a FacetBlockAjaxController object.
+    *
+-   * @param \Drupal\Core\Render\RendererInterface $renderer
+-   *   The renderer service.
+    * @param \Drupal\Core\Path\CurrentPathStack $currentPath
+    *   The current path service.
+    * @param \Symfony\Component\Routing\RouterInterface $router
+@@ -76,14 +76,16 @@
+    *   The path processor manager.
+    * @param \Drupal\Core\Routing\CurrentRouteMatch $currentRouteMatch
+    *   The current route match service.
++   * @param \Drupal\Core\Block\BlockManager $blockManager
++   *   The block manager service.
+    */
+-  public function __construct(RendererInterface $renderer, CurrentPathStack $currentPath, RouterInterface $router, PathProcessorManager $pathProcessor, CurrentRouteMatch $currentRouteMatch) {
++  public function __construct(CurrentPathStack $currentPath, RouterInterface $router, PathProcessorManager $pathProcessor, CurrentRouteMatch $currentRouteMatch, BlockManager $blockManager) {
+     $this->storage = $this->entityTypeManager()->getStorage('block');
+-    $this->renderer = $renderer;
+     $this->currentPath = $currentPath;
+     $this->router = $router;
+     $this->pathProcessor = $pathProcessor;
+     $this->currentRouteMatch = $currentRouteMatch;
++    $this->blockManager = $blockManager;
+   }
+ 
+   /**
+@@ -91,11 +93,11 @@
+    */
+   public static function create(ContainerInterface $container) {
+     return new static(
+-      $container->get('renderer'),
+       $container->get('path.current'),
+       $container->get('router'),
+       $container->get('path_processor_manager'),
+-      $container->get('current_route_match')
++      $container->get('current_route_match'),
++      $container->get('plugin.manager.block')
+     );
+   }
+ 
+@@ -121,6 +123,18 @@
+     $base_url = strpos($path, $host) ? $host . base_path() : base_path();
+     $path = preg_replace('/^' . str_replace('/', '\/', $base_url) . '/', '/', $path);
+ 
++    // Ensure path is relative.
++    $host = $request->getSchemeAndHttpHost();
++    if (str_starts_with($path, $host)) {
++      $path = substr($path, strlen($host));
++    }
++
++    // Remove base_path in case the site is installed in a subdirectory.
++    $base_path = base_path();
++    if ($base_path !== '/' && str_starts_with($path, $base_path)) {
++      $path = substr($path, strlen($base_path));
++    }
++
+     if (empty($path) || empty($facets_blocks)) {
+       throw new NotFoundHttpException('No facet link or facet blocks found.');
+     }
+@@ -131,6 +145,12 @@
+     $new_request = Request::create($path);
+     $request_stack = new RequestStack();
+ 
++    // Add session to the response if set.
++    if ($request->hasSession()) {
++      $request->getSession()->save();
++      $new_request->setSession($request->getSession());
++    }
++
+     $processed = $this->pathProcessor->processInbound($path, $new_request);
+     $processed_request = Request::create($processed);
+ 
+@@ -141,40 +161,56 @@
+ 
+     $container = \Drupal::getContainer();
+     $container->set('request_stack', $request_stack);
+-    $active_facet = $request->request->get('active_facet');
+-
+-    // Build the facets blocks found for the current request and update.
+-    foreach ($facets_blocks as $block_id => $block_selector) {
+-      $block_entity = $this->storage->load($block_id);
++    foreach ($facets_blocks as $block_selector => $block_id) {
++      // Facet block render array.
++      $block_view = NULL;
++      // Re prepare from css standarts.
++      $block_id = str_replace(['--', '-'], [':', '_'], $block_id);
+ 
+-      if ($block_entity) {
+-        // Render a block, then add it to the response as a replace command.
+-        $block_view = $this->entityTypeManager
+-          ->getViewBuilder('block')
+-          ->view($block_entity);
+-
+-        $block_view = (string) $this->renderer->renderPlain($block_view);
+-        $response->addCommand(new ReplaceCommand($block_selector, $block_view));
++      // @todo We should not create an instance if we have already created one.
++      $block_instance = $this->blockManager->createInstance($block_id);
++      if ($block_instance && !($block_instance instanceof Broken)) {
++        $block_view = $block_instance->build();
++        if ($block_view) {
++          // Replace content current ID selector.
++          $response->addCommand(new ReplaceCommand('#' . $block_selector, $block_view));
++          // Hide or show block.
++          $facet_id = explode(':', $block_id)[1];
++          $hide_show_selector = '[data-drupal-block-facet-id = "' . $facet_id . '"]';
++          if (!empty($block_view['facet_block']['#attributes']['class']) && in_array('hidden', $block_view['facet_block']['#attributes']['class'])) {
++            $response->addCommand(new InvokeCommand($hide_show_selector, 'addClass', ['hidden']));
++          }
++          else {
++            $response->addCommand(new InvokeCommand($hide_show_selector, 'removeClass', ['hidden']));
++          }
++        }
+       }
+     }
+-
+-    $response->addCommand(new InvokeCommand('[data-block-plugin-id="' . $active_facet . '"]', 'addClass', ['facet-active']));
+ 
+     // Update filter summary block.
+     $update_summary_block = $request->request->get('update_summary_block');
+     if ($update_summary_block) {
+-      $facet_summary_block_id = $request->request->get('facet_summary_block_id');
+-      $facet_summary_wrapper_id = $request->request->get('facet_summary_wrapper_id');
+-      $facet_summary_block_id = str_replace('-', '_', $facet_summary_block_id);
+-
+-      if ($facet_summary_block_id) {
+-        $block_entity = $this->storage->load($facet_summary_block_id);
+-        $block_view = $this->entityTypeManager
+-          ->getViewBuilder('block')
+-          ->view($block_entity);
+-        $block_view = (string) $this->renderer->renderPlain($block_view);
+-
+-        $response->addCommand(new ReplaceCommand('[data-drupal-facets-summary-id=' . $facet_summary_wrapper_id . ']', $block_view));
++      $facet_summary_plugin_ids = $request->request->all()['facet_summary_plugin_ids'] ?? [];
++      foreach ($facet_summary_plugin_ids as $block_selector => $summary_plugin_id) {
++        // Facet summary block render array.
++        $block_view = NULL;
++        // @todo We should not create an instance if we have already created one.
++        $block_instance = $this->blockManager->createInstance($summary_plugin_id);
++        if ($block_instance) {
++          $block_view = $block_instance->build();
++          if ($block_view) {
++            // Replace content facets summary plugin ID selector.
++            $response->addCommand(new ReplaceCommand('[data-drupal-facets-summary-plugin-id = "' . $summary_plugin_id . '"]', $block_view));
++            // Hide or show block.
++            $hide_show_selector = '[data-drupal-block-facet-summary-id = "' . $summary_plugin_id . '"]';
++            if (!empty($block_view['facets_summary']['#attributes']['class']) && in_array('hidden', $block_view['facets_summary']['#attributes']['class'])) {
++              $response->addCommand(new InvokeCommand($hide_show_selector, 'addClass', ['hidden']));
++            }
++            else {
++              $response->addCommand(new InvokeCommand($hide_show_selector, 'removeClass', ['hidden']));
++            }
++          }
++        }
+       }
+     }
+ 
+Index: modules/facets_summary/src/Plugin/Block/FacetsSummaryBlock.php
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/modules/facets_summary/src/Plugin/Block/FacetsSummaryBlock.php b/modules/facets_summary/src/Plugin/Block/FacetsSummaryBlock.php
+--- a/modules/facets_summary/src/Plugin/Block/FacetsSummaryBlock.php	(revision 8c7dca93bd08910f84c41f36bff1a81b011a1723)
++++ b/modules/facets_summary/src/Plugin/Block/FacetsSummaryBlock.php	(date 1756335212997)
+@@ -7,6 +7,7 @@
+ use Drupal\Core\Cache\CacheableMetadata;
+ use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
+ use Drupal\Core\Url;
++use Drupal\Component\Utility\Html;
+ use Drupal\facets_summary\Entity\FacetsSummary;
+ use Drupal\facets_summary\FacetsSummaryBlockInterface;
+ use Drupal\facets_summary\FacetsSummaryManager\DefaultFacetsSummaryManager;
+@@ -99,31 +100,48 @@
+     $facets_summary = $this->getEntity();
+ 
+     // Let the facet_manager build the facets.
+-    $build = $this->facetsSummaryManager->build($facets_summary);
++    $build = [];
+ 
+-    // Add contextual links only when we have results.
+-    if (!empty($build)) {
+-      CacheableMetadata::createFromObject($this)->applyTo($build);
++    // Let the facet_manager build the facets.
++    $summary_build = $this->facetsSummaryManager->build($facets_summary);
+ 
+-      $build['#contextual_links']['facets_summary'] = [
+-        'route_parameters' => ['facets_summary' => $facets_summary->id()],
++    if ($summary_build) {
++      $build = [
++        'facets_summary' => [
++          '#type' => 'container',
++          '#contextual_links' => [
++            'facets_summary' => [
++              'route_parameters' => ['facets_summary' => $facets_summary->id()],
++            ],
++          ],
++          '#attributes' => [
++            'data-drupal-facets-summary-id' => $facets_summary->id(),
++            'data-drupal-facets-summary-plugin-id' => $this->getPluginId(),
++            'id' => Html::getUniqueId(str_replace(':', '-', $this->getPluginId())),
++            'class' => [
++              'facets-summary-block__wrapper',
++            ],
++          ],
++          'summary_build' => $summary_build,
++        ],
+       ];
+-    }
++      // Hidden empty result.
++      if (!isset($summary_build['#items']) && !isset($summary_build['#message'])) {
++        $build['facets_summary']['#attributes']['class'][] = 'hidden';
++      }
+ 
+-    /** @var \Drupal\views\ViewExecutable $view */
+-    if ($view = $facets_summary->getFacetSource()->getViewsDisplay()) {
+-      $build['#attached']['drupalSettings']['facets_views_ajax'] = [
+-        'facets_summary_ajax' => [
++      /** @var \Drupal\views\ViewExecutable $view */
++      if ($view = $facets_summary->getFacetSource()->getViewsDisplay()) {
++        $build['#attached']['drupalSettings']['facets_views_ajax']['facets_summary_ajax_summary'] = [
+           'facets_summary_id' => $facets_summary->id(),
+           'view_id' => $view->id(),
+           'current_display_id' => $view->current_display,
+           'ajax_path' => Url::fromRoute('views.ajax')->toString(),
+-        ],
+-      ];
++        ];
++      }
+     }
+ 
+     return $build;
+-
+   }
+ 
+   /**

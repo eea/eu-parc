@@ -326,6 +326,16 @@ b--icon-banner:
     component:
       css/components/block/icon-banner/style.css: {}
 
+b--responsive-video:
+  css:
+    component:
+      css/components/block/responsive-video/style.css: {}
+  js:
+    templates/components/block/responsive-video/script.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+
 # Paragraph.
 p--svg-text:
   css:
@@ -356,6 +366,11 @@ p--two-column:
   css:
     component:
       css/components/paragraph/two-column/style.css: {}
+
+p--image-gallery:
+  css:
+    component:
+      css/components/paragraph/image-gallery/style.css: {}
 
 # Section.
 s--header:
@@ -638,7 +653,7 @@ n--video:
     component:
       css/components/content/video/video.css: {}
   js:
-    js/video-popup.js: {}
+    templates/components/content/video/script.js: {}
   dependencies:
     - core/drupal
     - core/once

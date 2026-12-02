@@ -4,6 +4,7 @@ use Drupal\Core\File\FileSystemInterface;
 use Drupal\file\Entity\File;
 use Drupal\media\Entity\Media;
 use Drupal\node\Entity\Node;
+use Drupal\pathauto\PathautoState;
 use Drupal\taxonomy\Entity\Vocabulary;
 use Drupal\taxonomy\Entity\Term;
 use Drupal\menu_link_content\Entity\MenuLinkContent;
@@ -2020,7 +2021,7 @@ function parc_core_deploy_water_matrix() {
 
     $matrix_entries = [];
     foreach ($headers as $column) {
-      if (!str_contains($column, '__')) {
+      if (!str_contains($column, '__') && !str_contains($column, '.')) {
         continue;
       }
 
@@ -2028,7 +2029,7 @@ function parc_core_deploy_water_matrix() {
         continue;
       }
 
-      [$substance_group, $sampling_type] = explode('__', $column);
+      [$substance_group, $sampling_type] = preg_split('/__|\./', $column);
 
       $substance_group = trim($substance_group);
       $substance_group = $map[$substance_group] ?? $substance_group;
@@ -2151,10 +2152,11 @@ function parc_core_deploy_eco_matrix() {
     }
   }
 
-  //  $map = [
-  //    'pharmaceuticals' => 'pharm',
-  //    'other_matrices' => 'othermatrix',
-  //  ];
+  $map = [
+    'natural' => 'natural_toxins',
+    'pharmaceuticals' => 'pharm',
+    'other_matrices' => 'othermatrix',
+  ];
 
   $node_storage = \Drupal::entityTypeManager()->getStorage('node');
   $paragraph_storage = \Drupal::entityTypeManager()->getStorage('paragraph');
@@ -2226,12 +2228,12 @@ function parc_core_deploy_eco_matrix() {
       $domain = trim($domain);
 
       if (str_contains($info, 'chem.')) {
-        $info = str_replace('chem.', '', $info);
-        $paragraphs_to_create[$domain]['field_substance_group_multiple'][] = trim($info);
+        $info = trim(str_replace('chem.', '', $info));
+        $paragraphs_to_create[$domain]['field_substance_group_multiple'][] = $map[$info] ?? $info;
       }
       elseif (str_contains($info, 'envmatrx.')) {
-        $info = str_replace('envmatrx.', '', $info);
-        $paragraphs_to_create[$domain]['field_sampling_type_multiple'][] = trim($info);
+        $info = trim(str_replace('envmatrx.', '', $info));
+        $paragraphs_to_create[$domain]['field_sampling_type_multiple'][] = $map[$info] ?? $info;
       }
       elseif (str_contains($info, 'stress_addinfo')) {
         $paragraphs_to_create[$domain]['field_additional_information'] = $row[$column];
@@ -2443,4 +2445,400 @@ function parc_core_deploy_circular_economy_topic() {
     'name' => 'Promoting the circular economy through safe materials',
     'weight' => 3,
   ])->save();
+}
+
+/**
+ * Set field_color for news_category terms.
+ */
+function parc_core_deploy_news_category_colors() {
+  $colors = [
+    'Risk assessment' => '#1C85FF',
+    'General' => '#8631A7',
+    'Building capacities' => '#E45C4D',
+    'Science to policy' => '#008475',
+    'What’s on' => '#008475',
+  ];
+
+  $term_storage = \Drupal::entityTypeManager()->getStorage('taxonomy_term');
+  foreach ($colors as $name => $color) {
+    $terms = $term_storage->loadByProperties([
+      'vid' => 'news_category',
+      'name' => $name,
+    ]);
+    if (empty($terms)) {
+      continue;
+    }
+
+    /** @var \Drupal\taxonomy\TermInterface $term */
+    $term = reset($terms);
+    $term->set('field_color', ['color' => $color]);
+    $term->save();
+  }
+}
+
+/**
+ * Migrate article items into field_paragraphs.
+ */
+function parc_core_deploy_migrate_article_paragraphs() {
+  $node_storage = \Drupal::entityTypeManager()->getStorage('node');
+  $paragraph_storage = \Drupal::entityTypeManager()->getStorage('paragraph');
+
+  $nids = $node_storage->getQuery()
+    ->accessCheck(FALSE)
+    ->condition('type', 'article')
+    ->execute();
+
+  foreach ($nids as $nid) {
+    /** @var \Drupal\node\NodeInterface $node */
+    $node = $node_storage->load($nid);
+    if (!$node) {
+      continue;
+    }
+
+    if (!$node->get('field_paragraphs')->isEmpty()) {
+      continue;
+    }
+
+    $paragraphs = [];
+
+    if (!$node->get('body')->isEmpty()) {
+      $body = $node->get('body')->first()->getValue();
+      $text_paragraph = $paragraph_storage->create([
+        'type' => 'text',
+        'field_body' => [
+          'value' => _parc_core_article_body_to_restricted($body['value']),
+          'format' => 'restricted_html',
+        ],
+      ]);
+      $text_paragraph->save();
+      $paragraphs[] = $text_paragraph;
+    }
+
+    if (!$node->get('field_slideshow_items')->isEmpty()) {
+      $media_items = $node->get('field_slideshow_items')->getValue();
+      $carousel_paragraph = $paragraph_storage->create([
+        'type' => 'media_carousel',
+        'field_carousel_items' => $media_items,
+        'field_carousel_width' => 'medium',
+      ]);
+      $carousel_paragraph->save();
+      $paragraphs[] = $carousel_paragraph;
+    }
+
+    if (empty($paragraphs)) {
+      continue;
+    }
+
+    foreach ($paragraphs as $paragraph) {
+      $node->get('field_paragraphs')->appendItem($paragraph);
+    }
+
+    $node->setNewRevision(FALSE);
+    $node->save();
+  }
+}
+
+/**
+ * Re-import air, water and ecotox labs from the 2026-10-13 CSV exports.
+ */
+function parc_core_deploy_reimport_air_water_ecotox_labs() {
+  parc_core_deploy_update_hbm_labs_import();
+  parc_core_deploy_water_matrix();
+  parc_core_deploy_eco_matrix();
+
+  $node_storage = \Drupal::entityTypeManager()->getStorage('node');
+  $paragraph_storage = \Drupal::entityTypeManager()->getStorage('paragraph');
+
+  $labs = $node_storage->loadByProperties([
+    'type' => 'laboratory',
+    'field_lab_category' => ['air', 'water', 'ecotox'],
+  ]);
+  foreach ($labs as $lab) {
+    $contact_names = $lab->get('field_contact_name')->value;
+    if (empty($contact_names)) {
+      continue;
+    }
+
+    $contact_names = explode(';', $contact_names);
+    $contact_emails = explode(';', $lab->get('field_contact_email')->value ?? '');
+    foreach ($contact_names as $delta => $contact_name) {
+      $paragraph = $paragraph_storage->create([
+        'type' => 'contact',
+        'field_name' => trim($contact_name),
+        'field_email' => trim($contact_emails[$delta] ?? ''),
+      ]);
+      $paragraph->save();
+      $lab->get('field_lab_contacts')->appendItem($paragraph);
+    }
+    $lab->save();
+  }
+}
+
+/**
+ * Assign existing videos to the "Interviews" playlist.
+ */
+function parc_core_deploy_video_playlist() {
+  $node_storage = \Drupal::entityTypeManager()->getStorage('node');
+  $nids = $node_storage->getQuery()
+    ->accessCheck(FALSE)
+    ->condition('type', 'video')
+    ->notExists('field_playlist')
+    ->execute();
+
+  foreach ($node_storage->loadMultiple($nids) as $node) {
+    $node->set('field_playlist', 'interviews');
+    // Videos were redirected to /videos before, so they have no alias and
+    // their pathauto state is "skip".
+    $node->path->pathauto = PathautoState::CREATE;
+    $node->save();
+  }
+}
+
+/**
+ * Prepares migrated article HTML for the Restricted HTML text format.
+ */
+function _parc_core_article_body_to_restricted(string $html): string {
+  $html = preg_replace(
+    ['#<b(\s[^>]*)?>#i', '#</b>#i', '#<i(\s[^>]*)?>#i', '#</i>#i'],
+    ['<strong>', '</strong>', '<em>', '</em>'],
+    $html
+  );
+
+  $html = preg_replace_callback('#<drupal-media\b([^>]*)>#i', function (array $matches) {
+    $attributes = preg_replace('#\s+data-view-mode\s*=\s*(["\'])[^"\']*\1#i', '', $matches[1]);
+    return '<drupal-media' . $attributes . ' data-view-mode="embed_medium">';
+  }, $html);
+
+  $html = _parc_core_article_img_to_media($html);
+
+  return _parc_core_article_inline_spacing_to_class($html);
+}
+
+/**
+ * Replaces raw <img> tags (stripped by Restricted HTML) with media embeds.
+ */
+function _parc_core_article_img_to_media(string $html): string {
+  return preg_replace_callback('#(?:<center>\s*)?<img\b([^>]*)>(?:\s*</center>)?#i', function (array $matches) {
+    if (!preg_match('#\ssrc\s*=\s*"([^"]*)"#i', $matches[1], $src)) {
+      return $matches[0];
+    }
+
+    $url = parse_url(html_entity_decode($src[1]));
+    $host = preg_replace('#^www\.#', '', $url['host'] ?? 'eu-parc.eu');
+    $prefix = '/sites/default/files/';
+    if ($host !== 'eu-parc.eu' || !str_starts_with($url['path'] ?? '', $prefix)) {
+      return $matches[0];
+    }
+
+    $uri = 'public://' . rawurldecode(substr($url['path'], strlen($prefix)));
+    if (!file_exists($uri)) {
+      return $matches[0];
+    }
+
+    $files = \Drupal::entityTypeManager()->getStorage('file')->loadByProperties(['uri' => $uri]);
+    $file = reset($files);
+    if (!$file) {
+      $file = File::create(['uri' => $uri, 'status' => 1, 'uid' => 1]);
+      $file->save();
+    }
+
+    $alt = preg_match('#\salt\s*=\s*"([^"]*)"#i', $matches[1], $alt_match) ? trim(html_entity_decode($alt_match[1])) : '';
+    if ($alt === '' || $alt === '...') {
+      $alt = pathinfo($uri, PATHINFO_FILENAME);
+    }
+
+    $media_storage = \Drupal::entityTypeManager()->getStorage('media');
+    $media = $media_storage->loadByProperties([
+      'bundle' => 'image',
+      'field_media_image.target_id' => $file->id(),
+    ]);
+    $media = reset($media);
+    if (!$media) {
+      $media = Media::create([
+        'bundle' => 'image',
+        'name' => pathinfo($uri, PATHINFO_FILENAME),
+        'uid' => 1,
+        'field_media_image' => [
+          'target_id' => $file->id(),
+          'alt' => $alt,
+        ],
+      ]);
+      $media->save();
+    }
+
+    return '<drupal-media data-entity-type="media" data-entity-uuid="' . $media->uuid() . '" data-align="center" data-view-mode="embed_medium"></drupal-media>';
+  }, $html);
+}
+
+/**
+ * Converts inline paragraph margins (stripped by Restricted HTML) to classes.
+ */
+function _parc_core_article_inline_spacing_to_class(string $html): string {
+  return preg_replace_callback('#<p\b([^>]*)>#i', function (array $matches) {
+    $attributes = $matches[1];
+    if (!preg_match('#\sstyle\s*=\s*"([^"]*)"#i', $attributes, $style)) {
+      return $matches[0];
+    }
+    $attributes = str_replace($style[0], '', $attributes);
+    if (!preg_match('#margin-bottom\s*:\s*(\d+)px#i', $style[1], $margin) || (int) $margin[1] > 10) {
+      return '<p' . $attributes . '>';
+    }
+    if (preg_match('#\sclass\s*=\s*"([^"]*)"#i', $attributes, $class)) {
+      return '<p' . str_replace($class[0], ' class="' . trim($class[1] . ' mb-10') . '"', $attributes) . '>';
+    }
+    return '<p class="mb-10"' . $attributes . '>';
+  }, $html);
+}
+
+/**
+ * Restricted HTML text format and medium-sized media.
+ */
+function parc_core_deploy_article_paragraphs_restricted_medium() {
+  $node_storage = \Drupal::entityTypeManager()->getStorage('node');
+
+  $nids = $node_storage->getQuery()
+    ->accessCheck(FALSE)
+    ->condition('type', 'article')
+    ->execute();
+
+  $updated = 0;
+  foreach ($node_storage->loadMultiple($nids) as $node) {
+    if (!$node->hasField('field_paragraphs')) {
+      continue;
+    }
+
+    /** @var \Drupal\paragraphs\ParagraphInterface $paragraph */
+    foreach ($node->get('field_paragraphs')->referencedEntities() as $paragraph) {
+      $changed = FALSE;
+
+      if ($paragraph->bundle() === 'text' && !$paragraph->get('field_body')->isEmpty()) {
+        $body = $paragraph->get('field_body')->first()->getValue();
+        $value = _parc_core_article_body_to_restricted($body['value']);
+        if ($value !== $body['value'] || $body['format'] !== 'restricted_html') {
+          $paragraph->set('field_body', [
+            'value' => $value,
+            'format' => 'restricted_html',
+          ]);
+          $changed = TRUE;
+        }
+      }
+
+      if ($paragraph->bundle() === 'media_carousel' && $paragraph->get('field_carousel_width')->value !== 'medium') {
+        $paragraph->set('field_carousel_width', 'medium');
+        $changed = TRUE;
+      }
+
+      if ($changed) {
+        $paragraph->setNewRevision(FALSE);
+        $paragraph->save();
+        $updated++;
+      }
+    }
+  }
+
+  return t('Updated @count article paragraphs.', ['@count' => $updated]);
+}
+
+/**
+ * Restore article text spacing lost when inline styles were stripped.
+ */
+function parc_core_deploy_article_paragraphs_spacing() {
+  $node_storage = \Drupal::entityTypeManager()->getStorage('node');
+
+  $nids = $node_storage->getQuery()
+    ->accessCheck(FALSE)
+    ->condition('type', 'article')
+    ->execute();
+
+  $updated = 0;
+  foreach ($node_storage->loadMultiple($nids) as $node) {
+    if (!$node->hasField('field_paragraphs')) {
+      continue;
+    }
+
+    /** @var \Drupal\paragraphs\ParagraphInterface $paragraph */
+    foreach ($node->get('field_paragraphs')->referencedEntities() as $paragraph) {
+      if ($paragraph->bundle() !== 'text' || $paragraph->get('field_body')->isEmpty()) {
+        continue;
+      }
+
+      $body = $paragraph->get('field_body')->first()->getValue();
+      $value = _parc_core_article_inline_spacing_to_class($body['value']);
+      if ($value === $body['value']) {
+        continue;
+      }
+
+      $paragraph->set('field_body', [
+        'value' => $value,
+        'format' => $body['format'],
+      ]);
+      $paragraph->setNewRevision(FALSE);
+      $paragraph->save();
+      $updated++;
+    }
+  }
+
+  return t('Updated @count article paragraphs.', ['@count' => $updated]);
+}
+
+/**
+ * Convert raw <img> tags in article text paragraphs to media embeds.
+ */
+function parc_core_deploy_article_paragraphs_images() {
+  $paragraph_storage = \Drupal::entityTypeManager()->getStorage('paragraph');
+
+  $ids = $paragraph_storage->getQuery()
+    ->accessCheck(FALSE)
+    ->condition('type', 'text')
+    ->condition('parent_type', 'node')
+    ->condition('field_body.value', '<img', 'CONTAINS')
+    ->execute();
+
+  $updated = 0;
+  /** @var \Drupal\paragraphs\ParagraphInterface $paragraph */
+  foreach ($paragraph_storage->loadMultiple($ids) as $paragraph) {
+    $parent = $paragraph->getParentEntity();
+    if (!$parent || $parent->bundle() !== 'article') {
+      continue;
+    }
+
+    $body = $paragraph->get('field_body')->first()->getValue();
+    $value = _parc_core_article_img_to_media($body['value']);
+    if ($value === $body['value']) {
+      continue;
+    }
+
+    $paragraph->set('field_body', [
+      'value' => $value,
+      'format' => $body['format'],
+    ]);
+    $paragraph->setNewRevision(FALSE);
+    $paragraph->save();
+    $updated++;
+  }
+
+  return t('Updated @count article paragraphs.', ['@count' => $updated]);
+}
+
+/**
+ * Add a Vimeo link to the header social block.
+ */
+function parc_core_deploy_header_vimeo_link() {
+  $blocks = \Drupal::entityTypeManager()
+    ->getStorage('block_content')
+    ->loadByProperties(['uuid' => '3d1bf4a3-4164-478c-89cf-e6628c73b8bd']);
+  /** @var \Drupal\block_content\BlockContentInterface $block */
+  $block = reset($blocks);
+  if (!$block) {
+    return;
+  }
+
+  $body = $block->get('body')->first()?->getValue() ?? ['value' => '', 'format' => 'basic_html'];
+  if (str_contains($body['value'], 'vimeo.com')) {
+    return;
+  }
+
+  $body['value'] .= "\n\n" . '<p class="mb-0"><a target="_blank" href="https://vimeo.com/parceuropeanpartnership" aria-label="Vimeo"><svg fill="none" height="auto" viewbox="0 0 24 24" width="14" xmlns="http://www.w3.org/2000/svg"><path d="M23.9765 6.4168c-.105 2.338-1.739 5.5429-4.894 9.6088-3.2679 4.247-6.0258 6.3699-8.2898 6.3699-1.409 0-2.578-1.294-3.553-3.881l-1.9179-7.1138c-.719-2.584-1.488-3.878-2.312-3.878-.179 0-.806.378-1.881 1.132L0 7.2668a315.065 315.065 0 0 0 3.501-3.1279c1.579-1.368 2.765-2.085 3.5539-2.159 1.867-.18 3.016 1.1 3.447 3.838.465 2.953.789 4.789.971 5.507.539 2.45 1.131 3.674 1.776 3.674.502 0 1.256-.796 2.265-2.385 1.004-1.589 1.54-2.797 1.612-3.628.144-1.371-.395-2.061-1.614-2.061-.574 0-1.167.121-1.777.391 1.186-3.868 3.434-5.757 6.762-5.637 2.473.06 3.628 1.664 3.493 4.797z" fill="black" opacity="0.5"></path></svg> </a></p>' . "\n";
+  $block->set('body', $body);
+  $block->save();
 }
