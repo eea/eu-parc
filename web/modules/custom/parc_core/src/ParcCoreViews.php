@@ -61,11 +61,14 @@ class ParcCoreViews implements ContainerInjectionInterface {
   }
 
   /**
-   * Views Pre render.
+   * Views post execute.
    *
-   * @see hook_views_pre_render()
+   * The overlays must be set before the row render arrays are built, because
+   * they are part of the cache keys.
+   *
+   * @see hook_views_post_execute()
    */
-  public function viewsPreRender(ViewExecutable &$view) {
+  public function viewsPostExecute(ViewExecutable $view) {
     if (
       $view->id() === 'content_events'
     ) {
@@ -91,7 +94,14 @@ class ParcCoreViews implements ContainerInjectionInterface {
         );
       }
     }
+  }
 
+  /**
+   * Views Pre render.
+   *
+   * @see hook_views_pre_render()
+   */
+  public function viewsPreRender(ViewExecutable &$view) {
     $full_results = !empty(\Drupal::request()->query->get('full_results'));
     if ($view->id() == 'search' && !$full_results) {
       $view->setAjaxEnabled(FALSE);

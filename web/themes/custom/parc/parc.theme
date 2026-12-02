@@ -104,15 +104,12 @@ function parc_preprocess_node(&$variables) {
     // dump($node);
   }
   if ($variables['view_mode'] == 'teaser' && $node->bundle() == 'events') {
-    $variables['#cache']['max-age'] = 0;
-
-    $color = '#8631A7';
-    if (!empty($node->overlay)) {
-      $color = $node->overlay;
-    }
+    // The color is part of the cache keys.
+    // @see parc_core_node_build_defaults_alter()
+    $variables['color'] = $variables['elements']['#event_color'];
     $variables['url'] = $node->toUrl('canonical', [
       'query' => [
-        'color' => $color,
+        'color' => $variables['color'],
       ],
     ])->toString();
   }
@@ -488,46 +485,6 @@ function parc_preprocess_page(array &$variables) {
         }
       }
     }
-  }
-}
-
-/**
- * Implements hook_preprocess_HOOK() for field__media__vector.
- */
-function parc_preprocess_field__media__vector(&$variables) {
-  // Vector medias are SVGs that contain ID attributes
-  // and have animations based on those IDs.
-  // If the same SVG is used multiple times in one page,
-  // the animation will only work for the first SVG.
-  // This code ensures that SVGs will have unique IDs every time they are rendered.
-  foreach ($variables['items'] as $idx => $item) {
-    if (empty($item['content']['#markup'])) {
-      continue;
-    }
-
-    $markup = $item['content']['#markup'];
-    if (!str_contains($markup, '<animate')) {
-      continue;
-    }
-
-    // Get all the IDs from the markup.
-    preg_match_all('/ id="([^"]+)"/', $markup, $matches);
-    if (empty($matches[1])) {
-      continue;
-    }
-
-    foreach ($matches[1] as $id) {
-      $unique_id = uniqid("{$id}_");
-      // Replace the HTML ID attribute (e.g. <g id="id1">).
-      $markup = str_replace(" id=\"$id\"", " id=\"$unique_id\"", $markup);
-      // Replace the ID in the <animate> tags (e.g. <animate begin="id1.mouseenter"">)
-      $markup = str_replace("$id.", "$unique_id.", $markup);
-    }
-    $variables['items'][$idx]['content']['#markup'] = Markup::create($markup);
-
-    // Disable caching so that the media item
-    // is rendered differently each time.
-    $variables['#cache']['max-age'] = 0;
   }
 }
 

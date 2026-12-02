@@ -7,6 +7,7 @@
 
 use Drupal\Component\Utility\NestedArray;
 use Drupal\Core\Access\AccessResult;
+use Drupal\Core\Cache\Cache;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Session\AccountInterface;
 use Drupal\Core\Url;
@@ -283,6 +284,34 @@ function _parc_core_preprocess_menu_alter_category_links(array &$items) {
       if (empty($results)) {
         unset($items[$key]);
       }
+    }
+  }
+}
+
+/**
+ * Implements hook_views_post_execute().
+ */
+function parc_core_views_post_execute(ViewExecutable $view) {
+  \Drupal::service('class_resolver')
+    ->getInstanceFromDefinition(ParcCoreViews::class)
+    ->viewsPostExecute($view);
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_build_defaults_alter() for node.
+ */
+function parc_core_node_build_defaults_alter(array &$build, NodeInterface $node, $view_mode) {
+  if ($node->bundle() != 'events' || $view_mode != 'teaser') {
+    return;
+  }
+
+  // The color depends on the position in the view.
+  // @see \Drupal\parc_core\ParcCoreViews::getOverlaysOrder()
+  $build['#event_color'] = $node->overlay ?? '#8631A7';
+  $build['#cache']['keys'][] = $build['#event_color'];
+  foreach (['field_categories', 'field_training_type'] as $field) {
+    foreach ($node->get($field)->referencedEntities() as $term) {
+      $build['#cache']['tags'] = Cache::mergeTags($build['#cache']['tags'], $term->getCacheTags());
     }
   }
 }
