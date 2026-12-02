@@ -1,0 +1,213 @@
+{
+    "_hash": "2a38a4ac8ea97dac284ccb25f87a516451efc43719a13a2f224e306312acf121",
+    "patches": {
+        "drupal/color_field": [
+            {
+                "package": "drupal/color_field",
+                "description": "3064418 HTML5 widget for unlimited values needs improvements",
+                "url": "patches/color_field/3064418-12--color-field-html5-widget-clear-reroll-3.0.1.patch",
+                "sha256": "29fda1e7d8b223c6a4f81cc455821d508516b76d82ace5fb95a066b2a28bc2e7",
+                "depth": 1,
+                "extra": {
+                    "provenance": "root"
+                }
+            }
+        ],
+        "drupal/facets": [
+            {
+                "package": "drupal/facets",
+                "description": "Facets with AJAX not working in most of situations",
+                "url": "patches/facets/facets-3354943-306-2.0.10.patch",
+                "sha256": "d2baa94c0267f773220861bf919e91f9cd6b5b1da494ed684a50dee00422c618",
+                "depth": 1,
+                "extra": {
+                    "provenance": "root"
+                }
+            },
+            {
+                "package": "drupal/facets",
+                "description": "#3528502 - Bot mitigation for links facet",
+                "url": "patches/facets/facets-2.x-anti-bot-35285020-3.patch",
+                "sha256": "192345125df10465b5fa94878682810dbb92a82dbb426ea44bc81c387718154c",
+                "depth": 1,
+                "extra": {
+                    "provenance": "root"
+                }
+            }
+        ],
+        "drupal/publishcontent": [
+            {
+                "package": "drupal/publishcontent",
+                "description": "Set the status as unpublished if the author does not have publish access",
+                "url": "patches/publishcontent/3368259-publish-default-value-2.patch",
+                "sha256": "6e3586e3e7932a876965aca6983ce8722e8ae0fe867fd40731b8ff122a1c28f3",
+                "depth": 1,
+                "extra": {
+                    "provenance": "root"
+                }
+            }
+        ],
+        "drupal/ckeditor5_font": [
+            {
+                "package": "drupal/ckeditor5_font",
+                "description": "#3350333 - TypeError: array_filter(): Argument #1 ($array) must be of type array",
+                "url": "patches/ckeditor5_font/3350333-5.patch",
+                "sha256": "17e90d0e1fd2a1dbd195cf61c373cfcf7242fe52b1eb41f2cc2ac6ed28af0a60",
+                "depth": 1,
+                "extra": {
+                    "provenance": "root"
+                }
+            },
+            {
+                "package": "drupal/ckeditor5_font",
+                "description": "#3368736 - 'no config schema' Error after update to Drupal 10.1.0",
+                "url": "patches/ckeditor5_font/error-after-drupal-10.1.0-3368736-19.patch",
+                "sha256": "d772a6f8e2c0b33be000bf4f138498bb5aeb1cd7e57079622ce041ebbf0ed2e8",
+                "depth": 1,
+                "extra": {
+                    "provenance": "root"
+                }
+            }
+        ],
+        "drupal/core": [
+            {
+                "package": "drupal/core",
+                "description": "#2769407 - Views UI should offer a 'Treat NULL values as FALSE' on boolean field filtering to expose the already existing code path for handling this",
+                "url": "patches/core/2769407-D11.3.x-116-reroll-11.4.patch",
+                "sha256": "f596732773a07aca8e6910d90e392cd9356e5ac14a0774bda29313bc110d8dbe",
+                "depth": 2,
+                "extra": {
+                    "provenance": "root"
+                }
+            },
+            {
+                "package": "drupal/core",
+                "description": "#2842858 - Basic Auth module conflicts with server-level \"Site Lock\" implementations",
+                "url": "patches/core/basic_auth_route_check.patch",
+                "sha256": "16bd28209698899ba65fa5675f40fcc52698ed0acd7e07eba62320c78a878842",
+                "depth": 2,
+                "extra": {
+                    "provenance": "root"
+                }
+            }
+        ],
+        "drupal/conditional_fields": [
+            {
+                "package": "drupal/conditional_fields",
+                "description": "#3344587 - Support for field hidden by condition loosing its required status",
+                "url": "patches/conditional_fields/3344587-required-fields-that-59-with-fix-reroll-4.0.0-alpha6.patch",
+                "sha256": "22aea56275efd390c37dc5f11761984c390207db3c0e11110f53e2e0141f1482",
+                "depth": 1,
+                "extra": {
+                    "provenance": "root"
+                }
+            }
+        ],
+        "drupal/quick_node_clone": [
+            {
+                "package": "drupal/quick_node_clone",
+                "description": "#3100117 - Inline blocks from layout builder not cloned properly",
+                "url": "patches/quick_node_clone/22.diff",
+                "sha256": "abb261329cfacb1cdc783b0887fefbcba309913e008a50de4969698b3a1ed65f",
+                "depth": 1,
+                "extra": {
+                    "provenance": "root"
+                }
+            }
+        ],
+        "drupal/ics_link_field": [
+            {
+                "package": "drupal/ics_link_field",
+                "description": "#3430967 - Automated Drupal 11 compatibility fixes for ics_link_field",
+                "url": "patches/ics_link_field/4.diff",
+                "sha256": "45e5bf79aaaa4b4eeca0c7ee33bffc7e732fe3cec598eb81ad7d5297cad3517f",
+                "depth": 1,
+                "extra": {
+                    "provenance": "root"
+                }
+            }
+        ],
+        "drupal/svg_image": [
+            {
+                "package": "drupal/svg_image",
+                "description": "#3601394 - Unsupported operand types: null + array rendering SVG as <img> on Drupal 11.4",
+                "url": "patches/svg_image/60.patch",
+                "sha256": "2d4a0c340848a89921f713ef0350bcb3588d2099b9aafea88d05cea1132a8acc",
+                "depth": 1,
+                "extra": {
+                    "provenance": "root"
+                }
+            },
+            {
+                "package": "drupal/svg_image",
+                "description": "#3579756 - Could not apply image style to SVG warning",
+                "url": "patches/svg_image/3579756-57.patch",
+                "sha256": "62af438cac4d66240d64173d246111f961df895af00f3e7743f9616dfa2d2d87",
+                "depth": 1,
+                "extra": {
+                    "provenance": "root"
+                }
+            }
+        ],
+        "drupal/taxonomy_menu": [
+            {
+                "package": "drupal/taxonomy_menu",
+                "description": "#3576655 - Items moved out of selected parent menu item on 3.8 version",
+                "url": "patches/taxonomy_menu/23.patch",
+                "sha256": "59530066c92c879c10c1d622d8ffca30ea2084361fb89bb885607b8a0004ee4e",
+                "depth": 1,
+                "extra": {
+                    "provenance": "root"
+                }
+            }
+        ],
+        "drupal/edwt": [
+            {
+                "package": "drupal/edwt",
+                "description": "Fix collapse firing twice after ajax load",
+                "url": "patches/edwt/fix-collapse.patch",
+                "sha256": "d42ad5deee4312fda83977f3613dc392a87159ac7cdb66b46f49453a6609794e",
+                "depth": 1,
+                "extra": {
+                    "provenance": "root"
+                }
+            }
+        ],
+        "drupal/views_infinite_scroll": [
+            {
+                "package": "drupal/views_infinite_scroll",
+                "description": "#2852080 - Different item count for 1st and other pages",
+                "url": "patches/views_infinite_scroll/2852080-78-add-page-control.patch",
+                "sha256": "adce1d5e3fe3daa8f26db071bc0ec0c1964ac2f45e50c0c9559f27a8884339b3",
+                "depth": 1,
+                "extra": {
+                    "provenance": "root"
+                }
+            }
+        ],
+        "vanderlee/syllable": [
+            {
+                "package": "vanderlee/syllable",
+                "description": "Fix warning when caching hyphenations",
+                "url": "patches/syllable/syllable-cache-warning.patch",
+                "sha256": "a8f5b144b57f492e46f23ca284601c6b15ec9227fe06209735faa48d01e3c879",
+                "depth": 1,
+                "extra": {
+                    "provenance": "root"
+                }
+            }
+        ],
+        "drupal/eu_cookie_compliance": [
+            {
+                "package": "drupal/eu_cookie_compliance",
+                "description": "Bypass Cookie Blocker",
+                "url": "patches/eu_cookie_compliance/bypassCookiesBlocker.patch",
+                "sha256": "6238f82871f6002f6872b9a6135704873c963b3ee65c05ac1187a06e996eb700",
+                "depth": 1,
+                "extra": {
+                    "provenance": "root"
+                }
+            }
+        ]
+    }
+}

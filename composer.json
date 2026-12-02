@@ -49,7 +49,7 @@
     ],
     "require": {
         "composer/installers": "^1.9",
-        "cweagans/composer-patches": "~1.0",
+        "cweagans/composer-patches": "^2",
         "drupal/address": "^2.0",
         "drupal/addtoany": "^2.0",
         "drupal/admin_toolbar": "^3.6",
@@ -226,28 +226,27 @@
                 "      composer remove drupal/core-project-message"
             ]
         },
-        "enable-patching": true,
         "patches": {
             "drupal/color_field": {
-                "3064418 HTML5 widget for unlimited values needs improvements":"https://www.drupal.org/files/issues/2020-12-12/3064418-12--color-field-html5-widget-clear.patch"
+                "3064418 HTML5 widget for unlimited values needs improvements":"patches/color_field/3064418-12--color-field-html5-widget-clear-reroll-3.0.1.patch"
             },
             "drupal/facets": {
-                "Facets with AJAX not working in most of situations": "https://www.drupal.org/files/issues/2025-08-28/facets-3354943-306-2.0.10.patch",
-                "#3528502 - Bot mitigation for links facet": "https://www.drupal.org/files/issues/2025-07-17/facets-2.x-anti-bot-35285020-3.patch"
+                "Facets with AJAX not working in most of situations": "patches/facets/facets-3354943-306-2.0.10.patch",
+                "#3528502 - Bot mitigation for links facet": "patches/facets/facets-2.x-anti-bot-35285020-3.patch"
             },
             "drupal/publishcontent": {
-                "Set the status as unpublished if the author does not have publish access": "https://www.drupal.org/files/issues/2023-06-21/3368259-publish-default-value-2.patch"
+                "Set the status as unpublished if the author does not have publish access": "patches/publishcontent/3368259-publish-default-value-2.patch"
             },
             "drupal/ckeditor5_font": {
-                "#3350333 - TypeError: array_filter(): Argument #1 ($array) must be of type array": "https://www.drupal.org/files/issues/2023-04-21/3350333-5.patch",
-                "#3368736 - 'no config schema' Error after update to Drupal 10.1.0": "https://www.drupal.org/files/issues/2023-08-07/error-after-drupal-10.1.0-3368736-19.patch"
+                "#3350333 - TypeError: array_filter(): Argument #1 ($array) must be of type array": "patches/ckeditor5_font/3350333-5.patch",
+                "#3368736 - 'no config schema' Error after update to Drupal 10.1.0": "patches/ckeditor5_font/error-after-drupal-10.1.0-3368736-19.patch"
             },
             "drupal/core": {
-                "#2769407 - Views UI should offer a 'Treat NULL values as FALSE' on boolean field filtering to expose the already existing code path for handling this": "https://www.drupal.org/files/issues/2026-01-19/2769407-D11.3.x-116.patch",
+                "#2769407 - Views UI should offer a 'Treat NULL values as FALSE' on boolean field filtering to expose the already existing code path for handling this": "patches/core/2769407-D11.3.x-116-reroll-11.4.patch",
                 "#2842858 - Basic Auth module conflicts with server-level \"Site Lock\" implementations": "patches/core/basic_auth_route_check.patch"
             },
             "drupal/conditional_fields": {
-                "#3344587 - Support for field hidden by condition loosing its required status": "https://www.drupal.org/files/issues/2024-03-27/3344587-required-fields-that-59-with-fix.patch"
+                "#3344587 - Support for field hidden by condition loosing its required status": "patches/conditional_fields/3344587-required-fields-that-59-with-fix-reroll-4.0.0-alpha6.patch"
             },
             "drupal/quick_node_clone": {
                 "#3100117 - Inline blocks from layout builder not cloned properly": "patches/quick_node_clone/22.diff"
@@ -265,11 +264,8 @@
             "drupal/edwt": {
                 "Fix collapse firing twice after ajax load": "patches/edwt/fix-collapse.patch"
             },
-            "drupal/extlink": {
-                "#3523382 - configure extlink title": "patches/extlink/3523382.patch"
-            },
             "drupal/views_infinite_scroll": {
-                "#2852080 - Different item count for 1st and other pages": "https://www.drupal.org/files/issues/2025-09-17/Add-Page-Control-2852080-%2378.patch"
+                "#2852080 - Different item count for 1st and other pages": "patches/views_infinite_scroll/2852080-78-add-page-control.patch"
             },
             "vanderlee/syllable": {
                 "Fix warning when caching hyphenations": "patches/syllable/syllable-cache-warning.patch"

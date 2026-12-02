@@ -1,0 +1,294 @@
+diff --git a/config/schema/views_infinite_scroll.schema.yml b/config/schema/views_infinite_scroll.schema.yml
+index 0e22981..2c192c1 100644
+--- a/config/schema/views_infinite_scroll.schema.yml
++++ b/config/schema/views_infinite_scroll.schema.yml
+@@ -13,4 +13,13 @@ views.pager.infinite_scroll:
+           label: 'Automatically Load Content'
+         initially_load_all_pages:
+           type: boolean
+-          label: 'Initially load all pages'
++          label: 'Initially Load All Pages'
++    pagecontrol:
++      type: boolean
++      label: 'Enable Page Control'
++    items_first_page:
++      type: integer
++      label: 'Items on the First Page'
++    items_other_page:
++      type: integer
++      label: 'Items on the Other Pages'
+diff --git a/src/Plugin/views/pager/InfiniteScroll.php b/src/Plugin/views/pager/InfiniteScroll.php
+index 231c347..96dc95a 100644
+--- a/src/Plugin/views/pager/InfiniteScroll.php
++++ b/src/Plugin/views/pager/InfiniteScroll.php
+@@ -51,17 +51,16 @@ class InfiniteScroll extends SqlBase {
+    */
+   public function defineOptions() {
+     $options = parent::defineOptions();
++    $options['pagecontrol'] = ['default' => FALSE];
++    $options['offset'] = ['default' => 0];
++    $options['items_per_page'] = ['default' => 10];
++    $options['items_first_page'] = ['default' => 3];
++    $options['items_other_page'] = ['default' => 4];
+     $options['views_infinite_scroll'] = [
+       'contains' => [
+-        'button_text' => [
+-          'default' => $this->t('Load More'),
+-        ],
+-        'automatically_load_content' => [
+-          'default' => FALSE,
+-        ],
+-        'initially_load_all_pages' => [
+-          'default' => FALSE,
+-        ],
++        'button_text' => ['default' => $this->t('Load More')],
++        'automatically_load_content' => ['default' => FALSE],
++        'initially_load_all_pages' => ['default' => FALSE],
+       ],
+     ];
+     return $options;
+@@ -71,9 +70,24 @@ class InfiniteScroll extends SqlBase {
+    * {@inheritdoc}
+    */
+   public function summaryTitle() {
++    if ($this->options['pagecontrol']) {
++      return 'Pages info: First page ' . $this->formatPlural(
++        $this->options['items_first_page'],
++        '1 item',
++        '@count items'
++      ) . '; other pages ' . $this->formatPlural(
++        $this->options['items_other_page'],
++        '1 item',
++        '@count items'
++      );
++    }
++
+     $action = $this->options['views_infinite_scroll']['automatically_load_content'] ? $this->t('Automatic infinite scroll') : $this->t('Click to load');
+     $pages = $this->options['views_infinite_scroll']['initially_load_all_pages'] ? $this->t('Initially load all pages') : $this->t('Initially load one page');
+-    return $this->formatPlural($this->options['items_per_page'], '@action, @count item', '@action, @count items, @pages',
++    return $this->formatPlural(
++      $this->options['items_per_page'],
++      '@action, @count item',
++      '@action, @count items, @pages',
+       [
+         '@action' => $action,
+         '@count' => $this->options['items_per_page'],
+@@ -87,6 +101,75 @@ class InfiniteScroll extends SqlBase {
+    */
+   public function buildOptionsForm(&$form, FormStateInterface $form_state) {
+     parent::buildOptionsForm($form, $form_state);
++    unset($form['items_per_page']);
++    unset($form['offset']);
++
++    $form['offset'] = [
++      '#type' => 'number',
++      '#min' => 0,
++      '#title' => $this->t('Offset (number of items to skip)'),
++      '#description' => $this->t('For example, set this to 3 and the first 3 items will not be displayed.'),
++      '#default_value' => $this->options['offset'],
++      '#weight' => 0,
++      '#states' => [
++        'visible' => [
++          ':input[name="pager_options[pagecontrol]"]' => ['checked' => FALSE],
++        ],
++      ],
++    ];
++
++    $form['pagecontrol'] = [
++      '#type' => 'checkbox',
++      '#title' => $this->t('Enable page control'),
++      '#default_value' => $this->options['pagecontrol'] ?? 0,
++      '#description' => $this->t('Check this to control how many items are shown on the first and subsequent pages. For details, see the <a href=":url" target="_blank">View Pager Plugin project page</a>.', [
++        ':url' => 'https://www.drupal.org/project/view_pager_plugin',
++      ]),
++      '#weight' => -10,
++    ];
++
++    $form['items_per_page'] = [
++      '#title' => $this->t('Items per page'),
++      '#type' => 'number',
++      '#min' => 0,
++      '#description' => $this->t('Number of items to show per page'),
++      '#default_value' => $this->options['items_per_page'],
++      '#weight' => 0,
++      '#states' => [
++        'visible' => [
++          ':input[name="pager_options[pagecontrol]"]' => ['checked' => FALSE],
++        ],
++      ],
++    ];
++
++    $form['items_first_page'] = [
++      '#title' => $this->t('Items for the first page'),
++      '#type' => 'number',
++      '#min' => 0,
++      '#description' => $this->t('Set number of items for the first page'),
++      '#default_value' => $this->options['items_first_page'],
++      '#weight' => 0,
++      '#states' => [
++        'visible' => [
++          ':input[name="pager_options[pagecontrol]"]' => ['checked' => TRUE],
++        ],
++      ],
++    ];
++
++    $form['items_other_page'] = [
++      '#title' => $this->t('Items for the other pages'),
++      '#type' => 'number',
++      '#min' => 0,
++      '#description' => $this->t('Set number of items for the remaining pages'),
++      '#default_value' => $this->options['items_other_page'],
++      '#weight' => 0,
++      '#states' => [
++        'visible' => [
++          ':input[name="pager_options[pagecontrol]"]' => ['checked' => TRUE],
++        ],
++      ],
++    ];
++
+     $form['tags']['#access'] = FALSE;
+     $options = $this->options['views_infinite_scroll'];
+ 
+@@ -131,10 +214,25 @@ class InfiniteScroll extends SqlBase {
+    * {@inheritdoc}
+    */
+   public function query() {
+-    // Run the pant method which is sufficient if we're on the first page.
++    if ($this->options['pagecontrol']) {
++      $limit = $this->getItemsPerPage();
++      $offset_page = 0;
++      if ($this->options['items_other_page'] == $this->getItemsPerPage()) {
++        $offset_page = $this->options['items_first_page'] - $this->options['items_other_page'];
++      }
++      $offset = $this->current_page * $this->getItemsPerPage() + $offset_page;
++      $this->view->query->setLimit($limit);
++      $this->view->query->setOffset($offset);
++      if ($this->options['views_infinite_scroll']['initially_load_all_pages'] && !\Drupal::request()->isXmlHttpRequest() && $this->current_page > 0) {
++        $limit = (int) $this->options['items_first_page'] + ($this->current_page * (int) $this->options['items_other_page']);
++        $this->view->query->setLimit($limit);
++        $this->view->query->setOffset(0);
++      }
++      return;
++    }
++
+     parent::query();
+-    // If configured, for pages beyond the first, we want to show all items up
+-    // to the current page.
++
+     if ($this->options['views_infinite_scroll']['initially_load_all_pages'] && !\Drupal::request()->isXmlHttpRequest() && $this->current_page > 0) {
+       $limit = ($this->current_page + 1) * $this->options['items_per_page'];
+       $offset = $this->options['offset'];
+@@ -143,39 +241,94 @@ class InfiniteScroll extends SqlBase {
+     }
+   }
+ 
++  /**
++   * {@inheritdoc}
++   */
++  public function getItemsPerPage() {
++    if ($this->options['pagecontrol']) {
++      return $this->getCurrentPage() == 0 ? $this->options['items_first_page'] ?? 0 : $this->options['items_other_page'] ?? 0;
++    }
++    return $this->options['items_per_page'] ?? 0;
++  }
++
+   /**
+    * Returns the number of items in the next page.
+-   *
+-   * @return int
+-   *   The number of items in the next page.
+    */
+   protected function getNumberItemsLeft() {
+-    $items_per_page = (int) $this->view->getItemsPerPage();
+     $total = (int) $this->getTotalItems();
+-    $current_page = (int) $this->getCurrentPage() + 1;
++    $current_page = (int) $this->getCurrentPage();
++
++    if (!empty($this->options['pagecontrol'])) {
++      $items_per_page = ($current_page === 0) ? (int) $this->options['items_first_page'] : (int) $this->options['items_other_page'];
++    }
++    else {
++      $items_per_page = (int) $this->view->getItemsPerPage();
++    }
+ 
+-    // Default to the pager amount.
+     $next_page_count = $items_per_page;
+-    // Calculate the remaining items if we are at the 2nd to last page.
+-    if ($current_page >= ceil($total / $items_per_page) - 1) {
+-      $next_page_count = $total - ($current_page * $items_per_page);
+-      return $next_page_count;
++    $items_shown = 0;
++
++    if (!empty($this->options['pagecontrol'])) {
++      $next_page_count = $this->options['items_other_page'];
++      $items_shown = ($current_page === 0) ? $this->options['items_first_page'] : $this->options['items_first_page'] + ($current_page * $this->options['items_other_page']);
++    }
++    else {
++      $items_shown = ($current_page + 1) * $items_per_page;
++    }
++
++    if ($items_shown + $items_per_page > $total) {
++      $next_page_count = $total - $items_shown;
+     }
+     return $next_page_count;
+   }
+ 
++  /**
++   * {@inheritdoc}
++   */
++  public function updatePageInfo() {
++    if ($this->options['pagecontrol']) {
++      $this->pagerManager->createPager($this->getPagerTotal(), 1, $this->options['id']);
++      return;
++    }
++    parent::updatePageInfo();
++  }
++
+   /**
+    * Returns the number of items remaining over the next pages.
+-   *
+-   * @return int
+-   *   The number of items over the remaining pages.
+    */
+   protected function getRemainingNumberItems() {
+-    $items_per_page = (int) $this->view->getItemsPerPage();
+     $total = (int) $this->getTotalItems();
+-    $current_page = (int) $this->getCurrentPage() + 1;
++    $current_page = (int) $this->getCurrentPage();
++    $items_shown = 0;
++
++    if (!empty($this->options['pagecontrol'])) {
++      $items_shown = ($current_page === 0) ? $this->options['items_first_page'] : $this->options['items_first_page'] + ($current_page * $this->options['items_other_page']);
++      return max($total - $items_shown, 0);
++    }
++    $items_per_page = (int) $this->view->getItemsPerPage();
++    $items_shown = ($current_page + 1) * $items_per_page;
++    return max($total - $items_shown, 0);
++  }
++
++  /**
++   * {@inheritdoc}
++   */
++  public function preExecute(&$query) {
++    if ($this->options['pagecontrol']) {
++      $option = $this->getCurrentPage() == 0 ? 'items_first_page' : 'items_other_page';
++      $this->setItemsPerPage($this->options[$option]);
++    }
++  }
+ 
+-    return $total - ($current_page * $items_per_page);
++  /**
++   * {@inheritdoc}
++   */
++  public function getPagerTotal() {
++    if ($this->options['pagecontrol']) {
++      $math = $this->total_items - $this->options['items_first_page'];
++      return ceil($math / $this->options['items_other_page']) + 1;
++    }
++    return parent::getPagerTotal();
+   }
+ 
+-}
++}
+
+
