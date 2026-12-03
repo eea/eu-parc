@@ -1,9 +1,9 @@
 diff --git a/core/modules/basic_auth/basic_auth.services.yml b/core/modules/basic_auth/basic_auth.services.yml
-index ef001aae..2edc30a5 100644
+index af0de756..da8b2ddf 100644
 --- a/core/modules/basic_auth/basic_auth.services.yml
 +++ b/core/modules/basic_auth/basic_auth.services.yml
-@@ -1,7 +1,7 @@
- services:
+@@ -6,7 +6,7 @@ services:
+     autoconfigure: true
    basic_auth.authentication.basic_auth:
      class: Drupal\basic_auth\Authentication\Provider\BasicAuth
 -    arguments: ['@config.factory', '@user.auth', '@flood', '@entity_type.manager']
@@ -25,13 +25,13 @@ index d67801cd..8024677a 100644
  use Symfony\Component\HttpFoundation\Request;
  use Symfony\Component\HttpKernel\Exception\UnauthorizedHttpException;
 +use Symfony\Component\Routing\Route;
-
+ 
  /**
   * HTTP Basic authentication provider.
 @@ -48,6 +50,13 @@ class BasicAuth implements AuthenticationProviderInterface, AuthenticationProvid
     */
    protected $entityTypeManager;
-
+ 
 +  /**
 +   * The router service.
 +   *
@@ -60,7 +60,7 @@ index d67801cd..8024677a 100644
      $this->entityTypeManager = $entity_type_manager;
 +    $this->router = $router;
    }
-
+ 
    /**
 @@ -76,7 +88,24 @@ class BasicAuth implements AuthenticationProviderInterface, AuthenticationProvid
    public function applies(Request $request) {
@@ -86,5 +86,5 @@ index d67801cd..8024677a 100644
 +
 +    return FALSE;
    }
-
+ 
    /**

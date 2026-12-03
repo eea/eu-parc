@@ -1,0 +1,72 @@
+diff --git a/facets.libraries.yml b/facets.libraries.yml
+index ac5ff0b..45da4cb 100644
+--- a/facets.libraries.yml
++++ b/facets.libraries.yml
+@@ -31,7 +31,6 @@ widget:
+     - core/once
+ 
+ drupal.facets.link-widget:
+-  version: VERSION
+   js:
+     js/link-widget.js: {}
+   dependencies:
+diff --git a/js/checkbox-widget.js b/js/checkbox-widget.js
+index 85c5c9a..a371abe 100644
+--- a/js/checkbox-widget.js
++++ b/js/checkbox-widget.js
+@@ -64,7 +64,7 @@
+     var $link = $(this);
+     var active = $link.hasClass('is-active');
+     var description = $link.html();
+-    var href = $link.attr('href');
++    var href = $link.data('facetFilter') || $link.attr('href');
+     var id = $link.data('drupal-facet-item-id');
+ 
+     var checkbox = $('<input type="checkbox" class="facets-checkbox">')
+diff --git a/js/link-widget.js b/js/link-widget.js
+index 7290843..ef05b31 100644
+--- a/js/link-widget.js
++++ b/js/link-widget.js
+@@ -24,7 +24,7 @@
+             var clickHandler = function (e) {
+               e.preventDefault();
+ 
+-              $widget.trigger('facets_filter', [$(this).attr('href')]);
++              $widget.trigger('facets_filter', [$(this).data('facetFilter')]);
+             };
+ 
+             // Add correct CSS selector for the widget. The Facets JS API will
+diff --git a/src/Plugin/facets/widget/LinksWidget.php b/src/Plugin/facets/widget/LinksWidget.php
+index 1c505d5..ccb3617 100644
+--- a/src/Plugin/facets/widget/LinksWidget.php
++++ b/src/Plugin/facets/widget/LinksWidget.php
+@@ -3,8 +3,10 @@
+ namespace Drupal\facets\Plugin\facets\widget;
+ 
+ use Drupal\Core\Form\FormStateInterface;
++use Drupal\Core\Url;
+ use Drupal\facets\FacetInterface;
+ use Drupal\facets\Result\Result;
++use Drupal\facets\Result\ResultInterface;
+ use Drupal\facets\Widget\WidgetPluginBase;
+ 
+ /**
+@@ -193,4 +195,18 @@ class LinksWidget extends WidgetPluginBase {
+     return $form;
+   }
+ 
++  /**
++   * {@inheritDoc}
++   */
++  protected function prepareLink(ResultInterface $result) {
++    $link = parent::prepareLink($result);
++    if ($link['#url'] instanceof Url) {
++      // Remove the href from the anchor so that robots do not follow it
++      // This data attribute is handled by the link widget JS library.
++      $link['#attributes']['data-facet-filter'] = $link['#url']->toString();
++      $link['#url'] = Url::fromUserInput('#');
++    }
++    return $link;
++  }
++
+ }

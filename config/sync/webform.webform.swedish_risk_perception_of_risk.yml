@@ -19,8 +19,8 @@ elements: |-
     '#title': 'Samtycke och sammanhang'
     description:
       '#type': checkbox
-      '#title': 'ag bekräftar att jag har läst och accepterar informationen ovan.'
-      '#description': '<h4><span style="font-family:Satoshi;" lang="SV">Riskuppfattning hos riskkommunikatörer</span></h4><p class="p2">Din åsikt är viktig! Delta i en kort enkät om ”Riskuppfattning hos riskkommunikatörer” och låt din röst göra skillnad för en säkrare kemikaliehantering i Europa. Studien genomförs inom ramen för partnerskapet för riskbedömning av kemikalier (PARC, Partnership for the Assessment of Risks from Chemicals [https://www.eu-parc.eu/]).</p><p class="p3">Om PARC: PARC är en gemensam insats mellan 30 länder och tre europeiska myndigheter (EEA, Echa och Efsa) som syftar till att hantera utmaningar i samband med innovation inom ramen för kemikalieriskbedömning. Målet är att ta fram underlag för beslutsfattande på europeisk och nationell nivå genom att tillhandahålla tillförlitliga vetenskapliga data om medborgarnas exponering för kemiska föroreningar och deras eventuella hälsoeffekter. I Sverige samordnar Livsmedelsverket arbetet med enkäten.</p><p class="p3">Enkätens syfte: Vi är alla exponerade för en stor mängd kemikalier, varav vissa kan vara skadliga för hälsan. Det är mycket viktigt att informera om potentiella risker med dessa kemikalier. Syftet med denna enkät är att få en bättre inblick i de metoder som riskkommunikatörer vanligtvis använder, såväl som deras syn på riskuppfattning samt de farhågor och utmaningar som de möter när de informerar om faror och risker.</p><p class="p3">Enkätens fokus: Denna enkät handlar främst om riskkommunikation i vardagliga situationer, till skillnad från kriskommunikation, som avser kommunikation i situationer där brådskande beslut måste fattas. Det tar cirka 20&nbsp;minuter att fylla i enkäten.</p><p class="p3">Insamling och hantering av uppgifter: De uppgifter som samlas in är anonyma och kommer att behandlas konfidentiellt i enlighet med kraven i den allmänna dataskyddsförordningen. Svaren kommer att kombineras med andra svar när de analyseras av PARC:s forskningspartner. Om de vetenskapliga slutsatserna från denna enkät publiceras eller presenteras vid en konferens kommer resultaten att grupperas.</p><p class="p3">Rätt att inte delta eller att återkalla sitt deltagande: Ditt deltagande är helt frivilligt. Genom att fylla i och skicka in denna enkät ger du ditt samtycke till att delta. Du kan när som helst välja att återkalla ditt deltagande eller välja att inte delta alls, utan att du behöver ange någon anledning och utan att det medför några konsekvenser.</p><p class="p4"><br><br><strong>Tack för att du tar dig tid att hjälpa oss!</strong></p><p>&nbsp;</p>'
+      '#title': 'Jag bekräftar att jag har läst och accepterar informationen ovan.'
+      '#description': '<h4><span style="font-family:Satoshi;" lang="SV">Riskuppfattning hos riskkommunikatörer</span></h4><p><span lang="SV">Din åsikt är viktig! Delta i en kort enkät om ”Riskuppfattning hos riskkommunikatörer” och låt din röst göra skillnad för en säkrare kemikaliehantering i Europa. Studien genomförs inom ramen för partnerskapet för riskbedömning av kemikalier (PARC, Partnership for the Assessment of Risks from Chemicals [https://www.eu-parc.eu/]).</span></p><p><span lang="SV">Om PARC: PARC är en gemensam insats mellan 30 länder och tre europeiska myndigheter (EEA, Echa och Efsa) som syftar till att lyfta utmaningar inom ramen för kemikalieriskbedömning. Målet med PARC är att ta fram underlag för beslutsfattande på europeisk och nationell nivå genom att tillhandahålla tillförlitliga vetenskapliga data om allmänhetens exponering för kemiska föroreningar och deras eventuella hälsoeffekter. I Sverige samordnar Livsmedelsverket arbetet med enkäten.</span></p><p><span lang="SV">Enkätens syfte: Vi är alla exponerade för en stor mängd kemikalier varav vissa kan vara skadliga för hälsan. Det är mycket viktigt att informera om potentiella risker med dessa kemikalier. Syftet med denna enkät är att få en bättre inblick i de metoder som riskkommunikatörer vanligtvis använder, såväl som deras syn på riskuppfattning samt de farhågor och utmaningar som de möter när de informerar om faror och risker.</span></p><p><span lang="SV">Enkätens fokus: Denna enkät handlar främst om riskkommunikation i vardagliga situationer, till skillnad från kriskommunikation som avser kommunikation i situationer där brådskande beslut måste fattas. Det tar cirka 20&nbsp;minuter att fylla i enkäten.</span></p><p><span lang="SV">Insamling och hantering av uppgifter: De uppgifter som samlas in är anonyma och kommer att behandlas konfidentiellt i enlighet med kraven i den allmänna dataskyddsförordningen. Svaren kommer att kombineras med andra svar när de analyseras av forskare inom PARC . Om de vetenskapliga slutsatserna från denna enkät publiceras eller presenteras </span><a><span lang="SV">på en konferens&nbsp;</span></a><span lang="SV">kommer resultaten att grupperas.</span></p><p><span lang="SV">Rättighet att inte delta eller att återkalla sitt deltagande: Ditt deltagande är helt frivilligt. Genom att fylla i och skicka in denna enkät ger du ditt samtycke till att delta. Du kan när som helst välja att återkalla ditt deltagande eller att välja att inte delta alls utan att du behöver ange någon anledning och utan att det medför några konsekvenser.</span><br><br><strong>Tack för att du tar dig tid att hjälpa oss!</strong></p>'
       '#description_display': before
       '#required': true
   section_1_demographics_and_personal_information:
@@ -28,18 +28,18 @@ elements: |-
     '#title': "1.\tAvsnitt: Yrkesbakgrund"
     county:
       '#type': textfield
-      '#title': 'Ditt bosättningsland:'
+      '#title': '1.1 Hemland:'
       '#size': 1
       '#required': true
     age:
       '#type': number
-      '#title': 'Din nuvarande ålder:'
+      '#title': '1.2 Ålder:'
       '#required': true
       '#min': 16
       '#max': 99
     in_which_sector_are_you_working_other:
       '#type': webform_checkboxes_other
-      '#title': "1.1.\tI vilken bransch arbetar du?"
+      '#title': "1.3\tI vilken bransch arbetar du?"
       '#multiple': 2
       '#options':
         'Statlig myndighet.': 'Statlig myndighet.'
@@ -52,7 +52,7 @@ elements: |-
       '#required': true
     the_chemical_hazards_risks_that_you_are_communicating_are_relate:
       '#type': webform_checkboxes_other
-      '#title': "1.2.\tDe kemiska faror/risker som du informerar om avser följande: (Välj alla tillämpliga alternativ.)"
+      '#title': "1.4\tDe kemiska faror/risker som du informerar om avser följande: (Välj alla tillämpliga alternativ.)"
       '#options':
         'Livsmedel (livsmedelssäkerhet).': 'Livsmedel (livsmedelssäkerhet).'
         'Miljö (mark, luft, vatten osv.).': 'Miljö (mark, luft, vatten osv.).'
@@ -63,7 +63,7 @@ elements: |-
       '#required': true
     6_how_many_years_of_experience_do_you_have_in_risk_communication:
       '#type': radios
-      '#title': "1.3.\tHur många års erfarenhet har du av riskkommunikation?"
+      '#title': "1.5\tHur många års erfarenhet har du av riskkommunikation?"
       '#options':
         'mindre än 2 år': 'mindre än 2 år'
         '2–5 år': '2–5 år'
@@ -73,17 +73,17 @@ elements: |-
       '#required': true
     7_how_often_do_you_practice_risk_communication:
       '#type': radios
-      '#title': "1.4.\tHur ofta arbetar du med riskkommunikation?"
+      '#title': "1.6\tHur ofta arbetar du med riskkommunikation?"
       '#options':
         'dagligen/varje vecka': 'dagligen/varje vecka'
         'varje månad': 'varje månad'
-        'under ett par månader': 'under ett par månader'
+        'med några månaders mellanrum': 'med några månaders mellanrum'
         årligen: årligen
         aldrig: aldrig
       '#required': true
     8_who_is_the_main_audience_that_you_address_your_communication_t:
       '#type': webform_radios_other
-      '#title': "1.5.\tVilken är den huvudsakliga målgruppen för din riskkommunikation?"
+      '#title': "1.7\tVilken är den huvudsakliga målgruppen för din riskkommunikation?"
       '#options':
         Allmänheten.: Allmänheten.
       '#other__option_label': 'Särskilda målgrupper'
@@ -91,21 +91,21 @@ elements: |-
       '#required': true
     9_what_is_your_scientific_discipline_choose_all_that_apply:
       '#type': webform_checkboxes_other
-      '#title': "1.6.\tVad är din vetenskapliga disciplin? (Välj alla tillämpliga alternativ.)"
+      '#title': "1.8\tVad är din vetenskapliga disciplin? (Välj alla tillämpliga alternativ.)"
       '#multiple': 2
       '#options':
-        Kemiingenjör/kemist/toxikolog.: 'Chemical engineer / chemist / toxicologist'
-        Livsmedelsforskare/livsmedelstekniker/mikrobiolog.: Livsmedelsforskare/livsmedelstekniker/mikrobiolog.
+        Kemiingenjör/kemist/toxikolog.: 'Kemiingenjör / kemist / toxikolog '
+        'Forskare inom livsmedel/livsmedelstekniker/mikrobiolog.': 'Forskare inom livsmedel/livsmedelstekniker/mikrobiolog.'
         'Expert på folkhälsa.': 'Expert på folkhälsa.'
         Nutritionist.: Nutritionist.
-        Miljö-/jordbruksforskare.: Miljö-/jordbruksforskare.
+        'Forskare inom miljö/jordbruk.': 'Forskare inom miljö/jordbruk.'
         Kommunikationsexpert/samhällsvetare.: Kommunikationsexpert/samhällsvetare.
       '#other__option_label': Annan
       '#other__placeholder': 'ange:'
       '#required': true
     9_how_often_do_you_receive_communication_training_e_g_training_b:
       '#type': radios
-      '#title': "1.7.\tHur ofta deltar du i kommunikationsutbildningar (utbildning med kommunikationsexperter, besök på andra kommunikationsavdelningar, deltagande i seminarier/webbseminarier/kurser osv.)?"
+      '#title': "1.9\tHur ofta deltar du i kommunikationsutbildningar (utbildning med kommunikationsexperter, besök på andra kommunikationsavdelningar, deltagande i seminarier/webbinarier/kurser osv.)?"
       '#options':
         Aldrig.: Aldrig.
         'Med jämna mellanrum (t.ex. vartannat till vart femte år).': 'Med jämna mellanrum (t.ex. vartannat till vart femte år).'
@@ -113,7 +113,7 @@ elements: |-
       '#required': true
     11_how_satisfied_were_you_with_the_communication_training_provid:
       '#type': radios
-      '#title': "1.8.\tHur nöjd var du med den kommunikationsutbildning som du deltog i?"
+      '#title': "1.10\tHur nöjd var du med den kommunikationsutbildning som du deltog i?"
       '#options':
         'Inte alls nöjd.': 'Inte alls nöjd.'
         'Någorlunda nöjd.': 'Någorlunda nöjd.'
@@ -127,7 +127,7 @@ elements: |-
             '!value': Aldrig.
     12_do_you_believe_that_communication_training_is_necessary_for_y:
       '#type': radios
-      '#title': "1.9.\tAnser du att kommunikationsutbildning är nödvändig för din nuvarande tjänst?"
+      '#title': "1.11\tAnser du att kommunikationsutbildning är nödvändig för din nuvarande tjänst?"
       '#options':
         Ja.: Ja.
         Nej.: Nej.
@@ -146,7 +146,7 @@ elements: |-
         'Otydlig rollfördelning.': 'Otydlig rollfördelning.'
         'Otydlig ansvarsfördelning.': 'Otydlig ansvarsfördelning.'
         'Otillräckliga budgetanslag inom kommunikation.': 'Otillräckliga budgetanslag inom kommunikation.'
-        'Inblandning av riskhanterare avseende   när något ska kommuniceras och vad som ska kommuniceras.': 'Inblandning av riskhanterare avseende   när något ska kommuniceras och vad som ska kommuniceras.'
+        'Riskhanterares inblandning avseende när och vad som något ska kommuniceras.': 'Riskhanterares inblandning avseende när och vad som något ska kommuniceras.'
       '#other__option_label': Övrigt
       '#other__placeholder': 'ange:'
       '#required': true
@@ -167,14 +167,14 @@ elements: |-
             value: Ja.
     14_do_you_evaluate_each_time_whether_the_chemical_hazard_risk_yo:
       '#type': radios
-      '#title': "1.10.\tBedömer du varje gång om den kemiska faran/risken som du informerar om har stort inflytande/stor inverkan eller inte? (Reaktioner från allmänheten?)"
+      '#title': '2.4 Bedömer du varje gång om den kemiska faran/risken som du informerar om har stort inflytande/stor inverkan eller inte? (Reaktioner från allmänheten?)'
       '#options':
         Ja: Ja
         Nej: Nej
       '#required': true
     14_1_if_you_answered_yes_in_previous_question_how_do_you_evaluat:
       '#type': textfield
-      '#title': "2.4.\tOm du svarade JA på föregående fråga, hur bedömer du detta?"
+      '#title': "2.5\tOm du svarade JA på föregående fråga, hur bedömer du detta?"
       '#required': true
       '#states':
         visible:
@@ -182,7 +182,7 @@ elements: |-
             value: Ja
     15_how_much_do_you_believe_you_influence_the_target_audience:
       '#type': radios
-      '#title': "2.5.\tI vilken utsträckning påverkar du målgruppen?"
+      '#title': "2.6\tI vilken utsträckning påverkar du målgruppen?"
       '#options':
         'Inte alls.': 'Inte alls.'
         'I liten utsträckning. ': 'I liten utsträckning. '
@@ -192,10 +192,10 @@ elements: |-
       '#required': true
     in_regard_to_the_previous_question_on_what_do_you_base_your_answ:
       '#type': webform_checkboxes_other
-      '#title': "2.6.\tNär det gäller föregående fråga, vad baserar du ditt svar på? (Välj alla tillämpliga alternativ.)"
+      '#title': "2.7\tNär det gäller föregående fråga, vad baserar du ditt svar på? (Välj alla tillämpliga alternativ.)"
       '#options':
         'Reaktioner från medierna (tv, radio, press).': 'Reaktioner från medierna (tv, radio, press).'
-        'Publikationer/inlägg på webbplatser, personliga bloggar och sociala medier.': 'Publikationer/inlägg på webbplatser, personliga bloggar och sociala medier.'
+        'Publicering/inlägg på webbplatser, personliga bloggar och sociala medier.': 'Publicering/inlägg på webbplatser, personliga bloggar och sociala medier.'
         'Uppföljning genom en enkätbaserad konsumentundersökning.': 'Uppföljning genom en enkätbaserad konsumentundersökning.'
         'Direkt återkoppling genom personlig kommunikation (t.ex. samtal, telefonsamtal, e-postmeddelanden eller andra meddelanden).': 'Direkt återkoppling genom personlig kommunikation (t.ex. samtal, telefonsamtal, e-postmeddelanden eller andra meddelanden).'
       '#other__option_label': Övrigt
@@ -203,15 +203,15 @@ elements: |-
       '#required': true
     17_when_communicating_a_chemical_hazard_risk_do_you_usually:
       '#type': radios
-      '#title': "2.7.\tNär du informerar om kemiska faror/risker, brukar du då"
+      '#title': "2.8\tNär du informerar om kemiska faror/risker, brukar du då"
       '#options':
-        'formulera ditt eget budskap?': 'formulera ditt eget budskap?'
-        'förmedla budskapet exakt så som det har formulerats av riskbedömarna?': 'förmedla budskapet exakt så som det har formulerats av riskbedömarna?'
-        'anpassa eller omformulera budskapet från andra källor?': 'anpassa eller omformulera budskapet från andra källor?'
+        'Formulera ditt eget budskap?': 'Formulera ditt eget budskap?'
+        'Förmedla budskapet exakt så som det har formulerats av riskbedömarna?': 'Förmedla budskapet exakt så som det har formulerats av riskbedömarna?'
+        'Anpassa eller omformulera budskapet från andra källor?': 'Anpassa eller omformulera budskapet från andra källor?'
       '#required': true
     18_have_you_ever_personally_experienced_a_health_effect_from_exp:
       '#type': radios
-      '#title': "2.8.\tHar du själv upplevt några hälsoeffekter till följd av exponering för kemiska faror (t.ex. förorenade livsmedel, rengöringsmedel eller bekämpningsmedel)?"
+      '#title': "2.9\tHar du själv upplevt några hälsoeffekter till följd av exponering för kemiska faror (t.ex. förorenade livsmedel, rengöringsmedel eller bekämpningsmedel)?"
       '#options':
         Ja: Ja
         Nej: Nej
@@ -219,7 +219,7 @@ elements: |-
       '#required': true
     if_yes_did_this_experience_affect_the_way_you_communicate_or_thi:
       '#type': textfield
-      '#title': "2.9.\tOm ja, har detta påverkat ditt sätt att kommunicera om faran eller din uppfattning om den?"
+      '#title': "2.10\tOm ja, har detta påverkat ditt sätt att kommunicera om faran eller din uppfattning om den?"
       '#required': true
       '#states':
         visible:
@@ -230,13 +230,13 @@ elements: |-
     '#title': "3.\tAvsnitt: Utveckling av riskkommunikation"
     when_communicating_with_the_target_audience_on_risk_how_importan:
       '#type': webform_likert
-      '#title': "3.1.\tHur viktigt är följande när man kommunicerar med målgruppen om risker?"
+      '#title': "3.1.\tHur viktigt är följande när man kommunicerar om risker med målgruppen?"
       '#required': true
       '#questions':
-        'Användning av visuella illustrationer av risker med hjälp av grafer, diagram, bilder och kartor.': 'Användning av visuella illustrationer av risker med hjälp av grafer, diagram, bilder och kartor.'
-        'Jämförelser mellan olika faror/risker efter sannolikhet.': 'Jämförelser mellan olika faror/risker efter sannolikhet.'
+        'Visualisera risker med hjälp av grafer, diagram, bilder och kartor.': 'Visualisera risker med hjälp av grafer, diagram, bilder och kartor.'
+        'Jämförelser mellan olika faror/risker utifrån sannolikhet.': 'Jämförelser mellan olika faror/risker utifrån sannolikhet.'
         'Beskrivning av alla osäkerhetsfaktorer som rör risken.': 'Beskrivning av alla osäkerhetsfaktorer som rör risken.'
-        'Numeriska hälsobaseraderiktvärden (t.ex. tolerabelt dagligt intag för en viss kemikalie uttryckt i siffror).': 'Numeriska hälsobaseraderiktvärden (t.ex. tolerabelt dagligt intag för en viss kemikalie uttryckt i siffror).'
+        'Numeriska hälsobaserade riktvärden (t.ex. tolerabelt dagligt intag för en viss kemikalie uttryckt i siffror).': 'Numeriska hälsobaserade riktvärden (t.ex. tolerabelt dagligt intag för en viss kemikalie uttryckt i siffror).'
         'Beskrivning av olika risker för olika grupper av personer (t.ex. skillnader i risk mellan olika yrkesgrupper).': 'Beskrivning av olika risker för olika grupper av personer (t.ex. skillnader i risk mellan olika yrkesgrupper).'
         'Information om skillnaden mellan långvarig och kortvarig exponering för faror.': 'Information om skillnaden mellan långvarig och kortvarig exponering för faror.'
         'Information om allmänhetens underskattning av risker (t.ex. när riskkommunikatören har kännedom om att allmänheten underskattar ': 'Information om allmänhetens underskattning av risker (t.ex. när riskkommunikatören har kännedom om att allmänheten underskattar hur farliga vissa kemikalier faktiskt är).'
@@ -269,7 +269,7 @@ elements: |-
       '#questions':
         'När man informerar om risker är det viktigt att skilja mellan fara och risk.': 'När man informerar om risker är det viktigt att skilja mellan fara och risk.'
         'Riskkommunikation bör inte påverkas av allmänhetens uppfattning om risker.': 'Riskkommunikation bör inte påverkas av allmänhetens uppfattning om risker.'
-        'De principer (t.ex. objektivitet och opartiskhet) som riskkommunikation bygger på är desamma inom alla sektorer (t.ex. för kemis': 'De principer (t.ex. objektivitet och opartiskhet) som riskkommunikation bygger på är desamma inom alla sektorer (t.ex. för kemiska faror och smittsamma sjukdomar).'
+        'De principer (t.ex. objektivitet och opartiskhet) som riskkommunikation bygger på är desamma inom alla sektorer (t.ex. för kemis': 'De principerna (t.ex. objektivitet och opartiskhet) som riskkommunikation bygger på är desamma inom alla sektorer (t.ex. för kemiska faror och smittsamma sjukdomar).'
         'Att beskriva alla osäkerhetsfaktorer som rör risker och faror gör att människor blir förvirrade.': 'Att beskriva alla osäkerhetsfaktorer som rör risker och faror gör att människor blir förvirrade.'
         'Riskkommunikation bör ske i samarbete med berörda intressenter.': 'Riskkommunikation bör ske i samarbete med berörda intressenter.'
         'Nyhetsmedierna är mer intresserade av kriskommunikation, där riskerna ofta framställs på ett överdrivet sätt.': 'Nyhetsmedierna är mer intresserade av kriskommunikation, där riskerna ofta framställs på ett överdrivet sätt.'
@@ -287,13 +287,13 @@ elements: |-
       '#title': "4.1.\tAnge i vilken utsträckning du håller med eller inte håller med om följande påståenden om riskuppfattning."
       '#required': true
       '#questions':
-        'Människors riskuppfattning omfattar/beror på deras övertygelser och attityder.': 'Människors riskuppfattning omfattar/beror på deras övertygelser och attityder.'
+        'Människors riskuppfattning beror på deras övertygelser och attityder.': 'Människors riskuppfattning beror på deras övertygelser och attityder.'
         'Riskuppfattning påverkas inte av människors bedömningar och känslor (personliga erfarenheter).': 'Riskuppfattning påverkas inte av människors bedömningar och känslor (personliga erfarenheter).'
         'Riskuppfattning återspeglar  kulturella och sociala inställningar som människor har gentemot faror.': 'Riskuppfattning återspeglar  kulturella och sociala inställningar som människor har gentemot faror.'
-        'Riskkommunikation bör baseras på resultat från riskbedömningar, men bör även ta hänsyn till hur lekmän uppfattar faran och dess ': 'Riskkommunikation bör baseras på resultat från riskbedömningar, men bör även ta hänsyn till hur lekmän uppfattar faran och dess betydelse. bör baseras på resultat från riskbedömningar, men bör även ta hänsyn till hur lekmän uppfattar faran och dess betydelse.'
-        'Människor som tidigare har upplevt en händelse kopplad till en fara tenderar att uppleva att sannolikheten för att utsättas för ': 'Människor som tidigare har upplevt en händelse kopplad till en fara tenderar att uppleva att sannolikheten för att utsättas för den igen är större, jämfört med dem som aldrig har varit utsatta för den.'
+        'Riskkommunikation bör baseras på resultat från riskbedömningar, men bör även ta hänsyn till hur lekmän uppfattar faran och dess ': 'Riskkommunikation bör baseras på resultat från riskbedömningar, men bör även ta hänsyn till hur lekmän uppfattar faran och dess betydelse. '
+        'Människor som tidigare har upplevt en händelse kopplad till en fara tenderar att uppleva att sannolikheten för att utsättas för ': 'Människor som tidigare har upplevt en händelse kopplad till en fara tenderar att uppleva att sannolikheten för att utsättas för den igen är större jämfört med dem som aldrig har varit utsatta för den.'
         'När människor får kännedom om en fara för första gången tenderar de att uppfatta den nya faran som mer sannolik att inträffa än ': 'När människor får kännedom om en fara för första gången tenderar de att uppfatta den nya faran som mer sannolik att inträffa än andra välkända faror.'
-        'Ju mer specifik kunskap människor får om en fara, desto mindre förlitar de sig på sin intuition när det gäller risker kopplade t': 'Ju mer specifik kunskap människor får om en fara, desto mindre förlitar de sig på sin intuition när det gäller risker kopplade till denna fara.'
+        'Ju mer specifik kunskap människor får om en fara desto mindre förlitar de sig på sin intuition när det gäller risker kopplade t': 'Ju mer specifik kunskap människor får om en fara, desto mindre förlitar de sig på sin intuition när det gäller risker kopplade till denna fara.'
         'Förtroendet för riskkommunikatören är viktigare än själva informationen.': 'Förtroendet för riskkommunikatören är viktigare än själva informationen.'
       '#answers':
         'Håller inte alls med': 'Håller inte alls med'

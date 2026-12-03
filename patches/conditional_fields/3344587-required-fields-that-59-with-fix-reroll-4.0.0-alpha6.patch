@@ -1,0 +1,126 @@
+diff --git a/src/ConditionalFieldsFormHelper.php b/src/ConditionalFieldsFormHelper.php
+index 7004904..39051e8 100644
+--- a/src/ConditionalFieldsFormHelper.php
++++ b/src/ConditionalFieldsFormHelper.php
+@@ -669,7 +669,6 @@ class ConditionalFieldsFormHelper {
+ 
+     if (!empty($field_errors)) {
+       $form_state_addition['errors'] = $field_errors;
+-      return;
+     }
+ 
+     $field_state_values_count = count($form_state->getValue('conditional_fields_untriggered_dependents'));
+diff --git a/tests/src/FunctionalJavascript/ConditionalFieldTestBase.php b/tests/src/FunctionalJavascript/ConditionalFieldTestBase.php
+index f32d665..bed7e8c 100644
+--- a/tests/src/FunctionalJavascript/ConditionalFieldTestBase.php
++++ b/tests/src/FunctionalJavascript/ConditionalFieldTestBase.php
+@@ -30,6 +30,7 @@ abstract class ConditionalFieldTestBase extends WebDriverTestBase {
+     'datetime',
+     'field_ui',
+     'taxonomy',
++    'options'
+   ];
+ 
+   /**
+diff --git a/tests/src/FunctionalJavascript/ConditionalFieldTextfieldTest.php b/tests/src/FunctionalJavascript/ConditionalFieldTextfieldTest.php
+index cde3796..90e02f8 100644
+--- a/tests/src/FunctionalJavascript/ConditionalFieldTextfieldTest.php
++++ b/tests/src/FunctionalJavascript/ConditionalFieldTextfieldTest.php
+@@ -80,11 +80,96 @@ class ConditionalFieldTextfieldTest extends ConditionalFieldTestBase implements
+       ->save();
+   }
+ 
++  public function testVisibleValueWidgetWithRequiredFieldDependency() {
++    // Create field controller
++    $field_settings = [
++      'field_name' => 'field_a',
++      'label' => 'Field A',
++      'entity_type' => 'node',
++      'type' => 'list_integer',
++      'cardinality' => 1,
++      'settings' => [
++        'allowed_values' => [
++          1 => 'Option 1',
++          2 => 'Option 2',
++        ],
++      ],
++    ];
++    FieldStorageConfig::create($field_settings)->save();
++    FieldConfig::create(array(
++      'field_name' => 'field_a',
++      'bundle' => 'article',
++      'label' => 'Field A',
++      'entity_type' => 'node',
++      'required' => TRUE
++    ))->save();
++
++    EntityFormDisplay::load('node.article.default')
++      ->setComponent('field_a', ['type' => 'options_buttons'])
++      ->save();
++
++    // Create field B.
++    $fieldStorageDefinition = [
++      'field_name' => 'field_b',
++      'entity_type' => 'node',
++      'type' => 'text',
++      'cardinality' => 1,
++    ];
++    $fieldStorage = FieldStorageConfig::create($fieldStorageDefinition);
++    $fieldStorage->save();
++    FieldConfig::create([
++      'field_name' => 'field_b',
++      'entity_type' => 'node',
++      'bundle' => 'article',
++      'required' => TRUE
++    ])->save();
++    EntityFormDisplay::load('node.article.default')
++      ->setComponent('field_b', ['type' => 'text_textfield'])
++      ->save();
++
++    // Create field C.
++    $fieldStorageDefinition = [
++      'field_name' => 'field_c',
++      'entity_type' => 'node',
++      'type' => 'text',
++      'cardinality' => 1,
++    ];
++    $fieldStorage = FieldStorageConfig::create($fieldStorageDefinition);
++    $fieldStorage->save();
++    FieldConfig::create([
++      'field_name' => 'field_c',
++      'entity_type' => 'node',
++      'bundle' => 'article',
++      'required' => TRUE
++    ])->save();
++    EntityFormDisplay::load('node.article.default')
++      ->setComponent('field_c', ['type' => 'text_textfield'])
++      ->save();
++
++    $page = $this->getSession()->getPage();
++    $this->baseTestSteps();
++    // configure conditions for field b and c.
++    $this->createCondition('field_b', 'field_a', 'visible', 'value');
++    $page->findField('edit-field-a-1')->click();
++    $page->findButton('Save settings')->click();
++    $this->drupalGet('admin/structure/conditional_fields/node/article');
++    $this->createCondition('field_c', 'field_a', 'visible', 'value');
++    $page->findField('edit-field-a-2')->click();
++    $page->findButton('Save settings')->click();
++
++    $this->drupalGet('node/add/article');
++
++    $page->findField('edit-title-0-value')->setValue('my title');
++    $page->findField('edit-field-a-1')->click();
++    $page->findField('edit-field-b-0-value')->setValue('b value');
++    $page->findButton('Save')->click();
++    $this->assertSession()->pageTextContains('Article my title has been created.');
++  }
++
+   /**
+    * {@inheritdoc}
+    */
+   public function testVisibleValueWidget() {
+-
+     $this->baseTestSteps();
+ 
+     // Visit a ConditionalFields configuration page for Content bundles.

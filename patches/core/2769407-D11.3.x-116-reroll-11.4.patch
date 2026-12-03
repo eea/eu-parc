@@ -1,0 +1,1054 @@
+diff --git a/core/modules/block_content/config/optional/views.view.block_content.yml b/core/modules/block_content/config/optional/views.view.block_content.yml
+index 5739ae7..f3819f3 100644
+--- a/core/modules/block_content/config/optional/views.view.block_content.yml
++++ b/core/modules/block_content/config/optional/views.view.block_content.yml
+@@ -438,6 +438,7 @@ display:
+             default_group: All
+             default_group_multiple: {  }
+             group_items: {  }
++          accept_null: false
+       style:
+         type: table
+         options:
+diff --git a/core/modules/comment/config/optional/views.view.comment.yml b/core/modules/comment/config/optional/views.view.comment.yml
+index f3edd69..b3f1125 100644
+--- a/core/modules/comment/config/optional/views.view.comment.yml
++++ b/core/modules/comment/config/optional/views.view.comment.yml
+@@ -636,6 +636,7 @@ display:
+             default_group: All
+             default_group_multiple: {  }
+             group_items: {  }
++          accept_null: false
+         subject:
+           id: subject
+           table: comment_field_data
+@@ -1450,6 +1451,7 @@ display:
+             default_group: All
+             default_group_multiple: {  }
+             group_items: {  }
++          accept_null: false
+         subject:
+           id: subject
+           table: comment_field_data
+diff --git a/core/modules/comment/config/optional/views.view.comments_recent.yml b/core/modules/comment/config/optional/views.view.comments_recent.yml
+index 7c4d8c6..5cddba7 100644
+--- a/core/modules/comment/config/optional/views.view.comments_recent.yml
++++ b/core/modules/comment/config/optional/views.view.comments_recent.yml
+@@ -202,6 +202,7 @@ display:
+             operator: ''
+             operator_limit_selection: false
+             operator_list: {  }
++          accept_null: false
+         status_node:
+           id: status_node
+           table: node_field_data
+@@ -216,6 +217,7 @@ display:
+             operator: ''
+             operator_limit_selection: false
+             operator_list: {  }
++          accept_null: false
+       style:
+         type: html_list
+         options:
+diff --git a/core/modules/media/config/optional/views.view.media.yml b/core/modules/media/config/optional/views.view.media.yml
+index 329ac24..eeeec3b 100644
+--- a/core/modules/media/config/optional/views.view.media.yml
++++ b/core/modules/media/config/optional/views.view.media.yml
+@@ -714,6 +714,7 @@ display:
+                 title: Unpublished
+                 operator: '='
+                 value: '0'
++          accept_null: false
+         status_extra:
+           id: status_extra
+           table: media_field_data
+diff --git a/core/modules/media_library/config/install/views.view.media_library.yml b/core/modules/media_library/config/install/views.view.media_library.yml
+index 7097481..98e9411 100644
+--- a/core/modules/media_library/config/install/views.view.media_library.yml
++++ b/core/modules/media_library/config/install/views.view.media_library.yml
+@@ -276,6 +276,7 @@ display:
+                 title: Unpublished
+                 operator: '='
+                 value: '0'
++          accept_null: false
+         name:
+           id: name
+           table: media_field_data
+@@ -969,6 +970,7 @@ display:
+             default_group: All
+             default_group_multiple: {  }
+             group_items: {  }
++          accept_null: false
+         name:
+           id: name
+           table: media_field_data
+@@ -1049,6 +1051,7 @@ display:
+             default_group: All
+             default_group_multiple: {  }
+             group_items: {  }
++          accept_null: false
+       filter_groups:
+         operator: AND
+         groups:
+@@ -1257,6 +1260,7 @@ display:
+             default_group: All
+             default_group_multiple: {  }
+             group_items: {  }
++          accept_null: false
+         name:
+           id: name
+           table: media_field_data
+@@ -1337,6 +1341,7 @@ display:
+             default_group: All
+             default_group_multiple: {  }
+             group_items: {  }
++          accept_null: false
+       filter_groups:
+         operator: AND
+         groups:
+diff --git a/core/modules/node/config/optional/views.view.archive.yml b/core/modules/node/config/optional/views.view.archive.yml
+index fefa776..99ce472 100644
+--- a/core/modules/node/config/optional/views.view.archive.yml
++++ b/core/modules/node/config/optional/views.view.archive.yml
+@@ -110,6 +110,7 @@ display:
+             operator: '0'
+             operator_limit_selection: false
+             operator_list: {  }
++          accept_null: false
+         langcode:
+           id: langcode
+           table: node_field_data
+diff --git a/core/modules/node/config/optional/views.view.content.yml b/core/modules/node/config/optional/views.view.content.yml
+index 09ba3dc..327220a 100644
+--- a/core/modules/node/config/optional/views.view.content.yml
++++ b/core/modules/node/config/optional/views.view.content.yml
+@@ -475,6 +475,7 @@ display:
+                 title: Unpublished
+                 operator: '='
+                 value: '0'
++          accept_null: false
+         langcode:
+           id: langcode
+           table: node_field_data
+diff --git a/core/modules/node/config/optional/views.view.frontpage.yml b/core/modules/node/config/optional/views.view.frontpage.yml
+index 8a46368..ae3b320 100644
+--- a/core/modules/node/config/optional/views.view.frontpage.yml
++++ b/core/modules/node/config/optional/views.view.frontpage.yml
+@@ -171,6 +171,7 @@ display:
+             default_group: All
+             default_group_multiple: {  }
+             group_items: {  }
++          accept_null: false
+         status:
+           id: status
+           table: node_field_data
+@@ -184,6 +185,7 @@ display:
+             operator: ''
+             operator_limit_selection: false
+             operator_list: {  }
++          accept_null: false
+         langcode:
+           id: langcode
+           table: node_field_data
+diff --git a/core/modules/node/config/optional/views.view.glossary.yml b/core/modules/node/config/optional/views.view.glossary.yml
+index 868d51f..b4ea81a 100644
+--- a/core/modules/node/config/optional/views.view.glossary.yml
++++ b/core/modules/node/config/optional/views.view.glossary.yml
+@@ -274,6 +274,7 @@ display:
+             operator: ''
+             operator_limit_selection: false
+             operator_list: {  }
++          accept_null: false
+         langcode:
+           id: langcode
+           table: node_field_data
+diff --git a/core/modules/taxonomy/config/optional/views.view.taxonomy_term.yml b/core/modules/taxonomy/config/optional/views.view.taxonomy_term.yml
+index b343481..1296558 100644
+--- a/core/modules/taxonomy/config/optional/views.view.taxonomy_term.yml
++++ b/core/modules/taxonomy/config/optional/views.view.taxonomy_term.yml
+@@ -210,6 +210,7 @@ display:
+             default_group: All
+             default_group_multiple: {  }
+             group_items: {  }
++          accept_null: false
+       style:
+         type: default
+         options:
+diff --git a/core/modules/user/config/optional/views.view.user_admin_people.yml b/core/modules/user/config/optional/views.view.user_admin_people.yml
+index 001c3e2..2d48437 100644
+--- a/core/modules/user/config/optional/views.view.user_admin_people.yml
++++ b/core/modules/user/config/optional/views.view.user_admin_people.yml
+@@ -612,6 +612,7 @@ display:
+                 title: Blocked
+                 operator: '='
+                 value: '0'
++          accept_null: false
+         roles_target_id:
+           id: roles_target_id
+           table: user__roles
+@@ -732,6 +733,7 @@ display:
+             default_group: All
+             default_group_multiple: {  }
+             group_items: {  }
++          accept_null: false
+         uid_raw:
+           id: uid_raw
+           table: users_field_data
+diff --git a/core/modules/user/config/optional/views.view.who_s_new.yml b/core/modules/user/config/optional/views.view.who_s_new.yml
+index ef81f19..03dd33f 100644
+--- a/core/modules/user/config/optional/views.view.who_s_new.yml
++++ b/core/modules/user/config/optional/views.view.who_s_new.yml
+@@ -108,6 +108,7 @@ display:
+             operator: '0'
+             operator_limit_selection: false
+             operator_list: {  }
++          accept_null: false
+         access:
+           id: access
+           table: users_field_data
+diff --git a/core/modules/user/config/optional/views.view.who_s_online.yml b/core/modules/user/config/optional/views.view.who_s_online.yml
+index d5a76db..a44a476 100644
+--- a/core/modules/user/config/optional/views.view.who_s_online.yml
++++ b/core/modules/user/config/optional/views.view.who_s_online.yml
+@@ -119,6 +119,7 @@ display:
+             operator: '0'
+             operator_limit_selection: false
+             operator_list: {  }
++          accept_null: false
+         access:
+           id: access
+           table: users_field_data
+diff --git a/core/modules/views/config/schema/views.filter.schema.yml b/core/modules/views/config/schema/views.filter.schema.yml
+index 26d9ec1..1db9c32 100644
+--- a/core/modules/views/config/schema/views.filter.schema.yml
++++ b/core/modules/views/config/schema/views.filter.schema.yml
+@@ -6,6 +6,10 @@ views.filter.*:
+ views.filter.boolean:
+   type: views_filter
+   label: 'Boolean'
++  mapping:
++    accept_null:
++      type: boolean
++      label: 'Accept NULL'
+ 
+ views_filter_boolean_string:
+   type: views_filter
+diff --git a/core/modules/views/config/schema/views.sort.schema.yml b/core/modules/views/config/schema/views.sort.schema.yml
+index 35cc0b2..b22a0bc 100644
+--- a/core/modules/views/config/schema/views.sort.schema.yml
++++ b/core/modules/views/config/schema/views.sort.schema.yml
+@@ -7,6 +7,10 @@ views.sort.*:
+ views.sort.boolean:
+   type: views_sort
+   label: 'Boolean sort'
++  mapping:
++    accept_null:
++      type: boolean
++      label: 'Accept NULL'
+ 
+ views.sort.date:
+   type: views_sort
+diff --git a/core/modules/views/src/Plugin/views/filter/BooleanOperator.php b/core/modules/views/src/Plugin/views/filter/BooleanOperator.php
+index af546e3..98f18be 100644
+--- a/core/modules/views/src/Plugin/views/filter/BooleanOperator.php
++++ b/core/modules/views/src/Plugin/views/filter/BooleanOperator.php
+@@ -134,11 +134,13 @@ class BooleanOperator extends FilterPluginBase implements FilterOperatorsInterfa
+       $this->value_value = $this->definition['title'];
+     }
+ 
+-    if (isset($this->definition['accept null'])) {
+-      $this->accept_null = (bool) $this->definition['accept null'];
+-    }
+-    elseif (isset($this->definition['accept_null'])) {
+-      $this->accept_null = (bool) $this->definition['accept_null'];
++    foreach (['accept_null', 'accept null'] as $key) {
++      foreach ([$this->options, $this->definition] as $array) {
++        if (isset($array[$key])) {
++          $this->accept_null = (bool) $array[$key];
++          break;
++        }
++      }
+     }
+     $this->valueOptions = NULL;
+ 
+@@ -185,10 +187,25 @@ class BooleanOperator extends FilterPluginBase implements FilterOperatorsInterfa
+     $options = parent::defineOptions();
+ 
+     $options['value']['default'] = FALSE;
++    $options['accept_null']['default'] = FALSE;
+ 
+     return $options;
+   }
+ 
++  /**
++   * {@inheritdoc}
++   */
++  protected function operatorForm(&$form, FormStateInterface $form_state): void {
++    parent::operatorForm($form, $form_state);
++
++    $form['accept_null'] = [
++      '#type' => 'checkbox',
++      '#title' => $this->t('Accept "NULL"'),
++      '#description' => $this->t('Treat a NULL value as false.'),
++      '#default_value' => $this->accept_null,
++    ];
++  }
++
+   /**
+    * {@inheritdoc}
+    */
+@@ -207,8 +224,12 @@ class BooleanOperator extends FilterPluginBase implements FilterOperatorsInterfa
+       // Configuring a filter: use radios for clarity.
+       $filter_form_type = 'radios';
+     }
++
+     $display_options = 'all';
+-    $source = ':input[name="options[operator]"]';
++    $source = '';
++    if (!empty($form['operator'])) {
++      $source = ':input[name="options[operator]"]';
++    }
+     if ($exposed) {
+       $identifier = $this->options['expose']['identifier'];
+       if (empty($this->options['expose']['use_operator']) || empty($this->options['expose']['operator_id'])) {
+@@ -227,6 +248,23 @@ class BooleanOperator extends FilterPluginBase implements FilterOperatorsInterfa
+         '#default_value' => $this->value,
+       ];
+       $identifier = $this->options['expose']['identifier'];
++
++      if (empty($this->options['expose']['use_operator']) || empty($this->options['expose']['operator_id'])) {
++        // If the operator is locked and not exposed.
++        $display_options = in_array($this->operator, $this->operatorValues(1)) ? 'value' : 'none';
++      }
++      else {
++        $source = ':input[name="' . $this->options['expose']['operator_id'] . '"]';
++      }
++    }
++
++    if ($display_options === 'all' || $display_options === 'value') {
++      $form['value'] = [
++        '#type' => $filter_form_type,
++        '#title' => $this->value_value,
++        '#options' => $this->valueOptions,
++        '#default_value' => $this->value,
++      ];
+       $user_input = $form_state->getUserInput();
+       if ($exposed && isset($identifier) && !isset($user_input[$identifier])) {
+         $user_input[$identifier] = $this->value;
+@@ -243,6 +281,11 @@ class BooleanOperator extends FilterPluginBase implements FilterOperatorsInterfa
+           $form['value']['#states']['visible'][] = [
+             $source => ['value' => $operator],
+           ];
++          if (isset($form['accept_null'])) {
++            $form['accept_null']['#states']['visible'][] = [
++              $source => ['value' => $operator],
++            ];
++          }
+         }
+       }
+     }
+@@ -269,7 +312,16 @@ class BooleanOperator extends FilterPluginBase implements FilterOperatorsInterfa
+       return $this->t('exposed');
+     }
+     if (empty($this->valueOptions)) {
+-      $this->getValueOptions();
++      if (in_array($this->operator, $this->operatorValues(1))) {
++        $this->getValueOptions();
++        // Now that we have the valid options for this filter, just return the
++        // human-readable label based on the current value.  The valueOptions
++        // array is keyed with either 0 or 1, so if the current value is not
++        // empty, use the label for 1, and if it's empty, use the label for 0.
++        return $this->operator . ' ' . $this->valueOptions[!empty($this->value)];
++      }
++
++      return $this->operator;
+     }
+     if (in_array($this->operator, $this->operatorValues(1), TRUE)) {
+       $this->getValueOptions();
+diff --git a/core/modules/views/src/ViewsConfigUpdater.php b/core/modules/views/src/ViewsConfigUpdater.php
+index 2bfa7de..2e47738 100644
+--- a/core/modules/views/src/ViewsConfigUpdater.php
++++ b/core/modules/views/src/ViewsConfigUpdater.php
+@@ -8,6 +8,8 @@ use Drupal\Core\Entity\EntityDisplayRepositoryInterface;
+ use Drupal\Core\Entity\EntityFieldManagerInterface;
+ use Drupal\Core\Entity\EntityTypeManagerInterface;
+ use Symfony\Component\DependencyInjection\Attribute\Autowire;
++use Drupal\views\Plugin\views\filter\BooleanOperator;
++use Drupal\views\Plugin\ViewsHandlerManager;
+ 
+ /**
+  * Provides a BC layer for modules providing old configurations.
+@@ -37,6 +39,8 @@ class ViewsConfigUpdater {
+     #[Autowire(service: 'plugin.manager.field.formatter')]
+     private readonly PluginManagerInterface $formatterPluginManager,
+     protected EntityDisplayRepositoryInterface $entityDisplayRepository,
++    #[Autowire(service: 'plugin.manager.views.filter')]
++    protected ViewsHandlerManager $filterPluginManager,
+   ) {
+   }
+ 
+@@ -148,6 +152,59 @@ class ViewsConfigUpdater {
+     return $changed;
+   }
+ 
++  /**
++   * Update boolean filter settings.
++   *
++   * @param \Drupal\views\ViewEntityInterface $view
++   *   The View to update.
++   *
++   * @return bool
++   *   Whether the view was updated.
++   */
++  public function needsBooleanFilterAcceptNullUpdate(ViewEntityInterface $view): bool {
++    return $this->processDisplayHandlers($view, TRUE, function (array &$handler, string $handler_type) use ($view) {
++      return $this->processBooleanFilterAcceptNull($handler, $handler_type, $view);
++    });
++  }
++
++  /**
++   * Processes the boolean filter settings to accept null.
++   *
++   * @param array $handler
++   *   A display handler.
++   * @param string $handler_type
++   *   The handler type.
++   * @param \Drupal\views\ViewEntityInterface $view
++   *   The View to update.
++   *
++   * @return bool
++   *   Whether the handler was updated.
++   *
++   * @throws \Drupal\Component\Plugin\Exception\PluginException
++   *   If the filter plugin instance cannot be created.
++   */
++  protected function processBooleanFilterAcceptNull(array &$handler, string $handler_type, ViewEntityInterface $view): bool {
++    $changed = FALSE;
++    $displays = $view->get('display');
++    foreach ($displays as &$display) {
++      if (isset($display['display_options']['filters'])) {
++        foreach ($display['display_options']['filters'] as &$filter) {
++          // Any of the children of the modified classes will also be inheriting
++          // the new settings.
++          $filter_instance = $this->filterPluginManager->getHandler($filter);
++          if (($filter_instance instanceof BooleanOperator) && !isset($filter['accept_null'])) {
++            $filter['accept_null'] = FALSE;
++            $changed = TRUE;
++          }
++        }
++      }
++    }
++    if ($changed) {
++      $view->set('display', $displays);
++    }
++    return $changed;
++  }
++
+   /**
+    * Checks if 'numeric' arguments should be converted to 'entity_target_id'.
+    *
+diff --git a/core/modules/views/tests/fixtures/update/boolean_filter_accept_null.php b/core/modules/views/tests/fixtures/update/boolean_filter_accept_null.php
+new file mode 100644
+index 0000000..2b94133
+--- /dev/null
++++ b/core/modules/views/tests/fixtures/update/boolean_filter_accept_null.php
+@@ -0,0 +1,19 @@
++<?php
++
++/**
++ * @file
++ * Test fixture.
++ */
++
++use Drupal\Core\Database\Database;
++use Drupal\Core\Serialization\Yaml;
++
++$connection = Database::getConnection();
++
++$connection->insert('config')
++  ->fields([
++    'collection' => '',
++    'name' => 'views.view.test_boolean_filter_accept_null',
++    'data' => serialize(Yaml::decode(file_get_contents('core/modules/views/tests/fixtures/update/views.view.test_boolean_filter_accept_null.yml'))),
++  ])
++  ->execute();
+diff --git a/core/modules/views/tests/fixtures/update/views.view.test_boolean_filter_accept_null.yml b/core/modules/views/tests/fixtures/update/views.view.test_boolean_filter_accept_null.yml
+new file mode 100644
+index 0000000..c0a84ea
+--- /dev/null
++++ b/core/modules/views/tests/fixtures/update/views.view.test_boolean_filter_accept_null.yml
+@@ -0,0 +1,273 @@
++uuid: 3ad7bbe4-54e4-4891-ad17-875129c080c6
++langcode: en-gb
++status: true
++dependencies:
++  module:
++    - node
++    - user
++id: test_boolean_filter_accept_null
++label: test_boolean_filter_accept_null
++module: views
++description: ''
++tag: ''
++base_table: node_field_data
++base_field: nid
++display:
++  default:
++    id: default
++    display_title: Default
++    display_plugin: default
++    position: 0
++    display_options:
++      fields:
++        title:
++          id: title
++          table: node_field_data
++          field: title
++          relationship: none
++          group_type: group
++          admin_label: ''
++          entity_type: node
++          entity_field: title
++          plugin_id: field
++          label: ''
++          exclude: false
++          alter:
++            alter_text: false
++            make_link: false
++            absolute: false
++            word_boundary: false
++            ellipsis: false
++            strip_tags: false
++            trim: false
++            html: false
++          element_type: ''
++          element_class: ''
++          element_label_type: ''
++          element_label_class: ''
++          element_label_colon: false
++          element_wrapper_type: ''
++          element_wrapper_class: ''
++          element_default_classes: true
++          empty: ''
++          hide_empty: false
++          empty_zero: false
++          hide_alter_empty: true
++          click_sort_column: value
++          type: string
++          settings:
++            link_to_entity: true
++          group_column: value
++          group_columns: {  }
++          group_rows: true
++          delta_limit: 0
++          delta_offset: 0
++          delta_reversed: false
++          delta_first_last: false
++          multi_type: separator
++          separator: ', '
++          field_api_classes: false
++      pager:
++        type: mini
++        options:
++          offset: 0
++          pagination_heading_level: h4
++          items_per_page: 10
++          total_pages: null
++          id: 0
++          tags:
++            next: ››
++            previous: ‹‹
++          expose:
++            items_per_page: false
++            items_per_page_label: 'Items per page'
++            items_per_page_options: '5, 10, 25, 50'
++            items_per_page_options_all: false
++            items_per_page_options_all_label: '- All -'
++            offset: false
++            offset_label: Offset
++      exposed_form:
++        type: basic
++        options:
++          submit_button: Apply
++          reset_button: false
++          reset_button_label: Reset
++          exposed_sorts_label: 'Sort by'
++          expose_sort_order: true
++          sort_asc_label: Asc
++          sort_desc_label: Desc
++      access:
++        type: perm
++        options:
++          perm: 'access content'
++      cache:
++        type: tag
++        options: {  }
++      empty: {  }
++      sorts: {  }
++      arguments: {  }
++      filters:
++        status:
++          id: status
++          table: node_field_data
++          field: status
++          relationship: none
++          group_type: group
++          admin_label: ''
++          entity_type: node
++          entity_field: status
++          plugin_id: boolean
++          operator: '='
++          value: '1'
++          group: 1
++          exposed: true
++          expose:
++            operator_id: ''
++            label: 'Published status'
++            description: ''
++            use_operator: false
++            operator: status_op
++            operator_limit_selection: false
++            operator_list: {  }
++            identifier: status
++            required: true
++            remember: false
++            multiple: false
++            remember_roles:
++              authenticated: authenticated
++          is_grouped: false
++          group_info:
++            label: ''
++            description: ''
++            identifier: ''
++            optional: true
++            widget: select
++            multiple: false
++            remember: false
++            default_group: All
++            default_group_multiple: {  }
++            group_items: {  }
++        promote:
++          id: promote
++          table: node_field_data
++          field: promote
++          relationship: none
++          group_type: group
++          admin_label: ''
++          entity_type: node
++          entity_field: promote
++          plugin_id: boolean
++          operator: '='
++          value: '0'
++          group: 1
++          exposed: true
++          expose:
++            operator_id: ''
++            label: 'Promoted to front page status'
++            description: ''
++            use_operator: true
++            operator: promote_op
++            operator_limit_selection: false
++            operator_list: {  }
++            identifier: promote
++            required: true
++            remember: false
++            multiple: false
++            remember_roles:
++              authenticated: authenticated
++          is_grouped: false
++          group_info:
++            label: ''
++            description: ''
++            identifier: ''
++            optional: true
++            widget: select
++            multiple: false
++            remember: false
++            default_group: All
++            default_group_multiple: {  }
++            group_items: {  }
++          accept_null: true
++        created:
++          id: created
++          table: node_field_data
++          field: created
++          relationship: none
++          group_type: group
++          admin_label: ''
++          entity_type: node
++          entity_field: created
++          plugin_id: date
++          operator: '='
++          value:
++            min: ''
++            max: ''
++            value: ''
++            type: date
++          group: 1
++          exposed: true
++          expose:
++            operator_id: created_op
++            label: 'Authored on'
++            description: ''
++            use_operator: false
++            operator: created_op
++            operator_limit_selection: false
++            operator_list: {  }
++            identifier: created
++            required: false
++            remember: false
++            multiple: false
++            remember_roles:
++              authenticated: authenticated
++            min_placeholder: ''
++            max_placeholder: ''
++            placeholder: ''
++          is_grouped: false
++          group_info:
++            label: ''
++            description: ''
++            identifier: ''
++            optional: true
++            widget: select
++            multiple: false
++            remember: false
++            default_group: All
++            default_group_multiple: {  }
++            group_items: {  }
++      style:
++        type: default
++        options:
++          grouping: {  }
++          row_class: ''
++          default_row_class: true
++          uses_fields: false
++      row:
++        type: fields
++        options:
++          default_field_elements: true
++          inline: {  }
++          separator: ''
++          hide_empty: false
++      query:
++        type: views_query
++        options:
++          query_comment: ''
++          disable_sql_rewrite: false
++          distinct: false
++          replica: false
++          query_tags: {  }
++      relationships: {  }
++      header: {  }
++      footer: {  }
++      display_extenders: {  }
++    cache_metadata:
++      max-age: -1
++      contexts:
++        - 'languages:language_content'
++        - 'languages:language_interface'
++        - url
++        - url.query_args
++        - 'user.node_grants:view'
++        - user.permissions
++      tags: {  }
+diff --git a/core/modules/views/tests/src/Functional/Update/ViewsBooleanFilterAcceptNullUpdateTest.php b/core/modules/views/tests/src/Functional/Update/ViewsBooleanFilterAcceptNullUpdateTest.php
+new file mode 100644
+index 0000000..90b60e7
+--- /dev/null
++++ b/core/modules/views/tests/src/Functional/Update/ViewsBooleanFilterAcceptNullUpdateTest.php
+@@ -0,0 +1,84 @@
++<?php
++
++declare(strict_types=1);
++
++namespace Drupal\Tests\views\Functional\Update;
++
++use Drupal\Component\Utility\NestedArray;
++use Drupal\FunctionalTests\Update\UpdatePathTestBase;
++use Drupal\views\Entity\View;
++use PHPUnit\Framework\Attributes\Group;
++use PHPUnit\Framework\Attributes\IgnoreDeprecations;
++use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
++
++/**
++ * Tests the update of the boolean filter setting.
++ *
++ * @see views_post_update_boolean_filter_accept_null()
++ */
++#[Group('Update')]
++#[IgnoreDeprecations]
++#[RunTestsInSeparateProcesses]
++class ViewsBooleanFilterAcceptNullUpdateTest extends UpdatePathTestBase {
++
++  /**
++   * {@inheritdoc}
++   */
++  protected static $modules = ['node', 'user'];
++
++  /**
++   * {@inheritdoc}
++   */
++  protected function setDatabaseDumpFiles(): void {
++    $this->databaseDumpFiles = [
++      __DIR__ . '/../../../../../system/tests/fixtures/update/drupal-10.3.0.filled.standard.php.gz',
++      __DIR__ . '/../../../fixtures/update/boolean_filter_accept_null.php',
++    ];
++  }
++
++  /**
++   * {@inheritdoc}
++   */
++  protected function setUp(): void {
++    parent::setUp();
++
++    $this->installModulesFromClassProperty($this->container);
++  }
++
++  /**
++   * Tests the upgrade path setting default accept_null setting.
++   */
++  public function testViewsPostUpdateAddDefaultTableCssClass(): void {
++    $view = View::load('test_boolean_filter_accept_null');
++    $data = $view->toArray();
++    $this->assertArrayNotHasKey('accept_null', NestedArray::getValue($data, [
++      'display', 'default', 'display_options', 'filters', 'status',
++    ]));
++    $this->assertArrayNotHasKey('accept_null', NestedArray::getValue($data, [
++      'display', 'default', 'display_options', 'filters', 'created',
++    ]));
++    // Existing values before the update is run.
++    $this->assertArrayHasKey('accept_null', NestedArray::getValue($data, [
++      'display', 'default', 'display_options', 'filters', 'promote',
++    ]));
++
++    $this->runUpdates();
++
++    $view = View::load('test_boolean_filter_accept_null');
++    $data = $view->toArray();
++
++    // Defaults to false.
++    static::assertFalse(NestedArray::getValue($data, [
++      'display', 'default', 'display_options', 'filters', 'status', 'accept_null',
++    ]));
++    // Non-boolean fields are left untouched.
++    $this->assertArrayNotHasKey('accept_null', NestedArray::getValue($data, [
++      'display', 'default', 'display_options', 'filters', 'created',
++    ]));
++    // Existing settings are persisted.
++    static::assertTrue(NestedArray::getValue($data, [
++      'display', 'default', 'display_options', 'filters', 'promote', 'accept_null',
++    ]));
++  }
++
++}
+diff --git a/core/modules/views/views.post_update.php b/core/modules/views/views.post_update.php
+index 185b28f..ae931a9 100644
+--- a/core/modules/views/views.post_update.php
++++ b/core/modules/views/views.post_update.php
+@@ -136,3 +136,14 @@ function views_post_update_add_date_default_arguments(): void {
+ function views_post_update_counter_field_not_sortable(): void {
+   // Empty update to trigger a cache rebuild so updated Views data is applied.
+ }
++
++/**
++ * Update boolean filter settings.
++ */
++function views_post_update_boolean_filter_accept_null(?array &$sandbox = NULL): void {
++  /** @var \Drupal\views\ViewsConfigUpdater $view_config_updater */
++  $view_config_updater = \Drupal::classResolver(ViewsConfigUpdater::class);
++  \Drupal::classResolver(ConfigEntityUpdater::class)->update($sandbox, 'view', function (ViewEntityInterface $view) use ($view_config_updater) {
++    return $view_config_updater->needsBooleanFilterAcceptNullUpdate($view);
++  }, TRUE);
++}
+diff --git a/core/profiles/demo_umami/config/install/views.view.articles_aside.yml b/core/profiles/demo_umami/config/install/views.view.articles_aside.yml
+index 7ffcd27..5dfa148 100644
+--- a/core/profiles/demo_umami/config/install/views.view.articles_aside.yml
++++ b/core/profiles/demo_umami/config/install/views.view.articles_aside.yml
+@@ -175,6 +175,7 @@ display:
+             operator: ''
+             operator_limit_selection: false
+             operator_list: {  }
++          accept_null: false
+         type:
+           id: type
+           table: node_field_data
+diff --git a/core/profiles/demo_umami/config/install/views.view.featured_articles.yml b/core/profiles/demo_umami/config/install/views.view.featured_articles.yml
+index 1be9330..3baf375 100644
+--- a/core/profiles/demo_umami/config/install/views.view.featured_articles.yml
++++ b/core/profiles/demo_umami/config/install/views.view.featured_articles.yml
+@@ -155,6 +155,7 @@ display:
+             operator: ''
+             operator_limit_selection: false
+             operator_list: {  }
++          accept_null: false
+         type:
+           id: type
+           table: node_field_data
+@@ -208,6 +209,7 @@ display:
+             default_group: All
+             default_group_multiple: {  }
+             group_items: {  }
++          accept_null: false
+       filter_groups:
+         operator: AND
+         groups:
+diff --git a/core/profiles/demo_umami/config/install/views.view.frontpage.yml b/core/profiles/demo_umami/config/install/views.view.frontpage.yml
+index b8dc220..bbd0bd6 100644
+--- a/core/profiles/demo_umami/config/install/views.view.frontpage.yml
++++ b/core/profiles/demo_umami/config/install/views.view.frontpage.yml
+@@ -170,6 +170,7 @@ display:
+             default_group: All
+             default_group_multiple: {  }
+             group_items: {  }
++          accept_null: false
+         status:
+           id: status
+           table: node_field_data
+@@ -183,6 +184,7 @@ display:
+             operator: ''
+             operator_limit_selection: false
+             operator_list: {  }
++          accept_null: false
+         type:
+           id: type
+           table: node_field_data
+@@ -265,6 +267,7 @@ display:
+             default_group: All
+             default_group_multiple: {  }
+             group_items: {  }
++          accept_null: false
+       filter_groups:
+         operator: AND
+         groups:
+diff --git a/core/profiles/demo_umami/config/install/views.view.promoted_items.yml b/core/profiles/demo_umami/config/install/views.view.promoted_items.yml
+index bb70436..82ef44f 100644
+--- a/core/profiles/demo_umami/config/install/views.view.promoted_items.yml
++++ b/core/profiles/demo_umami/config/install/views.view.promoted_items.yml
+@@ -127,6 +127,7 @@ display:
+             operator: ''
+             operator_limit_selection: false
+             operator_list: {  }
++          accept_null: false
+         promote:
+           id: promote
+           table: node_field_data
+@@ -167,6 +168,7 @@ display:
+             default_group: All
+             default_group_multiple: {  }
+             group_items: {  }
++          accept_null: false
+         type:
+           id: type
+           table: node_field_data
+@@ -262,6 +264,7 @@ display:
+             operator: ''
+             operator_limit_selection: false
+             operator_list: {  }
++          accept_null: false
+         promote:
+           id: promote
+           table: node_field_data
+@@ -302,6 +305,7 @@ display:
+             default_group: All
+             default_group_multiple: {  }
+             group_items: {  }
++          accept_null: false
+         type:
+           id: type
+           table: node_field_data
+@@ -384,6 +388,7 @@ display:
+             default_group: All
+             default_group_multiple: {  }
+             group_items: {  }
++          accept_null: false
+       filter_groups:
+         operator: AND
+         groups:
+@@ -436,6 +441,7 @@ display:
+             operator: ''
+             operator_limit_selection: false
+             operator_list: {  }
++          accept_null: false
+         promote:
+           id: promote
+           table: node_field_data
+@@ -476,6 +482,7 @@ display:
+             default_group: All
+             default_group_multiple: {  }
+             group_items: {  }
++          accept_null: false
+         type:
+           id: type
+           table: node_field_data
+@@ -558,6 +565,7 @@ display:
+             default_group: All
+             default_group_multiple: {  }
+             group_items: {  }
++          accept_null: false
+       filter_groups:
+         operator: AND
+         groups:
+diff --git a/core/profiles/demo_umami/config/install/views.view.recipe_collections.yml b/core/profiles/demo_umami/config/install/views.view.recipe_collections.yml
+index 3e70e02..bc84108 100644
+--- a/core/profiles/demo_umami/config/install/views.view.recipe_collections.yml
++++ b/core/profiles/demo_umami/config/install/views.view.recipe_collections.yml
+@@ -164,6 +164,7 @@ display:
+             default_group: All
+             default_group_multiple: {  }
+             group_items: {  }
++          accept_null: false
+       filter_groups:
+         operator: AND
+         groups:
+diff --git a/core/profiles/demo_umami/config/install/views.view.recipes.yml b/core/profiles/demo_umami/config/install/views.view.recipes.yml
+index 3a7aae6..a8e1e52 100644
+--- a/core/profiles/demo_umami/config/install/views.view.recipes.yml
++++ b/core/profiles/demo_umami/config/install/views.view.recipes.yml
+@@ -155,6 +155,7 @@ display:
+             operator: ''
+             operator_limit_selection: false
+             operator_list: {  }
++          accept_null: false
+         type:
+           id: type
+           table: node_field_data
+@@ -208,6 +209,7 @@ display:
+             default_group: All
+             default_group_multiple: {  }
+             group_items: {  }
++          accept_null: false
+       filter_groups:
+         operator: AND
+         groups:
+diff --git a/core/profiles/demo_umami/config/install/views.view.taxonomy_term.yml b/core/profiles/demo_umami/config/install/views.view.taxonomy_term.yml
+index 1fd1315..bab5d57 100644
+--- a/core/profiles/demo_umami/config/install/views.view.taxonomy_term.yml
++++ b/core/profiles/demo_umami/config/install/views.view.taxonomy_term.yml
+@@ -168,6 +168,7 @@ display:
+             default_group: All
+             default_group_multiple: {  }
+             group_items: {  }
++          accept_null: false
+         default_langcode:
+           id: default_langcode
+           table: node_field_data
+@@ -208,6 +209,7 @@ display:
+             default_group: All
+             default_group_multiple: {  }
+             group_items: {  }
++          accept_null: false
+       filter_groups:
+         operator: AND
+         groups:
+diff --git a/core/profiles/demo_umami/config/optional/views.view.media.yml b/core/profiles/demo_umami/config/optional/views.view.media.yml
+index 329ac24..eeeec3b 100644
+--- a/core/profiles/demo_umami/config/optional/views.view.media.yml
++++ b/core/profiles/demo_umami/config/optional/views.view.media.yml
+@@ -714,6 +714,7 @@ display:
+                 title: Unpublished
+                 operator: '='
+                 value: '0'
++          accept_null: false
+         status_extra:
+           id: status_extra
+           table: media_field_data

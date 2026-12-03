@@ -636,6 +636,13 @@ b--call-to-action:
   dependencies:
     - parc/expand
 
+vector-animation:
+  js:
+    js/vector-animation.js: {}
+  dependencies:
+    - core/once
+    - core/drupal
+
 expand:
   js:
     js/expand.js: {}

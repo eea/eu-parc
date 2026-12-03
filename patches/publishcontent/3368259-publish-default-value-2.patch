@@ -1,0 +1,17 @@
+diff --git a/publishcontent.module b/publishcontent.module
+index a2fe839..98ccc33 100644
+--- a/publishcontent.module
++++ b/publishcontent.module
+@@ -35,6 +35,12 @@ function publishcontent_form_node_form_alter(&$form, FormStateInterface $form_st
+       $form['status']['widget']['value']['#description'] = t('You can not change the @published status.', [
+         '@published' => $config->get('publish_text_value'),
+       ]);
++
++      // If the user cannot publish content, they should not be allowed
++      // to create published content.
++      if ($node->isNew()) {
++        $form['status']['widget']['value']['#default_value'] = 0;
++      }
+     }
+   }
+ }

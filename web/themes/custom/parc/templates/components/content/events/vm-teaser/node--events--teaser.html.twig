@@ -10,12 +10,6 @@
 {% block article %}
 
   {{ attach_library('parc/n--events-teaser') }}
-  {% set color = '#8631A7' %}
-
-  {% if node.overlay %}
-    {# Render Overlay, see parc_core_views_pre_render #}
-    {% set color = node.overlay %}
-  {% endif %}
   {% set labelColor = node.field_categories.entity.field_colors.value.0.color %}
   {% if node.field_training_type.entity and node.field_training_type.entity.field_color.value.0.color %}
     {% set labelColor = node.field_training_type.entity.field_color.value.0.color %}

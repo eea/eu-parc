@@ -86,9 +86,7 @@ class ParcSearchManager {
         return Url::fromUserInput('/hbmlabnetwork?focus=' . $node->id());
       case 'publications':
         return Url::fromUserInput('/scientific-publications', [
-          'query' => [
-            'publication' => $node->id(),
-          ],
+          'fragment' => 'publication=' . $node->id(),
         ]);
       case 'indicator':
         $topic = $node->get('field_indicator_topic')->entity;

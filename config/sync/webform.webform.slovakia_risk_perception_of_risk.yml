@@ -166,7 +166,7 @@ elements: |-
             value: áno
     14_do_you_evaluate_each_time_whether_the_chemical_hazard_risk_yo:
       '#type': radios
-      '#title': '2.4 Zvažujete zakaždým, či chemická nebezpečnosť alebo riziko, o ktorom informujete, je dôležité, resp. má významný vplyv alebo nie? (Reakcia verejnosti?)'
+      '#title': '2.4 Overujete si vždy, či vaša komunikácia o chemických nebezpečnostiach alebo rizikách reálne ovplyvňuje verejnosť, napríklad hodnotením toho, ako verejnosť reaguje?'
       '#options':
         áno: áno
         nie: nie
@@ -236,9 +236,9 @@ elements: |-
         'Porovnania rôznych nebezpečností podľa pravdepodobnosti': 'Porovnania rôznych nebezpečností podľa pravdepodobnosti'
         'Opis všetkých neistôt spojených s rizikom': 'Opis všetkých neistôt spojených s rizikom'
         'Číselné medzné hodnoty (napr. prípustný denný príjem konkrétnej chemickej látky vyjadrený v číslach)': 'Číselné medzné hodnoty (napr. prípustný denný príjem konkrétnej chemickej látky vyjadrený v číslach)'
-        'Opis rôznych rizík pre rôzne skupiny ľudí (napr. rozdiel v riziku pre rôzne profesie)': 'Description of different risks for different groups of people (e.g., difference in risk for different occupational groups) '
-        'Informácie o rozdiele medzi dlhodobým a krátkodobým vystavením nebezpečnosti': 'Informácie o rozdiele medzi dlhodobým a krátkodobým vystavením nebezpečnosti'
-        'Informácie o podceňovaní rizika verejnosťou (napr. keď má osoba zodpovedná za informovanie o rizikách informácie o tom, že verej': 'Informácie o podceňovaní rizika verejnosťou (napr. keď má osoba zodpovedná za informovanie o rizikách informácie o tom, že verejnosť nevníma určité chemické látky tak nebezpečné, ako by mala)'
+        'Opis rôznych rizík pre rôzne skupiny ľudí (napr. rozdiel v riziku pre rôzne profesie)': 'Opis rôznych rizík pre rôzne skupiny ľudí (napr. rozdiel v riziku pre rôzne profesijné skupiny).'
+        'Informácie o rozdieloch medzi dlhodobou a krátkodobou expozíciou chemickým látkam z hľadiska ich nebezpečnosti.': 'Informácie o rozdieloch medzi dlhodobou a krátkodobou expozíciou chemickým látkam z hľadiska ich nebezpečnosti.'
+        'Informácie o podceňovaní rizika verejnosťou (napr. keď má osoba zodpovedná za informovanie o rizikách informácie o tom, že verej': 'Informácie o podceňovaní rizika verejnosťou (napr. keď má osoba zodpovedná za informovanie o rizikách informácie o tom, že verejnosť nevníma určité chemické látky za také nebezpečné, ako by mala).'
         'Informácie o preceňovaní rizika verejnosťou (napr. keď má osoba, ktorá informuje o rizikách informácie o tom, že verejnosť vníma': 'Informácie o preceňovaní rizika verejnosťou (napr. keď má osoba, ktorá informuje o rizikách informácie o tom, že verejnosť vníma určité chemické látky ako nebezpečnejšie, než v skutočnosti sú)'
         'Opis stratégií na zabránenie vystaveniu nebezpečnosti': 'Opis stratégií na zabránenie vystaveniu nebezpečnosti'
       '#answers':
@@ -271,7 +271,7 @@ elements: |-
         'Zásady (napr. objektívnosť, nestrannosť), na ktorých je založené informovanie o rizikách, sú jednotné vo všetkých odvetviach (na': 'Zásady (napr. objektívnosť, nestrannosť), na ktorých je založené informovanie o rizikách, sú jednotné vo všetkých odvetviach (napr. chemická nebezpečnosť, prenosné ochorenia).'
         'Opis všetkých neistôt súvisiacich s určitým rizikom a nebezpečnosťou ľudí mätie.': 'Opis všetkých neistôt súvisiacich s určitým rizikom a nebezpečnosťou ľudí mätie.'
         'Informovanie o rizikách by sa malo vykonávať/uskutočňovať v spolupráci so zainteresovanými stranami.': 'Informovanie o rizikách by sa malo vykonávať/uskutočňovať v spolupráci so zainteresovanými stranami.'
-        'Spravodajské médiá sa viac zaujímajú viac o informácie v krízovej situácii, v ktorej je prezentácia rizika často nadsadená.': 'Spravodajské médiá sa viac zaujímajú viac o informácie v krízovej situácii, v ktorej je prezentácia rizika často nadsadená.'
+        'Spravodajské médiá sa viac zaujímajú o informácie v krízovej situácii, v ktorej býva prezentácia rizika často nadsadená.': 'Spravodajské médiá sa viac zaujímajú o informácie v krízovej situácii, v ktorej býva prezentácia rizika často nadsadená.'
       '#answers':
         'Vôbec nesúhlasím': 'Vôbec nesúhlasím'
         'Čiastočne nesúhlasím': 'Čiastočne nesúhlasím'
@@ -288,7 +288,7 @@ elements: |-
       '#questions':
         'Vnímanie rizík ľuďmi je založené aj na presvedčeniach a postojoch ľudí alebo od nich závisí.': 'Vnímanie rizík ľuďmi je založené aj na presvedčeniach a postojoch ľudí alebo od nich závisí.'
         'Vnímanie rizika nie je ovplyvnené úsudkami a pocitmi ľudí (osobné skúsenosti).': 'Vnímanie rizika nie je ovplyvnené úsudkami a pocitmi ľudí (osobné skúsenosti).'
-        'Vnímanie rizík odráža širšie kultúrne a spoločenské postoje, ktoré ľudia zaujímajú voči nebezpečnostiam a ich prínosom.': 'The principles (e.g. objectivity, impartiality) upon which risk communication is based are consistent across all sectors (e.g. chemical hazards, communicable diseases.'
+        'Zásady (napr. objektívnosť, nestrannosť), na ktorých je komunikácia rizík založená, sú rovnaké vo všetkých sektoroch (napr. chem': 'Zásady (napr. objektívnosť, nestrannosť), na ktorých je komunikácia rizík založená, sú rovnaké vo všetkých sektoroch (napr. chemickénebezpečenstvá, prenosné ochorenia).'
         'Informovanie o rizikách by malo vychádzať z dôkazov získaných na základe hodnotenia rizík, malo by však zohľadňovať aj to, ako l': 'Informovanie o rizikách by malo vychádzať z dôkazov získaných na základe hodnotenia rizík, malo by však zohľadňovať aj to, ako laická verejnosť vníma nebezpečnosť a akú dôležitosť jej prikladá.'
         'Ľudia, ktorí už v minulosti zažili mimoriadnu udalosť súvisiacu s určitou nebezpečnosťou, majú sklon domnievať sa, že je väčšia ': 'Ľudia, ktorí už v minulosti zažili mimoriadnu udalosť súvisiacu s určitou nebezpečnosťou, majú sklon domnievať sa, že je väčšia pravdepodobnosť, že ju zažijú znova, v porovnaní s ľuďmi, ktorí nič takéto nikdy nezažili.'
         'Keď sa ľudia po prvýkrát dozvedia o novej nebezpečnosti, majú sklon si myslieť, že je pravdepodobnejšie, že k tej situácii dôjde': 'Keď sa ľudia po prvýkrát dozvedia o novej nebezpečnosti, majú sklon si myslieť, že je pravdepodobnejšie, že k tej situácii dôjde, ako v prípade iných, dobre známych nebezpečností.'
@@ -379,7 +379,7 @@ elements: |-
             value: áno
     30_how_do_you_usually_handle_a_misinformation_rumour_in_social_m:
       '#type': webform_radios_other
-      '#title': '5.8 Ako zvyčajne reagujete na dezinformácie/fámy v sociálnych médiách týkajúce sa rizík spojených s konkrétnou nebezpečnosťou alebo rizikom chemických látok?'
+      '#title': '5.8 Ako zvyčajne reagujete na dezinformácie/fámy v sociálnych médiách, ktoré sa týkajú nebezpečnosti chemických látok alebo s nimi spojených rizík?'
       '#options':
         'Nereagujem. Ak to nechám tak, situácia sa upokojí.': 'Nereagujem. Ak to nechám tak, situácia sa upokojí.'
         'Vydám vyhlásenie s pravdivými informáciami a rozšírim ho.': 'Vydám vyhlásenie s pravdivými informáciami a rozšírim ho.'
@@ -396,11 +396,11 @@ elements: |-
       '#options':
         'A: Pri fajčení cigariet sa v pľúcach absorbuje 10 – 50 % kadmia. U fajčiarov sa koncentrácia kadmia v krvi pohybuje okolo 1,5 μg/l a v kôre obličiek okolo 20 – 30 μg/g mokrej hmotnosti. Nefajčiari majú 4 až 5-krát nižšiu koncentráciu kadmia v krvi a dvojnásobne nižšiu koncentráciu kadmia v kôre obličiek. Preukázalo sa, že kadmium spôsobuje rakovinu pľúc.': 'A: Pri fajčení cigariet sa v pľúcach absorbuje 10 – 50 % kadmia. U fajčiarov sa koncentrácia kadmia v krvi pohybuje okolo 1,5 μg/l a v kôre obličiek okolo 20 – 30 μg/g mokrej hmotnosti. Nefajčiari majú 4 až 5-krát nižšiu koncentráciu kadmia v krvi a dvojnásobne nižšiu koncentráciu kadmia v kôre obličiek. Preukázalo sa, že kadmium spôsobuje rakovinu pľúc.'
         'B: Pri fajčení cigariet sa v pľúcach absorbuje 10 – 50 % kadmia, zatiaľ čo v tráviacej sústave je to len niekoľko percent. V porovnaní s nefajčiarmi majú fajčiari v krvi približne 4 až 5-krát vyššiu koncentráciu kadmia (približne 1,5 μg/l) a v kôre obličiek dvojnásobne vyššiu koncentráciu kadmia (približne 20 – 30 μg/g mokrej hmotnosti). Preukázalo sa, že kadmium spôsobuje rakovinu pľúc. Existujú však len obmedzené dôkazy o tom, že súvisí s rakovinou obličiek, pečene a prostaty.': 'B: Pri fajčení cigariet sa v pľúcach absorbuje 10 – 50 % kadmia, zatiaľ čo v tráviacej sústave je to len niekoľko percent. V porovnaní s nefajčiarmi majú fajčiari v krvi približne 4 až 5-krát vyššiu koncentráciu kadmia (približne 1,5 μg/l) a v kôre obličiek dvojnásobne vyššiu koncentráciu kadmia (približne 20 – 30 μg/g mokrej hmotnosti). Preukázalo sa, že kadmium spôsobuje rakovinu pľúc. Existujú však len obmedzené dôkazy o tom, že súvisí s rakovinou obličiek, pečene a prostaty.'
-        'C: Pri fajčení cigariet je absorpcia kadmia v pľúcach mimoriadne vysoká, zatiaľ čo absorpcia v tráviacej sústave je nižšia. Fajčiari majú výrazne vyššie koncentrácie kadmia v krvi a koncentrácie kadmia v kôre obličiek. Kadmium je karcinogénne.': 'C: With smoking cigarettes, the absorption of cadmium is extremely high in the lungs, while the absorption in the gastrointestinal tract is lower. Smokers have significantly higher blood cadmium concentrations and kidney cortex cadmium concentrations. Cadmium is carcinogenic. '
+        'C: Pri fajčení cigariet je absorpcia kadmia v pľúcach mimoriadne vysoká, zatiaľ čo absorpcia v tráviacej sústave je nižšia. Fajčiari majú výrazne vyššie koncentrácie kadmia v krvi a koncentrácie kadmia v kôre obličiek. Kadmium je karcinogénne.': 'C: Pri fajčení cigariet je vstrebávanie kadmia v pľúcach extrémne vysoké, zatiaľ čo v gastrointestinálnom trakte je nižšie. Fajčiari majú výrazne vyššie koncentrácie kadmia v krvi a v kôre obličiek. Kadmium je karcinogénne.'
       '#required': true
     32_the_following_scientific_statement_states_that_acrylamide_is:
       '#type': radios
-      '#title': '6.2 V tomto vedeckom vyhlásení sa uvádza, že: „akrylamid je chemická látka, ktorá sa prirodzene tvorí v potravinách obsahujúcich škrob pri ich varení pri vysokých teplotách (nad 120 °C). Prítomnosť akrylamidu v potravinách môže potenciálne zvýšiť riziko vzniku rakoviny u spotrebiteľov všetkých vekových skupín. „Našťastie existujú spôsoby, ako znížiť obsah akrylamidu v potravinách.“ Aké tvrdenie by ste si zvolili, keby ste mali spotrebiteľom poradiť, ako znížiť obsah akrylamidu pri varení v domácnosti na čo najnižšiu mieru?'
+      '#title': '6.2V tomto vedeckom vyhlásení sa uvádza, že: „akrylamid je chemická látka, ktorá sa prirodzene tvorí v potravinách obsahujúcich škrob pri ich varení pri vysokých teplotách (nad 120 °C). Prítomnosť akrylamidu v potravinách môže potenciálne zvýšiť riziko vznikurakoviny u spotrebiteľov všetkých vekových skupín. Našťastie existujú spôsoby, ako znížiť obsah akrylamidu v potravinách.“ Aké tvrdenie by ste vybrali, keby ste mali spotrebiteľom poradiť, ako znížiť obsah akrylamidu pri varení v domácnosti na minimum?'
       '#options':
         'Pri vyprážaní, pečení, opekaní alebo grilovaní potravín obsahujúcich škrob sa snažte dosiahnuť zlatožltú (alebo svetlejšiu) farbu a v záujme svojho zdravia sa vyhýbajte prepečeným potravinám.': 'Pri vyprážaní, pečení, opekaní alebo grilovaní potravín obsahujúcich škrob sa snažte dosiahnuť zlatožltú (alebo svetlejšiu) farbu a v záujme svojho zdravia sa vyhýbajte prepečeným potravinám.'
         'Pri dlhšom varení a vyšších teplotách vzniká viac akrylamidu, ktorý môže u ľudí spôsobiť rakovinu, ako pri krátkom varení a nižších teplotách.': 'Pri dlhšom varení a vyšších teplotách vzniká viac akrylamidu, ktorý môže u ľudí spôsobiť rakovinu, ako pri krátkom varení a nižších teplotách.'

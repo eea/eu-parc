@@ -29,13 +29,13 @@ settings:
       media_carousel: media_carousel
     negate: 0
     target_bundles_drag_drop:
-      text:
-        weight: 1
-        enabled: true
       image_gallery:
         weight: 2
         enabled: true
       media_carousel:
         weight: 3
+        enabled: true
+      text:
+        weight: 1
         enabled: true
 field_type: entity_reference_revisions

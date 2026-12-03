@@ -84,9 +84,9 @@ third_party_settings:
               label: 'Entity view (Content)'
               label_display: '0'
               provider: ctools
-              view_mode: compact
               context_mapping:
                 entity: layout_builder.entity
+              view_mode: compact
             weight: 1
             additional: {  }
         third_party_settings: {  }
@@ -97,15 +97,6 @@ targetEntityType: node
 bundle: article
 mode: full
 content:
-  field_paragraphs:
-    type: entity_reference_revisions_entity_view
-    label: hidden
-    settings:
-      view_mode: default
-      link: ''
-    third_party_settings: {  }
-    weight: 1
-    region: content
   field_image:
     type: image_caption
     label: hidden
@@ -116,6 +107,15 @@ content:
         attribute: lazy
     third_party_settings: {  }
     weight: 0
+    region: content
+  field_paragraphs:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 1
     region: content
   field_tags:
     type: entity_reference_label
