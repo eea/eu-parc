@@ -89,6 +89,36 @@ class ParcEventSubscriber implements EventSubscriberInterface {
   }
 
   /**
+   * Redirect old publication links to the fragment based ones.
+   *
+   * The publication is opened by JavaScript, so the page is the same for all of
+   * them. Query arguments would cache a copy of it for every publication.
+   *
+   * @param \Symfony\Component\HttpKernel\Event\KernelEvent $event
+   *   The event triggered by the request.
+   */
+  public function redirectPublicationLinks(KernelEvent $event) {
+    $request = $event->getRequest();
+    if ($request->attributes->get('_route') != 'view.publications.page_publications') {
+      return;
+    }
+
+    $query = $request->query->all();
+    $selected = array_intersect_key($query, ['publication' => '', 'message' => '']);
+    if (empty($selected)) {
+      return;
+    }
+
+    $url = Url::fromRoute('view.publications.page_publications', [], [
+      'query' => array_diff_key($query, $selected),
+      'fragment' => http_build_query($selected),
+    ]);
+    $response = new CacheableRedirectResponse($url->toString(), 301);
+    $response->getCacheableMetadata()->addCacheContexts(['url.query_args']);
+    $event->setResponse($response);
+  }
+
+  /**
    * {@inheritdoc}
    */
   public function getEntity(KernelEvent $event) {
@@ -117,7 +147,11 @@ class ParcEventSubscriber implements EventSubscriberInterface {
    * {@inheritdoc}
    */
   public static function getSubscribedEvents() {
-    $events['kernel.request'] = ['onRequest', 28];
+    // Both run before the dynamic page cache, which has priority 27.
+    $events['kernel.request'] = [
+      ['onRequest', 28],
+      ['redirectPublicationLinks', 28],
+    ];
     return $events;
   }
 

@@ -716,12 +716,10 @@ function parc_preprocess_node__publications(array &$variables) {
   $node = $variables['node'];
 
   $view_url = Url::fromRoute('view.publications.page_publications');
-  $variables['publication_link'] = $view_url->setOption('query', [
-    'publication' => $node->id(),
-  ])->toString();
-  $variables['message_link'] = $view_url->setOption('query', [
-    'message' => $node->id(),
-  ])->toString();
+  $variables['publication_link'] = $view_url->setOption('fragment', 'publication=' . $node->id())
+    ->toString();
+  $variables['message_link'] = $view_url->setOption('fragment', 'message=' . $node->id())
+    ->toString();
 }
 
 /**

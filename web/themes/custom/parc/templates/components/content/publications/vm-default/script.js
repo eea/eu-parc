@@ -56,7 +56,7 @@
 
   Drupal.behaviors.publicationUrl = {
     attach: function (context) {
-      const urlParams = new URLSearchParams(window.location.search);
+      const urlParams = new URLSearchParams(window.location.hash.slice(1));
       const publication = urlParams.get('publication');
       const message = urlParams.get('message');
       let query_parameter;
