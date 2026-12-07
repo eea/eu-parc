@@ -6,11 +6,12 @@ dependencies:
     - field.field.node.project.body
     - field.field.node.project.field_audio_file
     - field.field.node.project.field_date_range
+    - field.field.node.project.field_main_theme
     - field.field.node.project.field_partners
+    - field.field.node.project.field_policy
     - field.field.node.project.field_project_abbreviation
     - field.field.node.project.field_project_contacts
     - field.field.node.project.field_project_keywords
-    - field.field.node.project.field_project_partners
     - field.field.node.project.field_project_potential_impacts
     - field.field.node.project.field_project_topics
     - field.field.node.project.field_related_projects
@@ -70,7 +71,7 @@ third_party_settings:
       children:
         - field_date_range
         - field_project_potential_impacts
-        - field_project_partners
+        - field_partners
         - field_project_contacts
         - field_audio_file
       label: Sidebar
@@ -90,6 +91,8 @@ third_party_settings:
         - field_project_topics
         - field_project_keywords
         - field_project_abbreviation
+        - field_main_theme
+        - field_policy
       label: Metadata
       region: content
       parent_name: group_tabs
@@ -136,6 +139,32 @@ content:
     region: content
     settings: {  }
     third_party_settings: {  }
+  field_main_theme:
+    type: options_select
+    weight: 13
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_partners:
+    type: entity_reference_autocomplete
+    weight: 18
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_policy:
+    type: select2_entity_reference
+    weight: 14
+    region: content
+    settings:
+      width: 100%
+      autocomplete: false
+      match_operator: CONTAINS
+      match_limit: 10
+    third_party_settings: {  }
   field_project_abbreviation:
     type: string_textfield
     weight: 12
@@ -172,16 +201,6 @@ content:
       autocomplete: false
       match_operator: CONTAINS
       match_limit: 10
-    third_party_settings: {  }
-  field_project_partners:
-    type: entity_reference_autocomplete
-    weight: 18
-    region: content
-    settings:
-      match_operator: CONTAINS
-      match_limit: 10
-      size: 60
-      placeholder: ''
     third_party_settings: {  }
   field_project_potential_impacts:
     type: string_textfield
@@ -316,5 +335,9 @@ content:
       size: 60
       placeholder: ''
     third_party_settings: {  }
-hidden:
-  field_partners: true
+  url_redirects:
+    weight: 50
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+hidden: {  }
