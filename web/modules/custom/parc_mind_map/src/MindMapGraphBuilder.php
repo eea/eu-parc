@@ -47,11 +47,10 @@ class MindMapGraphBuilder {
    * Labels of the field_main_theme values, as the map expects them.
    */
   const THEMES = [
-    'exposure' => 'Exposure',
-    'environment' => 'Environment',
     'health' => 'Health',
-    'biomonitoring' => 'Biomonitoring',
+    'environment' => 'Environment',
     'action_policy' => 'Action & Policy',
+    'tools_resources' => 'Tools & Resources',
   ];
 
   /**

@@ -12,20 +12,17 @@ type: list_string
 settings:
   allowed_values:
     -
-      value: exposure
-      label: Exposure
+      value: health
+      label: Health
     -
       value: environment
       label: Environment
     -
-      value: health
-      label: Health
-    -
-      value: biomonitoring
-      label: Biomonitoring
-    -
       value: action_policy
       label: 'Action & Policy'
+    -
+      value: tools_resources
+      label: 'Tools & Resources'
   allowed_values_function: ''
 module: options
 locked: false
