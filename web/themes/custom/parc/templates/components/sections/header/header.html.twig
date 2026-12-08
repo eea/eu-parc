@@ -34,11 +34,13 @@
     </div>
   </nav>
 
+  {# Sticky header page title: disabled, see parc_preprocess_page().
   {% if sticky_page_title %}
     <div class="header-sticky-title">
       <div class="svg-title">{{ sticky_page_title }}</div>
     </div>
   {% endif %}
+  #}
 
   {{ page.header }}
 </header>

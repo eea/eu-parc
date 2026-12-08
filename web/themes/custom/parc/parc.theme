@@ -441,6 +441,9 @@ function parc_preprocess_page(array &$variables) {
     && $page_node->hasField('field_custom_classes')
     && in_array('page--banner-overlay', explode(' ', (string) $page_node->get('field_custom_classes')->value), TRUE);
 
+  // Sticky header page title: disabled. Uncomment this block and the
+  // .header-sticky-title markup in header.html.twig to restore it.
+  /*
   // Page title for the header's compact sticky bar shown past the banner.
   $route_name = \Drupal::routeMatch()->getRouteName();
   $node = \Drupal::routeMatch()->getParameter('node');
@@ -457,7 +460,7 @@ function parc_preprocess_page(array &$variables) {
   $sticky_term = \Drupal::routeMatch()->getParameter('taxonomy_term');
 
   // Individual items under those sections don't have a hero title either.
-  $excluded_node_bundles = ['article', 'events', 'project', 'basic_page', 'page'];
+  $excluded_node_bundles = ['article', 'events', 'project', 'basic_page', 'page', 'video'];
   $is_news_or_front = \Drupal::service('path.matcher')->isFrontPage()
     || in_array($route_name, $excluded_routes, TRUE)
     || ($node instanceof NodeInterface && in_array($node->bundle(), $excluded_node_bundles, TRUE))
@@ -486,6 +489,7 @@ function parc_preprocess_page(array &$variables) {
       }
     }
   }
+  */
 }
 
 /**
