@@ -105,7 +105,7 @@
         "drupal/paragraphs": "^1.21",
         "drupal/pathauto": "^1.11",
         "drupal/protected_pages": "^3.0",
-        "drupal/publishcontent": "^1.6",
+        "drupal/publishcontent": "^1.9",
         "drupal/quick_node_clone": "^1.20",
         "drupal/rabbit_hole": "^2.0@beta",
         "drupal/raven": "^6.0",
@@ -233,9 +233,6 @@
             "drupal/facets": {
                 "Facets with AJAX not working in most of situations": "patches/facets/facets-3354943-306-2.0.10.patch",
                 "#3528502 - Bot mitigation for links facet": "patches/facets/facets-2.x-anti-bot-35285020-3.patch"
-            },
-            "drupal/publishcontent": {
-                "Set the status as unpublished if the author does not have publish access": "patches/publishcontent/3368259-publish-default-value-2.patch"
             },
             "drupal/ckeditor5_font": {
                 "#3350333 - TypeError: array_filter(): Argument #1 ($array) must be of type array": "patches/ckeditor5_font/3350333-5.patch",
