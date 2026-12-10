@@ -1,0 +1,26 @@
+uuid: b9efafcd-47aa-4384-bedb-28f25b6fe379
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_image
+    - media.type.image
+    - media.type.vector
+    - paragraphs.paragraphs_type.chemicals_studies_chart
+id: paragraph.chemicals_studies_chart.field_image
+field_name: field_image
+entity_type: paragraph
+bundle: chemicals_studies_chart
+label: Image
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+      vector: vector
+field_type: entity_reference

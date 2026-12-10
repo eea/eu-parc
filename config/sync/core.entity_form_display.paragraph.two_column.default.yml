@@ -3,16 +3,26 @@ langcode: en
 status: true
 dependencies:
   config:
+    - field.field.paragraph.two_column.field_background_color
     - field.field.paragraph.two_column.field_content_left
     - field.field.paragraph.two_column.field_content_right
+    - field.field.paragraph.two_column.field_title
     - paragraphs.paragraphs_type.two_column
   module:
+    - color_field
     - paragraphs
 id: paragraph.two_column.default
 targetEntityType: paragraph
 bundle: two_column
 mode: default
 content:
+  field_background_color:
+    type: color_field_widget_box
+    weight: 2
+    region: content
+    settings:
+      default_colors: '#ffffff,#aed3ff,#f9f9f9'
+    third_party_settings: {  }
   field_content_left:
     type: paragraphs
     weight: 0
@@ -48,6 +58,14 @@ content:
       features:
         collapse_edit_all: collapse_edit_all
         duplicate: duplicate
+    third_party_settings: {  }
+  field_title:
+    type: string_textfield
+    weight: -2
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
     third_party_settings: {  }
 hidden:
   created: true

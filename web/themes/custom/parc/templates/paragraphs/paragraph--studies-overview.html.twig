@@ -1,0 +1,146 @@
+{{ attach_library('parc/p--studies-overview') }}
+
+<section class="studies-overview" data-studies-overview>
+  <h2 class="studies-overview__title">{{ content.field_title }}</h2>
+
+  <div class="studies-overview__scroll">
+    <div class="studies-overview__chart" style="--columns: {{ countries|length }};">
+      <div class="studies-overview__header">
+        <span>
+          {{ total }} {{ 'participants divided in'|t }} {{ groups|length }} {{ 'age groups'|t }}
+        </span>
+        <div class="studies-overview__legend">
+          <span>{{ 'Country total'|t }}</span>
+          <ul>
+            {% for level, label in {1: 0, 2: 150, 3: 300} %}
+              <li class="studies-overview__swatch" data-level="{{ level }}">{{ label }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+
+      {% for id, group in groups %}
+        <div class="studies-overview__group" data-group="{{ id }}">
+          <div class="studies-overview__label">
+            <h3>{{ group.label }} {{ group.ages }}</h3>
+
+            <div class="studies-overview__details" hidden>
+              <h4>{{ 'Participating countries'|t }}</h4>
+              <p>{{ group.countries|join(', ') }}</p>
+
+              <h4>{{ 'European citizens monitored'|t }}</h4>
+              <p class="studies-overview__muted">{{ 'Total number of participants'|t }}</p>
+              <p class="studies-overview__total">{{ group.total }}</p>
+
+              <h4>{{ 'Chemical substances groups monitored'|t }}</h4>
+              <ul class="studies-overview__chemicals">
+                {% for chemical in group.chemicals %}
+                  <li>{{ chemical }}</li>
+                {% endfor %}
+              </ul>
+
+              <h4>{{ 'Matrices investigated'|t }}</h4>
+              <p>{{ group.matrices|join(', ') }}</p>
+            </div>
+
+            <button type="button" class="studies-overview__toggle" aria-expanded="false"
+              data-explore="{{ 'Explore'|t }}" data-close="{{ 'Close'|t }}">
+              {{ 'Explore'|t }}
+            </button>
+          </div>
+
+          <div class="studies-overview__bars"
+            data-levels="{{ group.levels|json_encode }}">
+            {% for code, name in countries %}
+              {% if group.totals[code] is defined %}
+                <button type="button" class="studies-overview__pill" data-country="{{ code }}"
+                  data-level="{{ group.levels[code] }}">
+                  <span class="studies-overview__tooltip">
+                    {{ 'Total study sample in @country: @total @group'|t({
+                      '@country': name,
+                      '@total': group.totals[code],
+                      '@group': group.label|lower,
+                    }) }}
+                  </span>
+                </button>
+              {% else %}
+                <span></span>
+              {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+      {% endfor %}
+
+      <ul class="studies-overview__axis">
+        {% for name in countries %}
+          <li><span>{{ name }}</span></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+
+  <div class="studies-overview__map" hidden>
+    {{ source('@parc/components/paragraph/studies-overview/europe.svg') }}
+
+    <div class="studies-overview__popup" hidden>
+      <button type="button" class="studies-overview__popup-close" aria-label="{{ 'Close'|t }}">
+        &times;
+      </button>
+      {% for study in studies %}
+        <article class="studies-overview__card" data-group="{{ study.age_group }}"
+          data-country="{{ study.country }}" hidden>
+          <ul class="studies-overview__tags">
+            <li class="studies-overview__tag--country">{{ study.country_name }}</li>
+            {% if study.level %}
+              <li>{{ study.level }}</li>
+            {% endif %}
+            {% for tag in study.tags %}
+              <li class="studies-overview__tag--accent">{{ tag }}</li>
+            {% endfor %}
+          </ul>
+          <h4 class="studies-overview__card-title">{{ study.name }}</h4>
+
+          <dl class="studies-overview__figures">
+            <div><dt>{{ 'Participants'|t }}</dt><dd>{{ study.participants }}</dd></div>
+            <div><dt>{{ 'Age in years'|t }}</dt><dd>{{ study.ages }}</dd></div>
+            <div><dt>{{ 'Sampling'|t }}</dt><dd>{{ study.sampling_label }}</dd></div>
+          </dl>
+
+          <h5>{{ 'Study design'|t }}</h5>
+          <dl class="studies-overview__rows">
+            <div><dt>{{ 'Design'|t }}</dt><dd>{{ study.design }}</dd></div>
+            <div><dt>{{ 'Sampling'|t }}</dt><dd>{{ study.sampling_method }}</dd></div>
+            <div><dt>{{ 'Population'|t }}</dt><dd>{{ study.population }}</dd></div>
+          </dl>
+
+          <h5>{{ 'Sample types'|t }}</h5>
+          <p>{{ study.matrices|join(', ') }}</p>
+
+          <h5>{{ 'Chemicals investigated'|t }}</h5>
+          <ul class="studies-overview__chips">
+            {% for chemical in study.chemicals %}
+              <li>{{ chemical }}</li>
+            {% endfor %}
+          </ul>
+
+          <p class="studies-overview__biomarkers"
+            data-included="{{ study.effect_biomarkers ? 'true' : 'false' }}">
+            {{ study.effect_biomarkers
+              ? 'Effect biomarkers included'|t
+              : 'Effect biomarkers not included'|t }}
+          </p>
+          <p class="studies-overview__muted">
+            {{ 'Responsible institute: @institute'|t({'@institute': study.institute}) }}
+          </p>
+
+          {% if study.url %}
+            <a class="studies-overview__link" href="{{ study.url }}" target="_blank"
+              rel="noopener">
+              {{ 'Study webpage'|t }}
+            </a>
+          {% endif %}
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

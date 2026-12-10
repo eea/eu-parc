@@ -8,6 +8,7 @@
 use Drupal\Component\Utility\NestedArray;
 use Drupal\Core\Access\AccessResult;
 use Drupal\Core\Cache\Cache;
+use Drupal\Core\Entity\EntityTypeInterface;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Session\AccountInterface;
 use Drupal\Core\Url;
@@ -1037,4 +1038,13 @@ function parc_core_process_checkboxes_input(array $element, FormStateInterface $
     NestedArray::setValue($input, $element['#parents'], []);
   }
   return $element;
+}
+
+/**
+ * Implements hook_entity_bundle_field_info_alter().
+ */
+function parc_core_entity_bundle_field_info_alter(array &$fields, EntityTypeInterface $entity_type, $bundle) {
+  if ($entity_type->id() == 'paragraph' && $bundle == 'studies_overview') {
+    $fields['field_studies_data']->addConstraint('StudiesData');
+  }
 }

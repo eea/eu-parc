@@ -1,0 +1,19 @@
+uuid: 3bf977cc-eeab-45a3-9772-5d68a08a0527
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_studies_data
+    - paragraphs.paragraphs_type.studies_overview
+id: paragraph.studies_overview.field_studies_data
+field_name: field_studies_data
+entity_type: paragraph
+bundle: studies_overview
+label: 'Studies data (JSON)'
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

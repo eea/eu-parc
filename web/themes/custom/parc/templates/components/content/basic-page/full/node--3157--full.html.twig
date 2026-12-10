@@ -1,0 +1,28 @@
+{#
+/**
+ * @file
+ * Understanding the chemicals in our bodies (PARC Aligned Studies).
+ *
+ * The node is created by parc_core_deploy_aligned_studies_page().
+ */
+#}
+
+{{ attach_library('parc/svg_title') }}
+{{ attach_library('parc/aligned-studies') }}
+
+<article{{ attributes.addClass('aligned-studies') }}>
+  {{ title_prefix }}
+  {{ title_suffix }}
+
+  {# Static for now, to be animated. #}
+  <div class="aligned-studies__header">
+    <img src="{{ base_path ~ directory }}/img/aligned-studies/header.svg" alt=""
+      width="856" height="845">
+  </div>
+
+  <h1 class="aligned-studies__title svg-title">{{ node.label }}</h1>
+
+  <div class="aligned-studies__content">
+    {{ node.field_paragraphs_in|view({label: 'hidden'}) }}
+  </div>
+</article>

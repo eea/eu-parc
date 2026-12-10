@@ -7,8 +7,11 @@ dependencies:
     - node.type.basic_page
     - paragraphs.paragraphs_type.cards
     - paragraphs.paragraphs_type.chapter_title
+    - paragraphs.paragraphs_type.chemicals_studies_chart
     - paragraphs.paragraphs_type.icon_title
+    - paragraphs.paragraphs_type.studies_overview
     - paragraphs.paragraphs_type.text
+    - paragraphs.paragraphs_type.two_column
   module:
     - entity_reference_revisions
 id: node.basic_page.field_paragraphs_in
@@ -29,6 +32,9 @@ settings:
       chapter_title: chapter_title
       cards: cards
       icon_title: icon_title
+      two_column: two_column
+      studies_overview: studies_overview
+      chemicals_studies_chart: chemicals_studies_chart
     negate: 0
     target_bundles_drag_drop:
       accordion_item:

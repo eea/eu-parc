@@ -1,0 +1,10 @@
+uuid: 130d7982-a438-4d67-a127-ed5d04c2aa37
+langcode: en
+status: true
+dependencies: {  }
+id: chemicals_studies_chart
+label: 'Chemicals studies chart'
+icon_uuid: null
+icon_default: null
+description: 'A full-width chart image.'
+behavior_plugins: {  }

@@ -367,6 +367,21 @@ p--two-column:
     component:
       css/components/paragraph/two-column/style.css: {}
 
+p--studies-overview:
+  css:
+    component:
+      css/components/paragraph/studies-overview/style.css: {}
+  js:
+    js/studies-overview.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+
+aligned-studies:
+  css:
+    component:
+      css/components/content/basic-page/full/aligned-studies.css: {}
+
 p--image-gallery:
   css:
     component:

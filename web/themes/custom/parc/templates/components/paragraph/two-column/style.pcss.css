@@ -7,6 +7,26 @@
     grid-template-columns: 1fr 1fr;
   }
 
+  &--bg {
+    padding-block: 60px;
+    background-color: var(--bg-color);
+    box-shadow: 0 0 0 100vmax var(--bg-color);
+    clip-path: inset(0 -100vmax);
+  }
+
+  &__title {
+    margin-block: 40px 30px;
+    color: #1c85ff;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+
+    @media (--md) {
+      grid-column: 1 / -1;
+    }
+  }
+
   &__column {
     &--left {
     }

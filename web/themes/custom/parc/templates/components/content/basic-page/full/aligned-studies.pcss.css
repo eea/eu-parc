@@ -1,0 +1,71 @@
+.aligned-studies {
+  font-family: "Satoshi", sans-serif;
+
+  &__header {
+    display: flex;
+    justify-content: center;
+    background-color: #dcebff;
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+  }
+
+  &__title.svg-title {
+    --svg-title-size: 36px;
+    max-width: 933px;
+    margin: 57px auto 0;
+    padding: 0 20px;
+    line-height: 1;
+
+    @media (--md) {
+      --svg-title-size: 48px;
+    }
+
+    @media (--lg) {
+      --svg-title-size: 60px;
+      letter-spacing: -0.04em;
+    }
+  }
+
+  &__content {
+    font-size: 20px;
+    line-height: 1.35;
+
+    /* The shared text paragraph fades in with AOS; not on this page. Beats
+       AOS's html:not(.no-js) [data-aos^="fade"][data-aos^="fade"]. */
+    [data-aos][data-aos][data-aos] {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+
+    /* Sections are siblings, so their vertical margins collapse. */
+    .paragraph--two-column {
+      max-width: 1040px;
+      margin: 85px auto;
+      padding-inline: 20px;
+    }
+
+    .paragraph--two-column__title {
+      margin-block: 5px 70px;
+    }
+
+    .paragraph--two-column--bg {
+      margin-block: 0;
+      padding-block: 88px 200px;
+    }
+
+    .paragraph--chemicals-studies-chart {
+      max-width: 1234px;
+      margin: 110px auto 176px;
+      padding-inline: 20px;
+
+      img {
+        width: 100%;
+        height: auto;
+      }
+    }
+  }
+}

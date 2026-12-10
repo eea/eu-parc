@@ -1,7 +1,12 @@
 {{ attach_library('parc/p--two-column') }}
 
+{% set color = paragraph.field_background_color.color %}
 {% block paragraph %}
-  <div class="paragraph--two-column">
+  <div class="paragraph--two-column {{ color ? 'paragraph--two-column--bg' }}"
+    {% if color %}style="--bg-color: {{ color }};"{% endif %}>
+    {% if paragraph.field_title.value %}
+      <h2 class="paragraph--two-column__title">{{ content.field_title }}</h2>
+    {% endif %}
     <div class="paragraph--two-column__column paragraph--two-column__column--left">
       {{ content.field_content_left }}
     </div>

@@ -1,0 +1,1342 @@
+{
+  "age_groups": {
+    "children": {
+      "label": "Children",
+      "ages": "6-11 years"
+    },
+    "teenagers": {
+      "label": "Teenagers",
+      "ages": "12-19 years"
+    },
+    "adults": {
+      "label": "Adults",
+      "ages": "20-39 years"
+    }
+  },
+  "studies": [
+    {
+      "country": "DK",
+      "age_group": "children",
+      "name": "PARC Children Survey DK (placeholder)",
+      "level": "National level",
+      "tags": [
+        "PARC-CSA"
+      ],
+      "participants": 81,
+      "ages": "6–11",
+      "sampling": [
+        2024,
+        2026
+      ],
+      "design": "Cross-sectional",
+      "sampling_method": "Convenience sampling",
+      "population": "Children",
+      "matrices": [
+        "Urine",
+        "Hair"
+      ],
+      "chemicals": [
+        "Phthalates",
+        "DINCH"
+      ],
+      "effect_biomarkers": false,
+      "institute": "EAA",
+      "url": "https://www.eu-parc.eu/"
+    },
+    {
+      "country": "EE",
+      "age_group": "children",
+      "name": "PARC Children Survey EE (placeholder)",
+      "level": "National level",
+      "tags": [
+        "PARC-CSA"
+      ],
+      "participants": 215,
+      "ages": "6–11",
+      "sampling": [
+        2024,
+        2026
+      ],
+      "design": "Cross-sectional",
+      "sampling_method": "Convenience sampling",
+      "population": "Children",
+      "matrices": [
+        "Urine",
+        "Hair"
+      ],
+      "chemicals": [
+        "Phthalates",
+        "DINCH",
+        "Pesticides",
+        "Acrylamide"
+      ],
+      "effect_biomarkers": false,
+      "institute": "EAA",
+      "url": "https://www.eu-parc.eu/"
+    },
+    {
+      "country": "PL",
+      "age_group": "children",
+      "name": "PARC Children Survey PL (placeholder)",
+      "level": "National level",
+      "tags": [
+        "PARC-CSA"
+      ],
+      "participants": 339,
+      "ages": "6–11",
+      "sampling": [
+        2024,
+        2026
+      ],
+      "design": "Cross-sectional",
+      "sampling_method": "Convenience sampling",
+      "population": "Children",
+      "matrices": [
+        "Urine",
+        "Hair"
+      ],
+      "chemicals": [
+        "Phthalates",
+        "DINCH"
+      ],
+      "effect_biomarkers": false,
+      "institute": "EAA",
+      "url": "https://www.eu-parc.eu/"
+    },
+    {
+      "country": "HU",
+      "age_group": "children",
+      "name": "PARC Children Survey HU (placeholder)",
+      "level": "National level",
+      "tags": [
+        "PARC-CSA"
+      ],
+      "participants": 310,
+      "ages": "6–11",
+      "sampling": [
+        2024,
+        2026
+      ],
+      "design": "Cross-sectional",
+      "sampling_method": "Convenience sampling",
+      "population": "Children",
+      "matrices": [
+        "Urine",
+        "Hair"
+      ],
+      "chemicals": [
+        "Phthalates",
+        "DINCH",
+        "Pesticides"
+      ],
+      "effect_biomarkers": true,
+      "institute": "EAA",
+      "url": "https://www.eu-parc.eu/"
+    },
+    {
+      "country": "CZ",
+      "age_group": "children",
+      "name": "PARC Children Survey CZ (placeholder)",
+      "level": "National level",
+      "tags": [
+        "PARC-CSA"
+      ],
+      "participants": 284,
+      "ages": "6–11",
+      "sampling": [
+        2024,
+        2026
+      ],
+      "design": "Cross-sectional",
+      "sampling_method": "Convenience sampling",
+      "population": "Children",
+      "matrices": [
+        "Urine",
+        "Hair"
+      ],
+      "chemicals": [
+        "Phthalates",
+        "DINCH",
+        "Pesticides",
+        "Acrylamide"
+      ],
+      "effect_biomarkers": true,
+      "institute": "EAA",
+      "url": "https://www.eu-parc.eu/"
+    },
+    {
+      "country": "PT",
+      "age_group": "children",
+      "name": "PARC Children Survey PT (placeholder)",
+      "level": "National level",
+      "tags": [
+        "PARC-CSA"
+      ],
+      "participants": 357,
+      "ages": "6–11",
+      "sampling": [
+        2024,
+        2026
+      ],
+      "design": "Cross-sectional",
+      "sampling_method": "Convenience sampling",
+      "population": "Children",
+      "matrices": [
+        "Urine",
+        "Hair"
+      ],
+      "chemicals": [
+        "Phthalates",
+        "DINCH"
+      ],
+      "effect_biomarkers": false,
+      "institute": "EAA",
+      "url": "https://www.eu-parc.eu/"
+    },
+    {
+      "country": "ES",
+      "age_group": "children",
+      "name": "PARC Children Survey ES (placeholder)",
+      "level": "National level",
+      "tags": [
+        "PARC-CSA"
+      ],
+      "participants": 198,
+      "ages": "6–11",
+      "sampling": [
+        2024,
+        2026
+      ],
+      "design": "Cross-sectional",
+      "sampling_method": "Convenience sampling",
+      "population": "Children",
+      "matrices": [
+        "Urine",
+        "Hair"
+      ],
+      "chemicals": [
+        "Phthalates",
+        "DINCH"
+      ],
+      "effect_biomarkers": true,
+      "institute": "EAA",
+      "url": "https://www.eu-parc.eu/"
+    },
+    {
+      "country": "GR",
+      "age_group": "children",
+      "name": "PARC Children Survey GR (placeholder)",
+      "level": "National level",
+      "tags": [
+        "PARC-CSA"
+      ],
+      "participants": 146,
+      "ages": "6–11",
+      "sampling": [
+        2024,
+        2026
+      ],
+      "design": "Cross-sectional",
+      "sampling_method": "Convenience sampling",
+      "population": "Children",
+      "matrices": [
+        "Urine",
+        "Hair"
+      ],
+      "chemicals": [
+        "Phthalates",
+        "DINCH",
+        "Pesticides",
+        "Acrylamide"
+      ],
+      "effect_biomarkers": true,
+      "institute": "EAA",
+      "url": "https://www.eu-parc.eu/"
+    },
+    {
+      "country": "CY",
+      "age_group": "children",
+      "name": "PARC Children Survey CY (placeholder)",
+      "level": "National level",
+      "tags": [
+        "PARC-CSA"
+      ],
+      "participants": 150,
+      "ages": "6–11",
+      "sampling": [
+        2024,
+        2026
+      ],
+      "design": "Cross-sectional",
+      "sampling_method": "Convenience sampling",
+      "population": "Children",
+      "matrices": [
+        "Urine",
+        "Hair"
+      ],
+      "chemicals": [
+        "Phthalates",
+        "DINCH"
+      ],
+      "effect_biomarkers": true,
+      "institute": "EAA",
+      "url": "https://www.eu-parc.eu/"
+    },
+    {
+      "country": "SI",
+      "age_group": "children",
+      "name": "PARC Children Survey SI (placeholder)",
+      "level": "National level",
+      "tags": [
+        "PARC-CSA"
+      ],
+      "participants": 339,
+      "ages": "6–11",
+      "sampling": [
+        2024,
+        2026
+      ],
+      "design": "Cross-sectional",
+      "sampling_method": "Convenience sampling",
+      "population": "Children",
+      "matrices": [
+        "Urine",
+        "Hair"
+      ],
+      "chemicals": [
+        "Phthalates",
+        "DINCH"
+      ],
+      "effect_biomarkers": false,
+      "institute": "EAA",
+      "url": "https://www.eu-parc.eu/"
+    },
+    {
+      "country": "DE",
+      "age_group": "children",
+      "name": "PARC Children Survey DE (placeholder)",
+      "level": "National level",
+      "tags": [
+        "PARC-CSA"
+      ],
+      "participants": 114,
+      "ages": "6–11",
+      "sampling": [
+        2024,
+        2026
+      ],
+      "design": "Cross-sectional",
+      "sampling_method": "Convenience sampling",
+      "population": "Children",
+      "matrices": [
+        "Urine",
+        "Hair"
+      ],
+      "chemicals": [
+        "Phthalates",
+        "DINCH"
+      ],
+      "effect_biomarkers": true,
+      "institute": "EAA",
+      "url": "https://www.eu-parc.eu/"
+    },
+    {
+      "country": "AT",
+      "age_group": "children",
+      "name": "PARC Children Survey AT (placeholder)",
+      "level": "National level",
+      "tags": [
+        "PARC-CSA"
+      ],
+      "participants": 213,
+      "ages": "6–11",
+      "sampling": [
+        2024,
+        2026
+      ],
+      "design": "Cross-sectional",
+      "sampling_method": "Convenience sampling",
+      "population": "Children",
+      "matrices": [
+        "Urine",
+        "Hair"
+      ],
+      "chemicals": [
+        "Phthalates",
+        "DINCH"
+      ],
+      "effect_biomarkers": false,
+      "institute": "EAA",
+      "url": "https://www.eu-parc.eu/"
+    },
+    {
+      "country": "LU",
+      "age_group": "children",
+      "name": "PARC Children Survey LU (placeholder)",
+      "level": "National level",
+      "tags": [
+        "PARC-CSA"
+      ],
+      "participants": 338,
+      "ages": "6–11",
+      "sampling": [
+        2024,
+        2026
+      ],
+      "design": "Cross-sectional",
+      "sampling_method": "Convenience sampling",
+      "population": "Children",
+      "matrices": [
+        "Urine",
+        "Hair"
+      ],
+      "chemicals": [
+        "Phthalates",
+        "DINCH",
+        "Pesticides",
+        "Acrylamide"
+      ],
+      "effect_biomarkers": true,
+      "institute": "EAA",
+      "url": "https://www.eu-parc.eu/"
+    },
+    {
+      "country": "FR",
+      "age_group": "children",
+      "name": "PARC Children Survey FR (placeholder)",
+      "level": "National level",
+      "tags": [
+        "PARC-CSA"
+      ],
+      "participants": 219,
+      "ages": "6–11",
+      "sampling": [
+        2024,
+        2026
+      ],
+      "design": "Cross-sectional",
+      "sampling_method": "Convenience sampling",
+      "population": "Children",
+      "matrices": [
+        "Urine",
+        "Hair"
+      ],
+      "chemicals": [
+        "Phthalates",
+        "DINCH"
+      ],
+      "effect_biomarkers": false,
+      "institute": "EAA",
+      "url": "https://www.eu-parc.eu/"
+    },
+    {
+      "country": "BE",
+      "age_group": "teenagers",
+      "name": "PARC Teenagers Survey BE (placeholder)",
+      "level": "National level",
+      "tags": [
+        "PARC-CSA"
+      ],
+      "participants": 303,
+      "ages": "12–19",
+      "sampling": [
+        2024,
+        2026
+      ],
+      "design": "Cross-sectional",
+      "sampling_method": "Convenience sampling",
+      "population": "Teenagers",
+      "matrices": [
+        "Urine",
+        "Blood"
+      ],
+      "chemicals": [
+        "Phthalates",
+        "DINCH"
+      ],
+      "effect_biomarkers": false,
+      "institute": "EAA",
+      "url": "https://www.eu-parc.eu/"
+    },
+    {
+      "country": "DK",
+      "age_group": "teenagers",
+      "name": "PARC Teenagers Survey DK (placeholder)",
+      "level": "National level",
+      "tags": [
+        "PARC-CSA"
+      ],
+      "participants": 230,
+      "ages": "12–19",
+      "sampling": [
+        2024,
+        2026
+      ],
+      "design": "Cross-sectional",
+      "sampling_method": "Convenience sampling",
+      "population": "Teenagers",
+      "matrices": [
+        "Urine",
+        "Blood"
+      ],
+      "chemicals": [
+        "Phthalates",
+        "DINCH",
+        "Pesticides",
+        "Acrylamide"
+      ],
+      "effect_biomarkers": true,
+      "institute": "EAA",
+      "url": "https://www.eu-parc.eu/"
+    },
+    {
+      "country": "FR",
+      "age_group": "teenagers",
+      "name": "PARC Teenagers Survey FR (placeholder)",
+      "level": "National level",
+      "tags": [
+        "PARC-CSA"
+      ],
+      "participants": 92,
+      "ages": "12–19",
+      "sampling": [
+        2024,
+        2026
+      ],
+      "design": "Cross-sectional",
+      "sampling_method": "Convenience sampling",
+      "population": "Teenagers",
+      "matrices": [
+        "Urine",
+        "Blood"
+      ],
+      "chemicals": [
+        "Phthalates",
+        "DINCH",
+        "Pesticides",
+        "Acrylamide"
+      ],
+      "effect_biomarkers": true,
+      "institute": "EAA",
+      "url": "https://www.eu-parc.eu/"
+    },
+    {
+      "country": "DE",
+      "age_group": "teenagers",
+      "name": "PARC Teenagers Survey DE (placeholder)",
+      "level": "National level",
+      "tags": [
+        "PARC-CSA"
+      ],
+      "participants": 173,
+      "ages": "12–19",
+      "sampling": [
+        2024,
+        2026
+      ],
+      "design": "Cross-sectional",
+      "sampling_method": "Convenience sampling",
+      "population": "Teenagers",
+      "matrices": [
+        "Urine",
+        "Blood"
+      ],
+      "chemicals": [
+        "Phthalates",
+        "DINCH",
+        "Pesticides",
+        "Acrylamide"
+      ],
+      "effect_biomarkers": false,
+      "institute": "EAA",
+      "url": "https://www.eu-parc.eu/"
+    },
+    {
+      "country": "GR",
+      "age_group": "teenagers",
+      "name": "PARC Teenagers Survey GR (placeholder)",
+      "level": "National level",
+      "tags": [
+        "PARC-CSA"
+      ],
+      "participants": 249,
+      "ages": "12–19",
+      "sampling": [
+        2024,
+        2026
+      ],
+      "design": "Cross-sectional",
+      "sampling_method": "Convenience sampling",
+      "population": "Teenagers",
+      "matrices": [
+        "Urine",
+        "Blood"
+      ],
+      "chemicals": [
+        "Phthalates",
+        "DINCH"
+      ],
+      "effect_biomarkers": false,
+      "institute": "EAA",
+      "url": "https://www.eu-parc.eu/"
+    },
+    {
+      "country": "NL",
+      "age_group": "teenagers",
+      "name": "PARC Teenagers Survey NL (placeholder)",
+      "level": "National level",
+      "tags": [
+        "PARC-CSA"
+      ],
+      "participants": 175,
+      "ages": "12–19",
+      "sampling": [
+        2024,
+        2026
+      ],
+      "design": "Cross-sectional",
+      "sampling_method": "Convenience sampling",
+      "population": "Teenagers",
+      "matrices": [
+        "Urine",
+        "Blood"
+      ],
+      "chemicals": [
+        "Phthalates",
+        "DINCH",
+        "Pesticides"
+      ],
+      "effect_biomarkers": false,
+      "institute": "EAA",
+      "url": "https://www.eu-parc.eu/"
+    },
+    {
+      "country": "NO",
+      "age_group": "teenagers",
+      "name": "PARC Teenagers Survey NO (placeholder)",
+      "level": "National level",
+      "tags": [
+        "PARC-CSA"
+      ],
+      "participants": 269,
+      "ages": "12–19",
+      "sampling": [
+        2024,
+        2026
+      ],
+      "design": "Cross-sectional",
+      "sampling_method": "Convenience sampling",
+      "population": "Teenagers",
+      "matrices": [
+        "Urine",
+        "Blood"
+      ],
+      "chemicals": [
+        "Phthalates",
+        "DINCH",
+        "Pesticides",
+        "Acrylamide"
+      ],
+      "effect_biomarkers": false,
+      "institute": "EAA",
+      "url": "https://www.eu-parc.eu/"
+    },
+    {
+      "country": "PL",
+      "age_group": "teenagers",
+      "name": "PARC Teenagers Survey PL (placeholder)",
+      "level": "National level",
+      "tags": [
+        "PARC-CSA"
+      ],
+      "participants": 100,
+      "ages": "12–19",
+      "sampling": [
+        2024,
+        2026
+      ],
+      "design": "Cross-sectional",
+      "sampling_method": "Convenience sampling",
+      "population": "Teenagers",
+      "matrices": [
+        "Urine",
+        "Blood"
+      ],
+      "chemicals": [
+        "Phthalates",
+        "DINCH",
+        "Pesticides"
+      ],
+      "effect_biomarkers": true,
+      "institute": "EAA",
+      "url": "https://www.eu-parc.eu/"
+    },
+    {
+      "country": "PT",
+      "age_group": "teenagers",
+      "name": "PARC Teenagers Survey PT (placeholder)",
+      "level": "National level",
+      "tags": [
+        "PARC-CSA"
+      ],
+      "participants": 186,
+      "ages": "12–19",
+      "sampling": [
+        2024,
+        2026
+      ],
+      "design": "Cross-sectional",
+      "sampling_method": "Convenience sampling",
+      "population": "Teenagers",
+      "matrices": [
+        "Urine",
+        "Blood"
+      ],
+      "chemicals": [
+        "Phthalates",
+        "DINCH"
+      ],
+      "effect_biomarkers": true,
+      "institute": "EAA",
+      "url": "https://www.eu-parc.eu/"
+    },
+    {
+      "country": "SK",
+      "age_group": "teenagers",
+      "name": "PARC Teenagers Survey SK (placeholder)",
+      "level": "National level",
+      "tags": [
+        "PARC-CSA"
+      ],
+      "participants": 300,
+      "ages": "12–19",
+      "sampling": [
+        2024,
+        2026
+      ],
+      "design": "Cross-sectional",
+      "sampling_method": "Convenience sampling",
+      "population": "Teenagers",
+      "matrices": [
+        "Urine",
+        "Blood"
+      ],
+      "chemicals": [
+        "Phthalates",
+        "DINCH"
+      ],
+      "effect_biomarkers": true,
+      "institute": "EAA",
+      "url": "https://www.eu-parc.eu/"
+    },
+    {
+      "country": "ES",
+      "age_group": "teenagers",
+      "name": "PARC Teenagers Survey ES (placeholder)",
+      "level": "National level",
+      "tags": [
+        "PARC-CSA"
+      ],
+      "participants": 261,
+      "ages": "12–19",
+      "sampling": [
+        2024,
+        2026
+      ],
+      "design": "Cross-sectional",
+      "sampling_method": "Convenience sampling",
+      "population": "Teenagers",
+      "matrices": [
+        "Urine",
+        "Blood"
+      ],
+      "chemicals": [
+        "Phthalates",
+        "DINCH"
+      ],
+      "effect_biomarkers": false,
+      "institute": "EAA",
+      "url": "https://www.eu-parc.eu/"
+    },
+    {
+      "country": "SE",
+      "age_group": "teenagers",
+      "name": "PARC Teenagers Survey SE (placeholder)",
+      "level": "National level",
+      "tags": [
+        "PARC-CSA"
+      ],
+      "participants": 311,
+      "ages": "12–19",
+      "sampling": [
+        2024,
+        2026
+      ],
+      "design": "Cross-sectional",
+      "sampling_method": "Convenience sampling",
+      "population": "Teenagers",
+      "matrices": [
+        "Urine",
+        "Blood"
+      ],
+      "chemicals": [
+        "Phthalates",
+        "DINCH",
+        "Pesticides",
+        "Acrylamide"
+      ],
+      "effect_biomarkers": false,
+      "institute": "EAA",
+      "url": "https://www.eu-parc.eu/"
+    },
+    {
+      "country": "BE",
+      "age_group": "adults",
+      "name": "PARC Adults Survey BE (placeholder)",
+      "level": "National level",
+      "tags": [
+        "PARC-CSA"
+      ],
+      "participants": 134,
+      "ages": "20–39",
+      "sampling": [
+        2024,
+        2026
+      ],
+      "design": "Cross-sectional",
+      "sampling_method": "Convenience sampling",
+      "population": "Adults",
+      "matrices": [
+        "Urine",
+        "Blood"
+      ],
+      "chemicals": [
+        "Phthalates",
+        "DINCH",
+        "Pesticides",
+        "Acrylamide"
+      ],
+      "effect_biomarkers": true,
+      "institute": "EAA",
+      "url": "https://www.eu-parc.eu/"
+    },
+    {
+      "country": "CY",
+      "age_group": "adults",
+      "name": "PARC Adults Survey CY (placeholder)",
+      "level": "National level",
+      "tags": [
+        "PARC-CSA"
+      ],
+      "participants": 260,
+      "ages": "20–39",
+      "sampling": [
+        2024,
+        2026
+      ],
+      "design": "Cross-sectional",
+      "sampling_method": "Convenience sampling",
+      "population": "Adults",
+      "matrices": [
+        "Urine",
+        "Blood"
+      ],
+      "chemicals": [
+        "Phthalates",
+        "DINCH",
+        "Pesticides",
+        "Acrylamide"
+      ],
+      "effect_biomarkers": true,
+      "institute": "EAA",
+      "url": "https://www.eu-parc.eu/"
+    },
+    {
+      "country": "CZ",
+      "age_group": "adults",
+      "name": "PARC Adults Survey CZ (placeholder)",
+      "level": "National level",
+      "tags": [
+        "PARC-CSA"
+      ],
+      "participants": 110,
+      "ages": "20–39",
+      "sampling": [
+        2024,
+        2026
+      ],
+      "design": "Cross-sectional",
+      "sampling_method": "Convenience sampling",
+      "population": "Adults",
+      "matrices": [
+        "Urine",
+        "Blood"
+      ],
+      "chemicals": [
+        "Phthalates",
+        "DINCH",
+        "Pesticides",
+        "Acrylamide"
+      ],
+      "effect_biomarkers": true,
+      "institute": "EAA",
+      "url": "https://www.eu-parc.eu/"
+    },
+    {
+      "country": "FR",
+      "age_group": "adults",
+      "name": "PARC Adults Survey FR (placeholder)",
+      "level": "National level",
+      "tags": [
+        "PARC-CSA"
+      ],
+      "participants": 125,
+      "ages": "20–39",
+      "sampling": [
+        2024,
+        2026
+      ],
+      "design": "Cross-sectional",
+      "sampling_method": "Convenience sampling",
+      "population": "Adults",
+      "matrices": [
+        "Urine",
+        "Blood"
+      ],
+      "chemicals": [
+        "Phthalates",
+        "DINCH",
+        "Pesticides",
+        "Acrylamide"
+      ],
+      "effect_biomarkers": false,
+      "institute": "EAA",
+      "url": "https://www.eu-parc.eu/"
+    },
+    {
+      "country": "DE",
+      "age_group": "adults",
+      "name": "PARC Adults Survey DE (placeholder)",
+      "level": "National level",
+      "tags": [
+        "PARC-CSA"
+      ],
+      "participants": 332,
+      "ages": "20–39",
+      "sampling": [
+        2024,
+        2026
+      ],
+      "design": "Cross-sectional",
+      "sampling_method": "Convenience sampling",
+      "population": "Adults",
+      "matrices": [
+        "Urine",
+        "Blood"
+      ],
+      "chemicals": [
+        "Phthalates",
+        "DINCH",
+        "Pesticides",
+        "Acrylamide"
+      ],
+      "effect_biomarkers": true,
+      "institute": "EAA",
+      "url": "https://www.eu-parc.eu/"
+    },
+    {
+      "country": "GR",
+      "age_group": "adults",
+      "name": "PARC Adults Survey GR (placeholder)",
+      "level": "National level",
+      "tags": [
+        "PARC-CSA"
+      ],
+      "participants": 364,
+      "ages": "20–39",
+      "sampling": [
+        2024,
+        2026
+      ],
+      "design": "Cross-sectional",
+      "sampling_method": "Convenience sampling",
+      "population": "Adults",
+      "matrices": [
+        "Urine",
+        "Blood"
+      ],
+      "chemicals": [
+        "Phthalates",
+        "DINCH",
+        "Pesticides"
+      ],
+      "effect_biomarkers": true,
+      "institute": "EAA",
+      "url": "https://www.eu-parc.eu/"
+    },
+    {
+      "country": "HU",
+      "age_group": "adults",
+      "name": "PARC Adults Survey HU (placeholder)",
+      "level": "National level",
+      "tags": [
+        "PARC-CSA"
+      ],
+      "participants": 368,
+      "ages": "20–39",
+      "sampling": [
+        2024,
+        2026
+      ],
+      "design": "Cross-sectional",
+      "sampling_method": "Convenience sampling",
+      "population": "Adults",
+      "matrices": [
+        "Urine",
+        "Blood"
+      ],
+      "chemicals": [
+        "Phthalates",
+        "DINCH",
+        "Pesticides",
+        "Acrylamide"
+      ],
+      "effect_biomarkers": true,
+      "institute": "EAA",
+      "url": "https://www.eu-parc.eu/"
+    },
+    {
+      "country": "IS",
+      "age_group": "adults",
+      "name": "PARC Adults Survey IS (placeholder)",
+      "level": "National level",
+      "tags": [
+        "PARC-CSA"
+      ],
+      "participants": 260,
+      "ages": "20–39",
+      "sampling": [
+        2024,
+        2026
+      ],
+      "design": "Cross-sectional",
+      "sampling_method": "Convenience sampling",
+      "population": "Adults",
+      "matrices": [
+        "Urine",
+        "Blood"
+      ],
+      "chemicals": [
+        "Phthalates",
+        "DINCH",
+        "Pesticides",
+        "Acrylamide"
+      ],
+      "effect_biomarkers": true,
+      "institute": "EAA",
+      "url": "https://www.eu-parc.eu/"
+    },
+    {
+      "country": "IL",
+      "age_group": "adults",
+      "name": "PARC Adults Survey IL (placeholder)",
+      "level": "National level",
+      "tags": [
+        "PARC-CSA"
+      ],
+      "participants": 193,
+      "ages": "20–39",
+      "sampling": [
+        2024,
+        2026
+      ],
+      "design": "Cross-sectional",
+      "sampling_method": "Convenience sampling",
+      "population": "Adults",
+      "matrices": [
+        "Urine",
+        "Blood"
+      ],
+      "chemicals": [
+        "Phthalates",
+        "DINCH",
+        "Pesticides"
+      ],
+      "effect_biomarkers": false,
+      "institute": "EAA",
+      "url": "https://www.eu-parc.eu/"
+    },
+    {
+      "country": "IT",
+      "age_group": "adults",
+      "name": "PARC Adults Survey IT (placeholder)",
+      "level": "National level",
+      "tags": [
+        "PARC-CSA"
+      ],
+      "participants": 259,
+      "ages": "20–39",
+      "sampling": [
+        2024,
+        2026
+      ],
+      "design": "Cross-sectional",
+      "sampling_method": "Convenience sampling",
+      "population": "Adults",
+      "matrices": [
+        "Urine",
+        "Blood"
+      ],
+      "chemicals": [
+        "Phthalates",
+        "DINCH",
+        "Pesticides"
+      ],
+      "effect_biomarkers": false,
+      "institute": "EAA",
+      "url": "https://www.eu-parc.eu/"
+    },
+    {
+      "country": "LV",
+      "age_group": "adults",
+      "name": "PARC Adults Survey LV (placeholder)",
+      "level": "National level",
+      "tags": [
+        "PARC-CSA"
+      ],
+      "participants": 98,
+      "ages": "20–39",
+      "sampling": [
+        2024,
+        2026
+      ],
+      "design": "Cross-sectional",
+      "sampling_method": "Convenience sampling",
+      "population": "Adults",
+      "matrices": [
+        "Urine",
+        "Blood"
+      ],
+      "chemicals": [
+        "Phthalates",
+        "DINCH",
+        "Pesticides",
+        "Acrylamide"
+      ],
+      "effect_biomarkers": true,
+      "institute": "EAA",
+      "url": "https://www.eu-parc.eu/"
+    },
+    {
+      "country": "LT",
+      "age_group": "adults",
+      "name": "PARC Adults Survey LT (placeholder)",
+      "level": "National level",
+      "tags": [
+        "PARC-CSA"
+      ],
+      "participants": 130,
+      "ages": "20–39",
+      "sampling": [
+        2024,
+        2026
+      ],
+      "design": "Cross-sectional",
+      "sampling_method": "Convenience sampling",
+      "population": "Adults",
+      "matrices": [
+        "Urine",
+        "Blood"
+      ],
+      "chemicals": [
+        "Phthalates",
+        "DINCH",
+        "Pesticides"
+      ],
+      "effect_biomarkers": true,
+      "institute": "EAA",
+      "url": "https://www.eu-parc.eu/"
+    },
+    {
+      "country": "LU",
+      "age_group": "adults",
+      "name": "PARC Adults Survey LU (placeholder)",
+      "level": "National level",
+      "tags": [
+        "PARC-CSA"
+      ],
+      "participants": 80,
+      "ages": "20–39",
+      "sampling": [
+        2024,
+        2026
+      ],
+      "design": "Cross-sectional",
+      "sampling_method": "Convenience sampling",
+      "population": "Adults",
+      "matrices": [
+        "Urine",
+        "Blood"
+      ],
+      "chemicals": [
+        "Phthalates",
+        "DINCH",
+        "Pesticides",
+        "Acrylamide"
+      ],
+      "effect_biomarkers": true,
+      "institute": "EAA",
+      "url": "https://www.eu-parc.eu/"
+    },
+    {
+      "country": "NL",
+      "age_group": "adults",
+      "name": "PARC Adults Survey NL (placeholder)",
+      "level": "National level",
+      "tags": [
+        "PARC-CSA"
+      ],
+      "participants": 274,
+      "ages": "20–39",
+      "sampling": [
+        2024,
+        2026
+      ],
+      "design": "Cross-sectional",
+      "sampling_method": "Convenience sampling",
+      "population": "Adults",
+      "matrices": [
+        "Urine",
+        "Blood"
+      ],
+      "chemicals": [
+        "Phthalates",
+        "DINCH",
+        "Pesticides"
+      ],
+      "effect_biomarkers": true,
+      "institute": "EAA",
+      "url": "https://www.eu-parc.eu/"
+    },
+    {
+      "country": "NO",
+      "age_group": "adults",
+      "name": "PARC Adults Survey NO (placeholder)",
+      "level": "National level",
+      "tags": [
+        "PARC-CSA"
+      ],
+      "participants": 220,
+      "ages": "20–39",
+      "sampling": [
+        2024,
+        2026
+      ],
+      "design": "Cross-sectional",
+      "sampling_method": "Convenience sampling",
+      "population": "Adults",
+      "matrices": [
+        "Urine",
+        "Blood"
+      ],
+      "chemicals": [
+        "Phthalates",
+        "DINCH",
+        "Pesticides"
+      ],
+      "effect_biomarkers": true,
+      "institute": "EAA",
+      "url": "https://www.eu-parc.eu/"
+    },
+    {
+      "country": "PL",
+      "age_group": "adults",
+      "name": "PARC Adults Survey PL (placeholder)",
+      "level": "National level",
+      "tags": [
+        "PARC-CSA"
+      ],
+      "participants": 337,
+      "ages": "20–39",
+      "sampling": [
+        2024,
+        2026
+      ],
+      "design": "Cross-sectional",
+      "sampling_method": "Convenience sampling",
+      "population": "Adults",
+      "matrices": [
+        "Urine",
+        "Blood"
+      ],
+      "chemicals": [
+        "Phthalates",
+        "DINCH",
+        "Pesticides"
+      ],
+      "effect_biomarkers": false,
+      "institute": "EAA",
+      "url": "https://www.eu-parc.eu/"
+    },
+    {
+      "country": "SI",
+      "age_group": "adults",
+      "name": "PARC Adults Survey SI (placeholder)",
+      "level": "National level",
+      "tags": [
+        "PARC-CSA"
+      ],
+      "participants": 129,
+      "ages": "20–39",
+      "sampling": [
+        2024,
+        2026
+      ],
+      "design": "Cross-sectional",
+      "sampling_method": "Convenience sampling",
+      "population": "Adults",
+      "matrices": [
+        "Urine",
+        "Blood"
+      ],
+      "chemicals": [
+        "Phthalates",
+        "DINCH"
+      ],
+      "effect_biomarkers": false,
+      "institute": "EAA",
+      "url": "https://www.eu-parc.eu/"
+    },
+    {
+      "country": "GB",
+      "age_group": "adults",
+      "name": "PARC Adults Survey GB (placeholder)",
+      "level": "National level",
+      "tags": [
+        "PARC-CSA"
+      ],
+      "participants": 296,
+      "ages": "20–39",
+      "sampling": [
+        2024,
+        2026
+      ],
+      "design": "Cross-sectional",
+      "sampling_method": "Convenience sampling",
+      "population": "Adults",
+      "matrices": [
+        "Urine",
+        "Blood"
+      ],
+      "chemicals": [
+        "Phthalates",
+        "DINCH",
+        "Pesticides",
+        "Acrylamide"
+      ],
+      "effect_biomarkers": true,
+      "institute": "EAA",
+      "url": "https://www.eu-parc.eu/"
+    }
+  ]
+}

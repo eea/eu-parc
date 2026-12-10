@@ -1,0 +1,32 @@
+uuid: 070f5389-70fd-40c8-ac95-2df675ac8dca
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.studies_overview.field_studies_data
+    - field.field.paragraph.studies_overview.field_title
+    - paragraphs.paragraphs_type.studies_overview
+id: paragraph.studies_overview.default
+targetEntityType: paragraph
+bundle: studies_overview
+mode: default
+content:
+  field_studies_data:
+    type: string_textarea
+    weight: 1
+    region: content
+    settings:
+      rows: 30
+      placeholder: ''
+    third_party_settings: {  }
+  field_title:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

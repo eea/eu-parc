@@ -1,5 +1,6 @@
 <?php
 
+use Drupal\Core\File\FileExists;
 use Drupal\Core\File\FileSystemInterface;
 use Drupal\file\Entity\File;
 use Drupal\media\Entity\Media;
@@ -2841,4 +2842,70 @@ function parc_core_deploy_header_vimeo_link() {
   $body['value'] .= "\n\n" . '<p class="mb-0"><a target="_blank" href="https://vimeo.com/parceuropeanpartnership" aria-label="Vimeo"><svg fill="none" height="auto" viewbox="0 0 24 24" width="14" xmlns="http://www.w3.org/2000/svg"><path d="M23.9765 6.4168c-.105 2.338-1.739 5.5429-4.894 9.6088-3.2679 4.247-6.0258 6.3699-8.2898 6.3699-1.409 0-2.578-1.294-3.553-3.881l-1.9179-7.1138c-.719-2.584-1.488-3.878-2.312-3.878-.179 0-.806.378-1.881 1.132L0 7.2668a315.065 315.065 0 0 0 3.501-3.1279c1.579-1.368 2.765-2.085 3.5539-2.159 1.867-.18 3.016 1.1 3.447 3.838.465 2.953.789 4.789.971 5.507.539 2.45 1.131 3.674 1.776 3.674.502 0 1.256-.796 2.265-2.385 1.004-1.589 1.54-2.797 1.612-3.628.144-1.371-.395-2.061-1.614-2.061-.574 0-1.167.121-1.777.391 1.186-3.868 3.434-5.757 6.762-5.637 2.473.06 3.628 1.664 3.493 4.797z" fill="black" opacity="0.5"></path></svg> </a></p>' . "\n";
   $block->set('body', $body);
   $block->save();
+}
+
+/**
+ * Create the "Understanding the chemicals in our bodies" page (node 3157).
+ *
+ * The node is themed by node--3157--full.html.twig. The studies data is
+ * placeholder until the real data is delivered.
+ */
+function parc_core_deploy_aligned_studies_page() {
+  $assets = \Drupal::service('extension.list.module')->getPath('parc_core') . '/assets';
+  $paragraphs = \Drupal::entityTypeManager()->getStorage('paragraph');
+  $text = fn($value) => $paragraphs->create([
+    'type' => 'text',
+    'field_body' => ['value' => $value, 'format' => 'restricted_html'],
+  ]);
+  $two_column = fn($left, $right, $values = []) => $paragraphs->create($values + [
+    'type' => 'two_column',
+    'field_content_left' => [$text($left)],
+    'field_content_right' => [$text($right)],
+  ]);
+
+  $destination = 'public://aligned-studies-timeline.svg';
+  \Drupal::service('file_system')->copy("$assets/aligned-studies-timeline.svg", $destination, FileExists::Replace);
+  $file = File::create(['uri' => $destination, 'status' => 1]);
+  $file->save();
+  $timeline = Media::create([
+    'bundle' => 'vector',
+    'name' => 'PARC Aligned Studies timeline',
+    'field_media_image_1' => [
+      'target_id' => $file->id(),
+      'alt' => 'Timeline of the PARC Aligned Studies: sampling period, chemical analysis, data processing and results reporting, 2024 to 2029',
+    ],
+  ]);
+  $timeline->save();
+
+  $matters = 'PARC Aligned Studies matters to bridge the gap between academic research and chemical policy by producing standardised and actionable evidence that regulators can directly use.';
+  $node = Node::create([
+    'nid' => 3157,
+    'type' => 'basic_page',
+    'title' => 'Understanding the chemicals in our bodies',
+    'status' => 0,
+    'uid' => 1,
+    'field_paragraphs_in' => [
+      $two_column(
+        "<p>The PARC Aligned Studies bring together human biomonitoring research from 25 European countries to improve our understanding of chemical exposure in the general population and its potential implications for human health. By analysing biological samples from children, teenagers and adults, the studies measure the levels of selected chemicals in the human body, providing insight into people's internal exposure from different sources, including food, drinking water, air and everyday products.</p>",
+        '<p>Using harmonised study protocols and quality-assured analytical methods, the initiative aims to generate reliable and comparable data across European countries.<br>These data will help identify geographical and temporal differences in exposure, improve understanding of exposure sources and chemical mixtures, investigate associations between chemical exposure and early adverse health effects, and support the identification of emerging chemicals of concern. Ultimately, the findings will contribute to evaluating the effectiveness of existing chemical policies and strengthening evidence-based regulatory action to better protect human health.</p>',
+      ),
+      $paragraphs->create([
+        'type' => 'studies_overview',
+        'field_title' => 'Overview of the studies',
+        'field_studies_data' => file_get_contents("$assets/aligned-studies-sample.json"),
+      ]),
+      $two_column(
+        '<p>The Aligned Studies follow a coordinated, multi-year process involving several interconnected stages.<br>First, biological samples and relevant information are collected from participants according to harmonised study protocols. The samples are then analysed in laboratories to determine concentrations of selected chemical biomarkers.</p>',
+        '<p>The resulting data undergo quality control, harmonisation and statistical analysis to ensure consistency and comparability across participating countries.<br>Finally, the findings are interpreted, consolidated and reported, providing a comprehensive overview of chemical exposure in the European population.</p>',
+        ['field_title' => 'How does it work'],
+      ),
+      $paragraphs->create([
+        'type' => 'chemicals_studies_chart',
+        'field_image' => $timeline,
+      ]),
+      $two_column("<p>$matters</p>", "<p>$matters</p>", ['field_background_color' => ['color' => '#C8E1FF']]),
+    ],
+  ]);
+  $node->enforceIsNew();
+  $node->save();
 }
