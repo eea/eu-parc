@@ -15,3 +15,28 @@ parc_mind_map.edges:
   methods: [GET]
   requirements:
     _permission: 'access content'
+
+parc_mind_map.kmm:
+  path: '/key-messages-map/embed'
+  defaults:
+    _controller: '\Drupal\parc_mind_map\Controller\KeyMessagesMapController::page'
+  methods: [GET]
+  requirements:
+    _permission: 'access content'
+
+parc_mind_map.kmm_file:
+  path: '/api/key-messages-map/{file}'
+  defaults:
+    _controller: '\Drupal\parc_mind_map\Controller\KeyMessagesMapController::file'
+  methods: [GET]
+  requirements:
+    _permission: 'access content'
+    file: 'data|latents'
+
+parc_mind_map.kmm_form:
+  path: '/admin/config/services/key-messages-map'
+  defaults:
+    _form: '\Drupal\parc_mind_map\Form\KeyMessagesMapForm'
+    _title: 'Key messages map'
+  requirements:
+    _permission: 'administer site configuration'

@@ -1,0 +1,6 @@
+parc_mind_map.kmm_form:
+  title: 'Key messages map'
+  route_name: parc_mind_map.kmm_form
+  description: 'Upload the data of the key messages map.'
+  parent: system.admin_config_services
+  weight: 101
