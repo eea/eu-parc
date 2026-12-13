@@ -1,0 +1,9 @@
+key_messages_map:
+  css:
+    component:
+      css/key-messages-map.css: {}
+  js:
+    js/key-messages-map.js: {}
+  dependencies:
+    - core/drupal
+    - core/once

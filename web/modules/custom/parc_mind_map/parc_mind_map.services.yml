@@ -7,3 +7,10 @@ services:
       - '@transliteration'
       - '@cache.default'
       - '@request_stack'
+  parc_mind_map.kmm_storage:
+    class: Drupal\parc_mind_map\KeyMessagesMapStorage
+    arguments:
+      - '@keyvalue'
+      - '@state'
+      - '@cache_tags.invalidator'
+      - '@datetime.time'

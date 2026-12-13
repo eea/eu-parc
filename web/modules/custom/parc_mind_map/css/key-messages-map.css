@@ -1,0 +1,16 @@
+.key-messages-map {
+  display: block;
+  width: 100%;
+  height: calc(100vh - var(--kmm-top, 0px));
+  height: calc(100dvh - var(--kmm-top, 0px));
+  min-height: 480px;
+  border: 0;
+}
+
+.key-messages-map-page #footer {
+  display: none;
+}
+
+.key-messages-map-page .layout--onecol .layout__region {
+  padding-bottom: 0;
+}

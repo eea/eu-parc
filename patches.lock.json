@@ -1,5 +1,5 @@
 {
-    "_hash": "2a38a4ac8ea97dac284ccb25f87a516451efc43719a13a2f224e306312acf121",
+    "_hash": "2cfb6c1d8e7184be3d1ca2aaf1980e92a4214e4340d092232b36e4efcd4bf298",
     "patches": {
         "drupal/color_field": [
             {
@@ -29,18 +29,6 @@
                 "description": "#3528502 - Bot mitigation for links facet",
                 "url": "patches/facets/facets-2.x-anti-bot-35285020-3.patch",
                 "sha256": "192345125df10465b5fa94878682810dbb92a82dbb426ea44bc81c387718154c",
-                "depth": 1,
-                "extra": {
-                    "provenance": "root"
-                }
-            }
-        ],
-        "drupal/publishcontent": [
-            {
-                "package": "drupal/publishcontent",
-                "description": "Set the status as unpublished if the author does not have publish access",
-                "url": "patches/publishcontent/3368259-publish-default-value-2.patch",
-                "sha256": "6e3586e3e7932a876965aca6983ce8722e8ae0fe867fd40731b8ff122a1c28f3",
                 "depth": 1,
                 "extra": {
                     "provenance": "root"
