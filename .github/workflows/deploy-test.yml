@@ -41,6 +41,7 @@ jobs:
     with:
       runner:               ${{ vars.TEST_RUNNER }}
       project_dir:          ${{ vars.TEST_PROJECT_DIR }}
+      enable_maintenance_mode: ${{ vars.TEST_ENABLE_MAINTENANCE_MODE || 'true' }}
       cleanup_dir:          ${{ vars.TEST_ARTIFACTS_DIR }}
       retain:               ${{ vars.RETAIN_RELEASES }}
       deployment_url:       ${{ vars.TEST_URL }}

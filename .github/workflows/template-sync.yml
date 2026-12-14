@@ -36,7 +36,8 @@ jobs:
         with:
           source_gh_token: ${{ secrets.TEMPLATE_SYNC_TOKEN }}
           source_repo_path: eaudeweb/drupal-workflows-template
-          upstream_branch: main
+          # upstream_branch is the PR base in this repository, not the template branch.
+          # Left unset, the action uses this repository's default branch (main or master).
           pr_labels: |
             template-sync
             automated

@@ -1,0 +1,59 @@
+# DO NOT EDIT - This file is managed by the template repository.
+# Source: https://github.com/eaudeweb/drupal-workflows-template
+# Runs only when the ENABLE_PLAYWRIGHT repository variable is 'true', see README.md.
+name: Refresh Playwright Visual Baselines
+on:
+  workflow_dispatch:
+  workflow_call:
+  workflow_run:
+    workflows: ['Sync PRODUCTION to TEST', 'Dump PROD SQL database']
+    types: [completed]
+permissions:
+  contents: read
+env:
+  PLAYWRIGHT_DIR: ${{ vars.PLAYWRIGHT_DIR || 'playwright' }}
+jobs:
+  baseline:
+    name: Capture and publish reference screenshots
+    if: vars.ENABLE_PLAYWRIGHT == 'true' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    timeout-minutes: 180
+    runs-on: ${{ vars.PLAYWRIGHT_RUNNER || 'docker' }}
+    # Shared with the visual tests, so they never pull the baselines while
+    # they are being published.
+    concurrency:
+      group: playwright-baselines
+      cancel-in-progress: false
+    env:
+      PROD_URL: ${{ vars.PROD_URL }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: ${{ env.PLAYWRIGHT_DIR }}/.nvmrc
+          cache: npm
+          cache-dependency-path: ${{ env.PLAYWRIGHT_DIR }}/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+        working-directory: ${{ env.PLAYWRIGHT_DIR }}
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: 'true'
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps
+        working-directory: ${{ env.PLAYWRIGHT_DIR }}
+      # PROD_USERNAME/PROD_PASSWORD are the (optional) basic auth credentials.
+      - name: Capture reference screenshots
+        run: npm run reference
+        working-directory: ${{ env.PLAYWRIGHT_DIR }}
+        env:
+          PROD_USERNAME: ${{ secrets.PROD_USERNAME }}
+          PROD_PASSWORD: ${{ secrets.PROD_PASSWORD }}
+      - name: Publish reference screenshots to Nextcloud
+        run: bin/baselines.sh push
+        working-directory: ${{ env.PLAYWRIGHT_DIR }}
+        env:
+          NEXTCLOUD_USER: ${{ secrets.NEXTCLOUD_USER }}
+          NEXTCLOUD_APP_PASSWORD: ${{ secrets.NEXTCLOUD_APP_PASSWORD }}
+          NEXTCLOUD_BASE_URL: ${{ vars.NEXTCLOUD_BASE_URL }}
+          NEXTCLOUD_PATH: ${{ vars.PROD_NEXTCLOUD_PATH }}
+          BASELINE_SOURCE: ${{ env.PROD_URL }}
+        shell: bash
