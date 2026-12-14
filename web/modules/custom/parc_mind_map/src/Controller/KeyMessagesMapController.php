@@ -49,12 +49,29 @@ class KeyMessagesMapController extends ControllerBase {
       ])->toString(TRUE)->getGeneratedUrl();
     }
 
+    // The loader asks for files until the data arrives: show a spinner instead,
+    // and keep only its errors.
+    $style = <<<'HTML'
+    <style>
+    .loader .box > :not(#loaderMsg), .loader:not(:has(.err)) .box { display: none; }
+    .loader:not(:has(.err))::after {
+      content: "";
+      width: 40px;
+      height: 40px;
+      border: 3px solid color-mix(in srgb, var(--ink) 20%, transparent);
+      border-top-color: var(--ink);
+      border-radius: 50%;
+      animation: loader-spin 0.8s linear infinite;
+    }
+    @keyframes loader-spin { to { transform: rotate(1turn); } }
+    </style>
+    HTML;
     $html = preg_replace(
-      ['~<script src="config\.js[^"]*">~', '~window\.KMM_FILES = \{[^}]*\};~'],
-      ['<script src="' . $config . '">', 'window.KMM_FILES = ' . json_encode($files) . ';'],
+      ['~<script src="config\.js[^"]*">~', '~window\.KMM_FILES = \{[^}]*\};~', '~</head>~'],
+      ['<script src="' . $config . '">', 'window.KMM_FILES = ' . json_encode($files) . ';', "$style</head>"],
       file_get_contents("$path/index.html"), 1, $count
     );
-    assert($count === 2, 'kmm/index.html no longer loads its files the way this expects.');
+    assert($count === 3, 'kmm/index.html no longer loads its files the way this expects.');
 
     return $this->respond($html, 'text/html; charset=utf-8');
   }

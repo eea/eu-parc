@@ -19,7 +19,7 @@
     .field--name-field-background-image {
       height: 100%;
 
-      > .contextual-region {
+      > div {
         height: 100%;
       }
     }
