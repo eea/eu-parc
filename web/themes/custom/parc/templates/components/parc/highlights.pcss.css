@@ -14,7 +14,19 @@
     left: 0;
     top: 0;
     width: 100%;
-    height: auto;
+    height: 100%;
+
+    .field--name-field-background-image {
+      height: 100%;
+
+      > .contextual-region {
+        height: 100%;
+      }
+    }
+
+    .field--name-field-media-image {
+      height: 100%;
+    }
   }
 
   &__title {
@@ -97,6 +109,8 @@
   .field-media {
     aspect-ratio: unset;
   }
+
+
 }
 
 .swiper-slide:has(.highlights-item) {
