@@ -22,6 +22,7 @@ global-styling:
     js/script.js: {}
   dependencies:
     - core/drupal
+    - core/drupal.autocomplete
     - core/jquery
     - core/once
 

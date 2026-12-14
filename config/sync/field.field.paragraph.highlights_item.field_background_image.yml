@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - field.storage.paragraph.field_background_image
+    - media.type.image
     - media.type.vector
     - paragraphs.paragraphs_type.highlights_item
 id: paragraph.highlights_item.field_background_image
@@ -20,6 +21,7 @@ settings:
   handler: 'default:media'
   handler_settings:
     target_bundles:
+      image: image
       vector: vector
     sort:
       field: _none
