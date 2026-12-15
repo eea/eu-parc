@@ -1,0 +1,235 @@
+uuid: 1a84fd54-665b-4a60-97b7-3d398a484aed
+langcode: en
+status: open
+dependencies: {  }
+weight: 0
+open: null
+close: null
+uid: 20
+template: false
+archive: false
+id: evaluation_form_parc_mobility_gr
+title: 'Evaluation Form | PARC Mobility Grants'
+description: ''
+categories: {  }
+elements: |-
+  context_and_consent:
+    '#type': webform_wizard_page
+    '#title': 'Context and Consent'
+    i_confirm_that_i_have_read_and_i_accept_the_information_stated_a:
+      '#type': checkbox
+      '#title': 'I confirm that I have read and I accept the information stated above'
+      '#description': '<h3><strong>Context and Consent</strong></h3><p><span lang="EN-US">As your PARC Mobility Grant comes to a close, we would be grateful if you could take a few minutes to complete this short questionnaire.&nbsp;</span><br><br>The d<span lang="EN-US">ata collected in this form is anonymous and will be used only for evaluation and PARC project reporting. Your feedback will be of the utmost value so that we can continue to improve and refine future activities. Data collected will be saved and stored by the National Institute of Health Dr. Ricardo Jorge (INSA), Portugal.</span><br>&nbsp;</p>'
+      '#title_display': inline
+      '#description_display': before
+      '#required': true
+  motivation1:
+    '#type': webform_wizard_page
+    '#title': Evaluation
+    overall_satisfaction:
+      '#type': webform_likert
+      '#title': 'Overall Satisfaction'
+      '#description': '<h5><span style="color:windowtext;font-family:&quot;Calibri&quot;,sans-serif;font-size:11.0pt;letter-spacing:0pt;line-height:107%;" lang="EN-US"><strong>Overall Satisfaction&nbsp;</strong></span></h5>'
+      '#title_display': invisible
+      '#description_display': before
+      '#required': true
+      '#questions':
+        'What would be your overall score for the PARC Mobility Grant process on the scale 1=not satisfied to 5=excellent?': 'What would be your overall score for the PARC Mobility Grant process on the scale 1=not satisfied to 5=excellent?'
+      '#answers':
+        1: '1'
+        2: '2'
+        3: '3'
+        4: '4'
+        5: '5'
+    help_us_to_improve_please_share_any_additional_comments_or_sugge:
+      '#type': textarea
+      '#title': 'Help us to improve! Please share any additional comments or suggestions that could help us refine future initiatives.'
+      '#description': '<h5><strong>Help us to improve!</strong><br><strong>Please share any additional comments or suggestions you may have.</strong></h5>'
+      '#title_display': invisible
+      '#description_display': before
+css: ''
+javascript: ''
+settings:
+  ajax: false
+  ajax_scroll_top: form
+  ajax_progress_type: ''
+  ajax_effect: ''
+  ajax_speed: null
+  page: true
+  page_submit_path: ''
+  page_confirm_path: ''
+  page_theme_name: parc
+  form_title: source_entity_webform
+  form_submit_once: false
+  form_open_message: ''
+  form_close_message: '<p dir="ltr">Thank you for your interest in providing feedback. However, this form is now closed.</p><p dir="ltr">To stay informed about upcoming PARC training opportunities, please visit our website <a href="https://www.eu-parc.eu/">https://www.eu-parc.eu/</a>&nbsp;</p>'
+  form_exception_message: ''
+  form_previous_submissions: true
+  form_confidential: false
+  form_confidential_message: ''
+  form_disable_remote_addr: false
+  form_convert_anonymous: false
+  form_prepopulate: false
+  form_prepopulate_source_entity: false
+  form_prepopulate_source_entity_required: false
+  form_prepopulate_source_entity_type: ''
+  form_unsaved: false
+  form_disable_back: false
+  form_submit_back: false
+  form_disable_autocomplete: false
+  form_novalidate: false
+  form_disable_inline_errors: false
+  form_required: false
+  form_autofocus: false
+  form_details_toggle: false
+  form_reset: false
+  form_access_denied: default
+  form_access_denied_title: ''
+  form_access_denied_message: ''
+  form_access_denied_attributes: {  }
+  form_file_limit: ''
+  form_file_limit_message: ''
+  form_attributes: {  }
+  form_method: ''
+  form_action: ''
+  share: false
+  share_node: false
+  share_theme_name: ''
+  share_title: true
+  share_page_body_attributes: {  }
+  submission_label: ''
+  submission_exception_message: ''
+  submission_locked_message: ''
+  submission_log: false
+  submission_excluded_elements: {  }
+  submission_exclude_empty: false
+  submission_exclude_empty_checkbox: false
+  submission_views: {  }
+  submission_views_replace: {  }
+  submission_user_columns: {  }
+  submission_user_duplicate: false
+  submission_access_denied: default
+  submission_access_denied_title: ''
+  submission_access_denied_message: ''
+  submission_access_denied_attributes: {  }
+  previous_submission_message: ''
+  previous_submissions_message: ''
+  autofill: false
+  autofill_message: ''
+  autofill_excluded_elements: {  }
+  wizard_progress_bar: true
+  wizard_progress_pages: false
+  wizard_progress_percentage: false
+  wizard_progress_link: false
+  wizard_progress_states: false
+  wizard_start_label: ''
+  wizard_preview_link: false
+  wizard_confirmation: true
+  wizard_confirmation_label: ''
+  wizard_auto_forward: true
+  wizard_auto_forward_hide_next_button: false
+  wizard_keyboard: true
+  wizard_track: ''
+  wizard_prev_button_label: ''
+  wizard_next_button_label: ''
+  wizard_toggle: false
+  wizard_toggle_show_label: ''
+  wizard_toggle_hide_label: ''
+  wizard_page_type: container
+  wizard_page_title_tag: h2
+  preview: 0
+  preview_label: ''
+  preview_title: ''
+  preview_message: ''
+  preview_attributes: {  }
+  preview_excluded_elements: {  }
+  preview_exclude_empty: true
+  preview_exclude_empty_checkbox: false
+  draft: none
+  draft_multiple: false
+  draft_auto_save: false
+  draft_saved_message: ''
+  draft_loaded_message: ''
+  draft_pending_single_message: ''
+  draft_pending_multiple_message: ''
+  confirmation_type: message
+  confirmation_url: ''
+  confirmation_title: ''
+  confirmation_message: '<p dir="ltr">Thank you for your feedback.</p><p dir="ltr">To know more about future training opportunities, please visit our website <a href="https://www.eu-parc.eu/">https://www.eu-parc.eu/</a>&nbsp;</p>'
+  confirmation_attributes: {  }
+  confirmation_back: true
+  confirmation_back_label: ''
+  confirmation_back_attributes: {  }
+  confirmation_exclude_query: false
+  confirmation_exclude_token: false
+  confirmation_update: false
+  limit_total: null
+  limit_total_interval: null
+  limit_total_message: ''
+  limit_total_unique: false
+  limit_user: null
+  limit_user_interval: null
+  limit_user_message: ''
+  limit_user_unique: false
+  entity_limit_total: null
+  entity_limit_total_interval: null
+  entity_limit_user: null
+  entity_limit_user_interval: null
+  purge: none
+  purge_days: null
+  results_disabled: false
+  results_disabled_ignore: false
+  results_customize: false
+  token_view: false
+  token_update: false
+  token_delete: false
+  serial_disabled: false
+access:
+  create:
+    roles:
+      - anonymous
+      - authenticated
+    users: {  }
+    permissions: {  }
+  view_any:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  update_any:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  delete_any:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  purge_any:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  view_own:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  update_own:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  delete_own:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  administer:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  test:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+  configuration:
+    roles: {  }
+    users: {  }
+    permissions: {  }
+handlers: {  }
+variants: {  }
