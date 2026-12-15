@@ -10,10 +10,10 @@ use Drupal\layout_builder\SectionComponent;
 use Drupal\node\Entity\Node;
 
 /**
- * Create the /key-messages-map page.
+ * Create the /parc-knowledge-map page.
  */
 function parc_mind_map_deploy_key_messages_map_page() {
-  $alias = '/key-messages-map';
+  $alias = '/parc-knowledge-map';
   if (\Drupal::service('path_alias.manager')->getPathByAlias($alias) !== $alias) {
     return "$alias already exists.";
   }
@@ -27,7 +27,7 @@ function parc_mind_map_deploy_key_messages_map_page() {
   $styles = ['container_fluid', 'no_paddings', 'remove_horizontal_paddings', 'remove_vertical_paddings'];
   Node::create([
     'type' => 'page',
-    'title' => 'Key messages map',
+    'title' => 'PARC Knowledge Map',
     'uid' => 1,
     'status' => 1,
     'field_custom_classes' => 'key-messages-map-page',
