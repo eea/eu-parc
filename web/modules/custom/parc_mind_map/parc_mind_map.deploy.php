@@ -7,6 +7,7 @@
 
 use Drupal\layout_builder\Section;
 use Drupal\layout_builder\SectionComponent;
+use Drupal\menu_link_content\Entity\MenuLinkContent;
 use Drupal\node\Entity\Node;
 
 /**
@@ -39,4 +40,68 @@ function parc_mind_map_deploy_key_messages_map_page() {
       ], [$component]),
     ],
   ])->save();
+}
+
+/**
+ * Turn "What we do" into "About PARC" with "What we do" and "About us" columns.
+ */
+function parc_mind_map_deploy_about_parc_menu() {
+  $storage = \Drupal::entityTypeManager()->getStorage('menu_link_content');
+  $load = fn ($uuid) => current($storage->loadByProperties(['uuid' => $uuid]));
+  $top = $load('382e8750-0308-42db-bfda-5b57ff62fc98');
+  $about_us = $load('00dc0524-a390-4ec0-937d-c03ed9c371cc');
+  assert($top && $about_us);
+
+  // Disabled first children mirror their parent's title, like News & events.
+  $top->set('title', 'About PARC')->save();
+  $load('d5100be4-dc08-49e4-b341-dc6b2a447e12')->set('title', 'About PARC')->save();
+
+  $columns = [
+    'What we do' => [$top, 'd5100be4-dc08-49e4-b341-dc6b2a447e12', 'entity:node/6'],
+    'About us' => [$about_us, '22e74093-1ec1-486d-96a4-e5cb78aebb44', 'entity:node/9'],
+  ];
+  $weight = -49;
+  foreach ($columns as $title => [$old_parent, $placeholder, $uri]) {
+    $children = $storage->loadByProperties(['parent' => $old_parent->getPluginId()]);
+    $column = MenuLinkContent::create([
+      'menu_name' => 'main',
+      'title' => $title,
+      'link' => [
+        'uri' => $uri,
+        'options' => ['attributes' => ['data-enable-ajax' => 'false']],
+      ],
+      'parent' => $top->getPluginId(),
+      'weight' => $weight++,
+    ]);
+    $column->save();
+    foreach ($children as $child) {
+      if ($child->uuid() !== $placeholder) {
+        $child->set('parent', $column->getPluginId())->save();
+      }
+    }
+  }
+
+  $load('22e74093-1ec1-486d-96a4-e5cb78aebb44')->delete();
+  $about_us->delete();
+}
+
+/**
+ * Link the knowledge map page at the end of the main and footer menus.
+ */
+function parc_mind_map_deploy_knowledge_map_menu_links() {
+  $links = [
+    'main' => ['Map', -78],
+    'footer-park' => ['PARC Knowledge Map', -41],
+  ];
+  foreach ($links as $menu => [$title, $weight]) {
+    MenuLinkContent::create([
+      'menu_name' => $menu,
+      'title' => $title,
+      'link' => [
+        'uri' => 'internal:/parc-knowledge-map',
+        'options' => ['attributes' => ['data-enable-ajax' => 'false']],
+      ],
+      'weight' => $weight,
+    ])->save();
+  }
 }
