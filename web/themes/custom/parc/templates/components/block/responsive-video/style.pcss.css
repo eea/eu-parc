@@ -8,7 +8,6 @@
 }
 
 .responsive-video {
-  --rv-max-width: 1920px;
   --rv-inset: 24px;
   --rv-button-size: 48px;
   --rv-crop: 6px;
@@ -30,8 +29,6 @@
 .responsive-video__inner {
   position: relative;
   overflow: hidden;
-  max-width: var(--rv-max-width);
-  margin-inline: auto;
   aspect-ratio: var(--rv-ratio-w) / var(--rv-ratio-h);
   background-color: rgb(var(--rgb-gray));
 }
