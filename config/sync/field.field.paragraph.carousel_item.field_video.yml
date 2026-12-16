@@ -1,0 +1,29 @@
+uuid: 901c9045-8fe8-4f6c-a606-97b3fad41822
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_video
+    - media.type.video
+    - paragraphs.paragraphs_type.carousel_item
+id: paragraph.carousel_item.field_video
+field_name: field_video
+entity_type: paragraph
+bundle: carousel_item
+label: Video
+description: 'Plays muted and looped. Takes the place of the images.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      video: video
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

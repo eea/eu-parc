@@ -7,7 +7,10 @@ dependencies:
     - field.field.paragraph.carousel_item.field_body
     - field.field.paragraph.carousel_item.field_desktop_image
     - field.field.paragraph.carousel_item.field_desktop_image_xl
+    - field.field.paragraph.carousel_item.field_link_one
     - field.field.paragraph.carousel_item.field_mobile_image
+    - field.field.paragraph.carousel_item.field_preview_image
+    - field.field.paragraph.carousel_item.field_video
     - paragraphs.paragraphs_type.carousel_item
   module:
     - color_field
@@ -61,4 +64,7 @@ content:
     weight: 1
     region: content
 hidden:
+  field_link_one: true
+  field_preview_image: true
+  field_video: true
   search_api_excerpt: true

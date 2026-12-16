@@ -970,6 +970,15 @@ function parc_preprocess_paragraph__carousel_item(array &$variables) {
     $variables['color'] = $color;
     $variables['hover_color'] = _parc_adjust_brightness($color, '0.2');
   }
+
+  // The video, its thumbnail and the button are hidden in the view display:
+  // the template builds them from these values.
+  $metadata = CacheableMetadata::createFromRenderArray($variables);
+  $variables['video'] = parc_responsive_video_source($paragraph, 'field_video', $metadata);
+  $variables['poster'] = parc_responsive_video_source($paragraph, 'field_preview_image', $metadata);
+  $metadata->applyTo($variables);
+
+  $variables['button'] = $paragraph->get('field_link_one')->first();
 }
 
 /**
