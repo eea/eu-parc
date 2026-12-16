@@ -35,7 +35,6 @@
             item.is_expanded ? 'dropdown-toggle',
             item.is_collapsed ? 'dropdown-toggle',
             item.in_active_trail ? 'active',
-            menu_level == 0 and item.url.getOptions()['attributes']['data-enable-ajax'] == 'true' ? 'ajax-link',
           ]
           %}
           <li{{item.attributes.addClass('nav-item','nav-link-level-'~menu_level,item.in_active_trail?'li-active',)}}>

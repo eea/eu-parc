@@ -190,9 +190,7 @@ class ZenodoApiHelper {
   public function createPublication(array $deposition) {
     $values = $this->getFieldValues($deposition);
     $values['type'] = 'publications';
-    $node = Node::create($values);
-    $node->body->format = 'full_html';
-    $node->save();
+    Node::create($values)->save();
   }
 
   /**
@@ -226,8 +224,9 @@ class ZenodoApiHelper {
     }
     $values = [
       'title' => !empty($deposition['metadata']['title']) ? $deposition['metadata']['title'] : 'Untitled',
+      // Zenodo descriptions are written by third parties.
       'body' => [
-        'format' => 'full_html',
+        'format' => 'restricted_html',
         'value' => $deposition['metadata']['description'] ?? '',
       ],
       'field_authors' => $creators,

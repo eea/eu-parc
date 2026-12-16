@@ -68,7 +68,6 @@
         "drupal/core-project-message": "11.4.14",
         "drupal/core-recommended": "11.4.14",
         "drupal/ctools": "^4.0",
-        "drupal/devel": "^5.2",
         "drupal/draggableviews": "^2.1",
         "drupal/easy_breadcrumb": "^2.0",
         "drupal/edw_healthcheck": "^1.20",
@@ -279,6 +278,7 @@
         }
     },
     "require-dev": {
+        "drupal/devel": "^5.2",
         "drupal/stage_file_proxy": "^3.1"
     },
     "scripts": {

@@ -68,7 +68,6 @@ function parc_mind_map_deploy_about_parc_menu() {
       'title' => $title,
       'link' => [
         'uri' => $uri,
-        'options' => ['attributes' => ['data-enable-ajax' => 'false']],
       ],
       'parent' => $top->getPluginId(),
       'weight' => $weight++,
@@ -99,7 +98,6 @@ function parc_mind_map_deploy_knowledge_map_menu_links() {
       'title' => $title,
       'link' => [
         'uri' => 'internal:/parc-knowledge-map',
-        'options' => ['attributes' => ['data-enable-ajax' => 'false']],
       ],
       'weight' => $weight,
     ])->save();
@@ -133,7 +131,6 @@ function parc_mind_map_deploy_footer_about_parc_links() {
         'title' => $sibling->getTitle(),
         'link' => [
           'uri' => $sibling->get('link')->uri,
-          'options' => ['attributes' => ['data-enable-ajax' => 'false']],
         ],
         'parent' => $parent->getPluginId(),
         'weight' => $sibling->getWeight(),

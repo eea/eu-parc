@@ -2,6 +2,7 @@
 
 namespace Drupal\parc_core\Plugin\Field\FieldFormatter;
 
+use Drupal\Component\Utility\Html;
 use Drupal\Component\Render\FormattableMarkup;
 use Drupal\Component\Utility\Unicode;
 use Drupal\Core\Field\FieldDefinitionInterface;
@@ -41,7 +42,7 @@ class ParcLinkFormatter extends FormatterBase {
 
       $element[$delta] = [
         '#type' => 'link',
-        '#title' => Markup::create($link_title . '<span class="external-link-mark"> ↗</span>'),
+        '#title' => Markup::create(Html::escape($link_title) . '<span class="external-link-mark"> ↗</span>'),
         '#options' => $url->getOptions(),
       ];
       $element[$delta]['#url'] = $url;

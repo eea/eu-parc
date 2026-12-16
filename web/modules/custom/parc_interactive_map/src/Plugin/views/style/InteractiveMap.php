@@ -2,7 +2,6 @@
 
 namespace Drupal\parc_interactive_map\Plugin\views\style;
 
-use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Render\RendererInterface;
@@ -48,13 +47,6 @@ class InteractiveMap extends StylePluginBase {
   protected $renderer;
 
   /**
-   * The module config.
-   *
-   * @var \Drupal\Core\Config\ImmutableConfig
-   */
-  protected $config;
-
-  /**
    * {@inheritdoc}
    */
   public $usesFields = FALSE;
@@ -79,16 +71,13 @@ class InteractiveMap extends StylePluginBase {
    *   The entity type manager.
    * @param \Drupal\Core\Render\RendererInterface $renderer
    *   The renderer service.
-   * @param \Drupal\Core\Config\ConfigFactoryInterface $config_factory
-   *   The config factory.
    */
-  public function __construct(array $configuration, $plugin_id, $plugin_definition, EntityTypeManagerInterface $entity_type_manager, RendererInterface $renderer, ConfigFactoryInterface $config_factory) {
+  public function __construct(array $configuration, $plugin_id, $plugin_definition, EntityTypeManagerInterface $entity_type_manager, RendererInterface $renderer) {
     parent::__construct($configuration, $plugin_id, $plugin_definition);
 
     $this->entityTypeManager = $entity_type_manager;
     $this->nodeViewBuilder = $entity_type_manager->getViewBuilder('node');
     $this->renderer = $renderer;
-    $this->config = $config_factory->get('parc_interactive_map.settings');
   }
 
   /**
@@ -101,7 +90,6 @@ class InteractiveMap extends StylePluginBase {
       $plugin_definition,
       $container->get('entity_type.manager'),
       $container->get('renderer'),
-      $container->get('config.factory')
     );
   }
 

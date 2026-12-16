@@ -16,6 +16,8 @@ use Drupal\parc_core\ParcEventsManager;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpFoundation\StreamedResponse;
+use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Drupal\Core\Ajax\AjaxResponse;
 use Drupal\Core\Ajax\HtmlCommand;
 
@@ -164,9 +166,21 @@ class ParcController extends ControllerBase implements ContainerInjectionInterfa
     $location = $this->eventsManager->getEventLocation($node);
     $location_font_size = 40;
 
-    $color = $this->request->query->get('color');
-    if (empty($color)) {
-      $color = $category->get('field_colors')->color;
+    // Only the colours of the event categories are allowed: every other value
+    // would render and cache yet another image.
+    $color = $category->get('field_colors')->color;
+    $requested = $this->request->query->get('color');
+    if ($requested && $requested !== $color) {
+      $allowed = $this->entityTypeManager->getStorage('taxonomy_term')->getQuery()
+        ->accessCheck(FALSE)
+        ->condition('vid', 'events_category')
+        ->condition('field_colors.color', $requested)
+        ->range(0, 1)
+        ->execute();
+      if (!$allowed) {
+        throw new NotFoundHttpException();
+      }
+      $color = $requested;
     }
     [$r, $g, $b] = sscanf($color, "#%02x%02x%02x");
 
@@ -209,9 +223,14 @@ class ParcController extends ControllerBase implements ContainerInjectionInterfa
    * Downloads SVG data as CSV.
    */
   public function downloadSvg($node_id) {
-    $node_id = intval($node_id);
-    if($node_id != 0){
+    if ($node_id) {
       $node = Node::load($node_id);
+      if (!$node instanceof NodeInterface || $node->bundle() !== 'indicator') {
+        throw new NotFoundHttpException();
+      }
+      if (!$node->access('view')) {
+        throw new AccessDeniedHttpException();
+      }
       $plugin = $node->hasField('field_indicator_id') && $this->chartPluginManager->hasDefinition($node->get('field_indicator_id')->value)
         ? $this->chartPluginManager->createInstance($node->get('field_indicator_id')->value)
         : NULL;

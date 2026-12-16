@@ -93,6 +93,7 @@ module:
   mysql: 0
   node: 0
   options: 0
+  page_cache: 0
   parc_core: 0
   parc_mind_map: 0
   parc_zenodo_api: 0

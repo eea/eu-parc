@@ -1,11 +1,3 @@
-parc_core.ajax_link:
-  path: '/parc/ajax_link'
-  defaults:
-    _controller: '\Drupal\parc_core\Controller\ParcAjaxLinkController::ajax'
-    _title: 'Ajax links'
-  requirements:
-    _permission: 'access content'
-
 parc_core_ics_link_field.download:
   path: '/add-to-calendar-ics/{entity_type}/{field_name}/{entity}'
   defaults:
@@ -24,18 +16,11 @@ parc_core.event_og_image:
     _controller: '\Drupal\parc_core\Controller\ParcController::eventOgImage'
   requirements:
     _permission: 'access content'
+    _entity_access: 'node.view'
   options:
     parameters:
       node:
         type: entity:node
-
-parc_core.import_csv_form:
-  path: '/admin/config/parc/import-projects'
-  defaults:
-    _form: '\Drupal\parc_core\Form\ImportCsvForm'
-    _title: 'Import CSV'
-  requirements:
-    _permission: 'create project content'
 
 parc_core.download_svg_data:
   path: '/indicators/{node_id}/download-data'
@@ -43,9 +28,7 @@ parc_core.download_svg_data:
     _controller: 'Drupal\parc_core\Controller\ParcController::downloadSvg'
   requirements:
     _permission: 'access content'
-  options:
-    parameters:
-      node_id: entity:node
+    node_id: '\d+'
 
 parc_core.node_teaser:
   path: '/parc/ajax/node-teaser/{node}'
@@ -53,6 +36,7 @@ parc_core.node_teaser:
     _controller: '\Drupal\parc_core\Controller\ParcController::renderNodeTeaser'
   requirements:
     _permission: 'access content'
+    _entity_access: 'node.view'
   options:
     parameters:
       node:
