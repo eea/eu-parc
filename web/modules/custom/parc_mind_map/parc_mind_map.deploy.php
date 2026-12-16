@@ -105,3 +105,39 @@ function parc_mind_map_deploy_knowledge_map_menu_links() {
     ])->save();
   }
 }
+
+/**
+ * Mirror the main menu's "What we do" and "About us" links in the footer.
+ */
+function parc_mind_map_deploy_footer_about_parc_links() {
+  $storage = \Drupal::entityTypeManager()->getStorage('menu_link_content');
+  $load = fn ($uuid) => current($storage->loadByProperties(['uuid' => $uuid]));
+
+  // Footer parent => a main menu link whose enabled siblings get copied.
+  $sections = [
+    'e3d09912-150d-4bd7-a3ce-180a046290a7' => '83839377-b5e5-410e-8e76-e095db79889f',
+    'de328404-cf24-4d14-891a-db6e8673a3c3' => '9d269323-e957-4d19-865f-3558a1fccb42',
+  ];
+  $weight = -51;
+  foreach ($sections as $parent_uuid => $sibling_uuid) {
+    $parent = $load($parent_uuid);
+    $parent->set('weight', $weight++)->save();
+    $siblings = $storage->loadByProperties([
+      'menu_name' => 'main',
+      'parent' => $load($sibling_uuid)->getParentId(),
+      'enabled' => 1,
+    ]);
+    foreach ($siblings as $sibling) {
+      MenuLinkContent::create([
+        'menu_name' => 'footer-park',
+        'title' => $sibling->getTitle(),
+        'link' => [
+          'uri' => $sibling->get('link')->uri,
+          'options' => ['attributes' => ['data-enable-ajax' => 'false']],
+        ],
+        'parent' => $parent->getPluginId(),
+        'weight' => $sibling->getWeight(),
+      ])->save();
+    }
+  }
+}

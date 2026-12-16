@@ -9,6 +9,71 @@
     padding-bottom: 40px;
   }
 
+  /* Same ratios as the image slides from md up (see .carousel .field-media). */
+  .carousel-item__video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+
+    @media (--xxl) {
+      aspect-ratio: 960 / 350;
+    }
+
+    .block--carousel:not(.hero-carousel) & {
+      aspect-ratio: auto;
+      height: 100%;
+    }
+  }
+
+  .carousel-item__player {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .carousel-item__button {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 40px;
+    z-index: 3;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.25em;
+    width: max-content;
+    margin-inline: auto;
+    padding: 10px 20px;
+    border: 1px solid var(--c-gray-borders);
+    border-radius: 999px;
+    background-color: var(--c-white);
+    color: var(--c-black);
+    font-size: 15px;
+    line-height: 1.3;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: box-shadow 0.2s linear;
+
+    @media (--md) {
+      bottom: 64px;
+      padding: 18px 32px;
+      font-size: 22px;
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: var(--c-black);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    }
+
+    svg {
+      flex-shrink: 0;
+      width: 0.55em;
+      height: 0.55em;
+      align-self: flex-end;
+      margin-bottom: 0.3em;
+    }
+  }
+
   .background-color {
     background: var(--slide-color);
     z-index: 2;

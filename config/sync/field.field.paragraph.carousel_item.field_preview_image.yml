@@ -1,0 +1,29 @@
+uuid: 576d7228-c494-4169-9f5c-76ef66eb19eb
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_preview_image
+    - media.type.image
+    - paragraphs.paragraphs_type.carousel_item
+id: paragraph.carousel_item.field_preview_image
+field_name: field_preview_image
+entity_type: paragraph
+bundle: carousel_item
+label: 'Video thumbnail'
+description: "Shown while the video loads. Use the video's first frame."
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

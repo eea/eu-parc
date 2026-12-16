@@ -1,3 +1,15 @@
+/*
+ * The hero carousel runs edge to edge: without the region's padding and
+ * without the 1920px cap of .container-fluid.
+ */
+.layout__region:has(> .block--carousel.hero-carousel) {
+  padding-block: 0;
+}
+
+.container-fluid:has(> .layout__region > .block--carousel.hero-carousel) {
+  max-width: none;
+}
+
 .carousel {
   img,
   svg {

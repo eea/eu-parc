@@ -37,6 +37,10 @@ footer {
     }
   }
 
+  .nav-footer-park {
+    max-width: 208px;
+  }
+
   /* Give items with a submenu toggle enough room */
   .nav-item:has(.footer-toggle) {
     min-width: 160px;

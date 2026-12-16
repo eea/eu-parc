@@ -64,23 +64,48 @@
     <div class="background-color"></div>
   {% endif %}
 
-  {% if content.field_desktop_image_xl.0 %}
-    <div class="bg-image {{classes_xl|join(' ')}}">
-      {{ content.field_desktop_image_xl }}
+  {% if video %}
+    {# The poster is the video's first frame, shown until playback starts. #}
+    <div class="carousel-item__video">
+      <video
+        class="carousel-item__player"
+        src="{{ video }}"
+        {% if poster %}poster="{{ poster }}"{% endif %}
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+        disablepictureinpicture></video>
     </div>
-  {% endif %}
+  {% else %}
+    {% if content.field_desktop_image_xl.0 %}
+      <div class="bg-image {{classes_xl|join(' ')}}">
+        {{ content.field_desktop_image_xl }}
+      </div>
+    {% endif %}
 
-  {% if content.field_desktop_image.0 %}
-    <div class="bg-image {{classes_md|join(' ')}}">
-      {{ content.field_desktop_image }}
-    </div>
-  {% endif %}
+    {% if content.field_desktop_image.0 %}
+      <div class="bg-image {{classes_md|join(' ')}}">
+        {{ content.field_desktop_image }}
+      </div>
+    {% endif %}
 
-  {% if content.field_mobile_image.0 %}
-    <div class="bg-image {{classes_sm|join(' ') }}">
-      {{ content.field_mobile_image }}
-    </div>
+    {% if content.field_mobile_image.0 %}
+      <div class="bg-image {{classes_sm|join(' ') }}">
+        {{ content.field_mobile_image }}
+      </div>
+    {% endif %}
   {% endif %}
 
   {{ content.field_body }}
+
+  {% if button %}
+    <a href="{{ button.url }}" class="carousel-item__button">
+      {{ button.title }}
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false">
+        <path d="M2 10 10 2M3.5 2H10v6.5" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+    </a>
+  {% endif %}
 {% endblock %}
