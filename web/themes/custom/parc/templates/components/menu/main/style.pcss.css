@@ -1,4 +1,5 @@
-.menu--sidebar--multilevel {
+.menu--sidebar--multilevel,
+.menu--sidebar--expandable {
   .mm-level-1 {
     flex-direction: column;
 
@@ -150,7 +151,8 @@
   }
 
   /* meniu styles placed in sidebar */
-  .menu--sidebar--multilevel & {
+  .menu--sidebar--multilevel &,
+  .menu--sidebar--expandable & {
     .text-muted {
       display: none;
     }
@@ -189,11 +191,6 @@
       }
     }
 
-    li.nav-link-level-0 {
-      &:not(.li-active) {
-        display: none;
-      }
-    }
     .nav-link-level-1,
     .nav-link-level-2 {
       --nav-link-padding-y: 0.5rem;
@@ -219,6 +216,16 @@
       }
     }
 
+  }
+
+  /* Only the active section, always open on large screens. */
+  .menu--sidebar--multilevel & {
+    li.nav-link-level-0 {
+      &:not(.li-active) {
+        display: none;
+      }
+    }
+
     @media (--lg) {
       .mm-collapse-1 {
         display: block;
@@ -229,6 +236,66 @@
           text-decoration: underline;
         }
       }
+    }
+  }
+
+  /* Every section, each opened and closed by its toggle. */
+  .menu--sidebar--expandable & {
+    /* The header keeps .mm-collapse-1 open on large screens. */
+    .mm-collapse-1:not(.show) {
+      display: none;
+    }
+
+    /* Matches .menu--sidebar-dropdown (events sidebar). Overrides the
+       header's padding on small screens. */
+    .mm-level-1 {
+      padding-left: 0 !important;
+
+      .nav-link {
+        font-size: 18px !important;
+      }
+    }
+
+    a.nav-link-level-1 {
+      padding-block: 0.35rem;
+    }
+
+    li.nav-link-level-0 + li.nav-link-level-0 {
+      margin-top: 16px;
+    }
+
+    /* Beats the small-screen sizes of .layout--parc-content. */
+    a.nav-link-level-0 {
+      padding-block: 0.35rem;
+      font-size: 24px;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+
+    .nav-item > .justify-content-between {
+      gap: 8px;
+    }
+
+    svg {
+      width: 12px !important;
+      min-width: 12px !important;
+    }
+
+    .nav-link-level-0 > div > .btn {
+      display: flex !important;
+      align-items: center;
+      padding: 0;
+    }
+
+    svg {
+      transition: transform 0.2s linear;
+    }
+
+    .btn.collapsed svg {
+      transform: rotate(-90deg);
     }
   }
 

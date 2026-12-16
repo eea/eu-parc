@@ -32,6 +32,9 @@
 
     {% for item in items %}
       {% set extended = 'nav-item-' ~ loop.index %}
+      {# In a sidebar (a menu block that starts below level 1), the active
+         section starts open. #}
+      {% set open = menu_level == 0 and level_offset > 0 and item.in_active_trail %}
       {% if not (menu_level >= 1 and item.url|render == '' and not item.below) %}
 
         {% set linkID = (item.title ~ '-' ~ level_offset)|clean_class %}
@@ -63,7 +66,7 @@
             <div class="d-flex justify-content-between">
               {{ attach_library('parc/collapse') }}
               {{ link(item.title, item.url, { 'class': classes_link }) }}
-              <button class="btn d-flex justify-content-betwen d-xl-none collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseMainSecond-{{ linkID }}" aria-expanded="false" aria-controls="collapseMainSecond-{{ linkID }}">
+              <button class="btn d-flex justify-content-betwen d-xl-none {{ open ? '' : 'collapsed' }}" type="button" data-bs-toggle="collapse" data-bs-target="#collapseMainSecond-{{ linkID }}" aria-expanded="{{ open ? 'true' : 'false' }}" aria-controls="collapseMainSecond-{{ linkID }}">
                 <svg width="19" height="11" viewbox="0 0 19 11" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path d="M17.6831 1.68311L9.94929 9.41692C9.55877 9.80744 8.92561 9.80744 8.53508 9.41692L0.80127 1.68311" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
                 </svg>
@@ -91,7 +94,7 @@
           {% if item.below %}
             {% set below_count = item.below|length %}
             {% set collapse_count_class = menu_level == 0 ? 'mm-collapse-cols-' ~ below_count : '' %}
-            <div class="collapse mm-collapse-{{ menu_level + level_offset }} {{ extended }} {{ collapse_count_class }}" id="collapseMainSecond-{{ linkID }}">
+            <div class="collapse mm-collapse-{{ menu_level + level_offset }} {{ extended }} {{ collapse_count_class }} {{ open ? 'show' }}" id="collapseMainSecond-{{ linkID }}">
               {{ menus.menu_links(menu_name, item.below, attributes, menu_level + 1, level_offset) }}
             </div>
           {% endif %}
