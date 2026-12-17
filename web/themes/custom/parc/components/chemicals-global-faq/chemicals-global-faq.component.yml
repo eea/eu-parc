@@ -7,7 +7,3 @@ props:
       type: boolean
       title: Border Bottom
       default: false
-slots: {}
-library:
-  dependencies:
-    - parc/faq

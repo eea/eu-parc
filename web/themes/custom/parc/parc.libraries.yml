@@ -131,6 +131,9 @@ popover:
   js:
     js/popover.js: {}
   dependencies:
+    - core/drupal
+    - core/jquery
+    - core/once
     - edwt/popover
 
 progress:
@@ -164,6 +167,11 @@ tooltip:
       css/components/tooltip.css: {}
   js:
     js/tooltip.js: {}
+  dependencies:
+    - core/drupal
+    - core/jquery
+    - core/once
+    - edwt/tooltip
 
 # Node.
 n--vm-teaser:
@@ -289,6 +297,8 @@ n--publications:
   js:
     templates/components/content/publications/vm-default/script.js: { }
   dependencies:
+    - core/drupal
+    - core/jquery
     - core/once
 
 n--publications-teaser:

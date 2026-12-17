@@ -269,6 +269,12 @@
             },
             "drupal/eu_cookie_compliance": {
                 "Bypass Cookie Blocker": "patches/eu_cookie_compliance/bypassCookiesBlocker.patch"
+            },
+            "drupal/better_exposed_filters": {
+                "#3600973 - auto_submit library is missing the core/jquery dependency": "patches/better_exposed_filters/3600973-auto-submit-core-jquery.patch"
+            },
+            "drupal/webform": {
+                "#3640961 - Declare the core libraries used by Webform scripts": "patches/webform/3640961-declare-core-libraries.patch"
             }
         },
         "drupal-lenient" : {

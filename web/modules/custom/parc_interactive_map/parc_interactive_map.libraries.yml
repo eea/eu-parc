@@ -26,6 +26,7 @@ interactive_map:
   dependencies:
     - parc_interactive_map/openlayers
     - parc_interactive_map/map_style
+    - core/drupal
     - core/jquery
     - core/once
     - core/drupalSettings

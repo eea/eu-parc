@@ -1,5 +1,5 @@
 {
-    "_hash": "75fba2390ead0f12725c1a66d923de1d9b80b8966596f57fdc1e3134b28900ab",
+    "_hash": "cb76d169ad05e5208bae9e8802675e82a0fe9ffc4f3493323484caa3c1f32b39",
     "patches": {
         "drupal/color_field": [
             {
@@ -191,6 +191,30 @@
                 "description": "Bypass Cookie Blocker",
                 "url": "patches/eu_cookie_compliance/bypassCookiesBlocker.patch",
                 "sha256": "6238f82871f6002f6872b9a6135704873c963b3ee65c05ac1187a06e996eb700",
+                "depth": 1,
+                "extra": {
+                    "provenance": "root"
+                }
+            }
+        ],
+        "drupal/better_exposed_filters": [
+            {
+                "package": "drupal/better_exposed_filters",
+                "description": "#3600973 - auto_submit library is missing the core/jquery dependency",
+                "url": "patches/better_exposed_filters/3600973-auto-submit-core-jquery.patch",
+                "sha256": "06b162e7a3db29592f80fed586a0fd9fe368691b97de0dc35fabaef21acd8db0",
+                "depth": 1,
+                "extra": {
+                    "provenance": "root"
+                }
+            }
+        ],
+        "drupal/webform": [
+            {
+                "package": "drupal/webform",
+                "description": "#3640961 - Declare the core libraries used by Webform scripts",
+                "url": "patches/webform/3640961-declare-core-libraries.patch",
+                "sha256": "ad235dbcc365825cfcd680c92f7cc5dace5cfea310f3f3b28197a2907fca82c4",
                 "depth": 1,
                 "extra": {
                     "provenance": "root"

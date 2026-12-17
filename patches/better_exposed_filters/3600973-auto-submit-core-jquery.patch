@@ -1,0 +1,12 @@
+diff --git a/better_exposed_filters.libraries.yml b/better_exposed_filters.libraries.yml
+index e7f156af747396b9a29076b32ff090aea057f59a..f991c8e612867450250649593aa01d7607d4346d 100644
+--- a/better_exposed_filters.libraries.yml
++++ b/better_exposed_filters.libraries.yml
+@@ -22,6 +22,7 @@ auto_submit:
+     js/auto_submit.js: {}
+   dependencies:
+     - core/drupal
++    - core/jquery
+     - core/once
+     - core/drupal.debounce
+ 
