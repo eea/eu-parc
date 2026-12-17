@@ -6,7 +6,7 @@ dependencies:
     - field.storage.node.body
     - node.type.policy_brief
   module:
-    - text
+    - text_with_summary
 id: node.policy_brief.body
 field_name: body
 entity_type: node

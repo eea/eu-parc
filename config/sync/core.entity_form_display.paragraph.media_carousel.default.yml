@@ -8,7 +8,6 @@ dependencies:
     - paragraphs.paragraphs_type.media_carousel
   module:
     - media_library
-    - options
 id: paragraph.media_carousel.default
 targetEntityType: paragraph
 bundle: media_carousel

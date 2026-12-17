@@ -19,7 +19,7 @@ dependencies:
     - node.type.learning_material
   module:
     - datetime
-    - text
+    - text_with_summary
     - user
 id: node.learning_material.teaser
 targetEntityType: node

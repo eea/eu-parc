@@ -13,7 +13,7 @@ dependencies:
   module:
     - media_library
     - paragraphs
-    - text
+    - text_with_summary
     - viewsreference
 id: block_content.block_front_page.default
 targetEntityType: block_content

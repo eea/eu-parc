@@ -23,7 +23,6 @@ dependencies:
     - path
     - rabbit_hole
     - svg_image
-    - text
 _core:
   default_config_hash: ewbd6G2uX456-bgwseM2Q-KQG3RkASoyHmTh-XR3oLU
 id: node.article.default

@@ -3,8 +3,10 @@ langcode: en
 status: true
 dependencies:
   config:
+    - field.field.paragraph.two_column.field_background_color
     - field.field.paragraph.two_column.field_content_left
     - field.field.paragraph.two_column.field_content_right
+    - field.field.paragraph.two_column.field_title
     - paragraphs.paragraphs_type.two_column
   module:
     - entity_reference_revisions
@@ -31,5 +33,15 @@ content:
     third_party_settings: {  }
     weight: 1
     region: content
+  field_title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: -2
+    region: content
 hidden:
+  field_background_color: true
   search_api_excerpt: true

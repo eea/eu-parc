@@ -5,6 +5,7 @@ dependencies:
   config:
     - field.field.taxonomy_term.chemicals_health_effects.field_color
     - field.field.taxonomy_term.chemicals_health_effects.field_internal_id
+    - field.field.taxonomy_term.chemicals_health_effects.field_main_theme
     - field.field.taxonomy_term.chemicals_health_effects.field_related_questions
     - taxonomy.vocabulary.chemicals_health_effects
   module:
@@ -50,4 +51,5 @@ content:
     weight: 3
     region: content
 hidden:
+  field_main_theme: true
   search_api_excerpt: true

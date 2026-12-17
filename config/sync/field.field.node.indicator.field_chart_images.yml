@@ -8,7 +8,6 @@ dependencies:
     - paragraphs.paragraphs_type.chart_image
   module:
     - entity_reference_revisions
-    - paragraphs
 id: node.indicator.field_chart_images
 field_name: field_chart_images
 entity_type: node

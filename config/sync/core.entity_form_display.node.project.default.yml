@@ -28,7 +28,7 @@ dependencies:
     - paragraphs
     - path
     - select2
-    - text
+    - text_with_summary
 third_party_settings:
   field_group:
     group_tabs:

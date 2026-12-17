@@ -1,0 +1,19 @@
+uuid: 2b9b8cf3-6316-4b78-9f8f-311cd2d64b45
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_title
+    - paragraphs.paragraphs_type.two_column
+id: paragraph.two_column.field_title
+field_name: field_title
+entity_type: paragraph
+bundle: two_column
+label: Title
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

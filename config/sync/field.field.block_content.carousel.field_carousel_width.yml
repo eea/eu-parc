@@ -5,6 +5,8 @@ dependencies:
   config:
     - block_content.type.carousel
     - field.storage.block_content.field_carousel_width
+  module:
+    - options
 id: block_content.carousel.field_carousel_width
 field_name: field_carousel_width
 entity_type: block_content

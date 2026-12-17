@@ -5,6 +5,7 @@ dependencies:
   config:
     - core.entity_view_mode.node.search_teaser
     - field.field.node.indicator.body
+    - field.field.node.indicator.field_chart_images
     - field.field.node.indicator.field_indicator_data
     - field.field.node.indicator.field_indicator_id
     - field.field.node.indicator.field_indicator_topic
@@ -54,6 +55,7 @@ content:
     region: content
 hidden:
   addtoany: true
+  field_chart_images: true
   field_indicator_data: true
   field_indicator_id: true
   field_indicator_topic: true

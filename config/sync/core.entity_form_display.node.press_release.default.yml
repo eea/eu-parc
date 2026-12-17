@@ -13,7 +13,7 @@ dependencies:
     - datetime
     - link
     - media_library
-    - text
+    - text_with_summary
 id: node.press_release.default
 targetEntityType: node
 bundle: press_release
@@ -87,6 +87,11 @@ content:
       match_limit: 10
       size: 60
       placeholder: ''
+    third_party_settings: {  }
+  url_redirects:
+    weight: 50
+    region: content
+    settings: {  }
     third_party_settings: {  }
 hidden:
   path: true

@@ -157,9 +157,9 @@ third_party_settings:
               label: 'Entity view (Content)'
               label_display: '0'
               provider: ctools
-              view_mode: compact
               context_mapping:
                 entity: layout_builder.entity
+              view_mode: compact
             weight: 0
             additional: {  }
           ccd5d70a-ff39-4521-b186-4f9c0e826f2f:

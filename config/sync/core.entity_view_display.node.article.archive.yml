@@ -8,6 +8,7 @@ dependencies:
     - field.field.node.article.comment
     - field.field.node.article.field_image
     - field.field.node.article.field_metatags
+    - field.field.node.article.field_paragraphs
     - field.field.node.article.field_seo_keyword
     - field.field.node.article.field_slideshow_items
     - field.field.node.article.field_survey
@@ -85,6 +86,7 @@ hidden:
   addtoany: true
   comment: true
   field_metatags: true
+  field_paragraphs: true
   field_seo_keyword: true
   field_slideshow_items: true
   field_survey: true

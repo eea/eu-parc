@@ -1,0 +1,19 @@
+uuid: 9937a3dd-d895-4419-85af-a0def1a025a3
+langcode: en
+status: true
+dependencies:
+  module:
+    - paragraphs
+id: paragraph.field_studies_data
+field_name: field_studies_data
+entity_type: paragraph
+type: string_long
+settings:
+  case_sensitive: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

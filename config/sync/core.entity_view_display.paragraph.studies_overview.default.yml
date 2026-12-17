@@ -1,0 +1,25 @@
+uuid: a22a7914-ec4c-434a-bfc9-6cc6d9b7b7d8
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.studies_overview.field_studies_data
+    - field.field.paragraph.studies_overview.field_title
+    - paragraphs.paragraphs_type.studies_overview
+id: paragraph.studies_overview.default
+targetEntityType: paragraph
+bundle: studies_overview
+mode: default
+content:
+  field_title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  field_studies_data: true
+  search_api_excerpt: true

@@ -8,7 +8,7 @@ dependencies:
     - media.type.vector
     - node.type.publications
   content:
-    - 'media:image:1b0167ab-b3b6-4fdc-a745-0182feabb2f4'
+    - 'media:image:096ec8be-f5d2-4021-96dc-ece0243bc80d'
 id: node.publications.field_cover
 field_name: field_cover
 entity_type: node

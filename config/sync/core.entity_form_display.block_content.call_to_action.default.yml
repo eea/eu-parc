@@ -13,7 +13,7 @@ dependencies:
   module:
     - link
     - media_library
-    - text
+    - text_with_summary
 id: block_content.call_to_action.default
 targetEntityType: block_content
 bundle: call_to_action

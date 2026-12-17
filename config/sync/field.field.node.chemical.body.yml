@@ -7,7 +7,7 @@ dependencies:
     - filter.format.restricted_html
     - node.type.chemical
   module:
-    - text
+    - text_with_summary
 id: node.chemical.body
 field_name: body
 entity_type: node

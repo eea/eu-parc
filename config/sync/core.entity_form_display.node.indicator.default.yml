@@ -15,7 +15,7 @@ dependencies:
     - paragraphs
     - path
     - tablefield
-    - text
+    - text_with_summary
 id: node.indicator.default
 targetEntityType: node
 bundle: indicator

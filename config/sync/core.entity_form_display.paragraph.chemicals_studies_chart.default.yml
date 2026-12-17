@@ -1,0 +1,24 @@
+uuid: 6ac25015-0d4e-4211-b7cd-e1978f1f96e7
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.chemicals_studies_chart.field_image
+    - paragraphs.paragraphs_type.chemicals_studies_chart
+  module:
+    - media_library
+id: paragraph.chemicals_studies_chart.default
+targetEntityType: paragraph
+bundle: chemicals_studies_chart
+mode: default
+content:
+  field_image:
+    type: media_library_widget
+    weight: 0
+    region: content
+    settings:
+      media_types: {  }
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

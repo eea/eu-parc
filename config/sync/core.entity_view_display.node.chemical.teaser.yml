@@ -8,7 +8,9 @@ dependencies:
     - field.field.node.chemical.field_color
     - field.field.node.chemical.field_content_overview
     - field.field.node.chemical.field_exposure_sources
+    - field.field.node.chemical.field_findings
     - field.field.node.chemical.field_internal_id
+    - field.field.node.chemical.field_main_theme
     - field.field.node.chemical.field_related_questions
     - field.field.node.chemical.field_related_within_parc
     - field.field.node.chemical.field_secondary_color
@@ -107,6 +109,8 @@ hidden:
   addtoany: true
   field_color: true
   field_exposure_sources: true
+  field_findings: true
   field_internal_id: true
+  field_main_theme: true
   field_secondary_color: true
   search_api_excerpt: true

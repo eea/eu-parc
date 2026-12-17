@@ -23,7 +23,7 @@ dependencies:
     - link
     - paragraphs
     - select2
-    - text
+    - text_with_summary
 id: node.chemical.default
 targetEntityType: node
 bundle: chemical
