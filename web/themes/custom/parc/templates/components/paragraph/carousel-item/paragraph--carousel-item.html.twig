@@ -64,7 +64,11 @@
     <div class="background-color"></div>
   {% endif %}
 
-  {% if video %}
+  {% if video and video_is_image %}
+    <div class="carousel-item__video">
+      <img class="carousel-item__player" src="{{ video }}" alt="">
+    </div>
+  {% elseif video %}
     {# The poster is the video's first frame, shown until playback starts. #}
     <div class="carousel-item__video">
       <video

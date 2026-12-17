@@ -977,6 +977,9 @@ function parc_preprocess_paragraph__carousel_item(array &$variables) {
   // the template builds them from these values.
   $metadata = CacheableMetadata::createFromRenderArray($variables);
   $variables['video'] = parc_responsive_video_source($paragraph, 'field_video', $metadata);
+  // An image here is an animated GIF: served as is, since image styles would
+  // flatten it to its first frame.
+  $variables['video_is_image'] = $paragraph->get('field_video')->entity?->bundle() == 'image';
   $variables['poster'] = parc_responsive_video_source($paragraph, 'field_preview_image', $metadata);
   $metadata->applyTo($variables);
 
