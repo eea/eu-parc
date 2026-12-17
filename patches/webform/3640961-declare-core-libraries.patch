@@ -1,0 +1,372 @@
+diff --git a/modules/webform_bootstrap/tests/modules/webform_bootstrap_test_module/webform_bootstrap_test_module.libraries.yml b/modules/webform_bootstrap/tests/modules/webform_bootstrap_test_module/webform_bootstrap_test_module.libraries.yml
+index ece29e93c929b402677c0f2b4127bf4ce27b5198..6664921d9b7d9a5bee26addd140a85deef3d671e 100644
+--- a/modules/webform_bootstrap/tests/modules/webform_bootstrap_test_module/webform_bootstrap_test_module.libraries.yml
++++ b/modules/webform_bootstrap/tests/modules/webform_bootstrap_test_module/webform_bootstrap_test_module.libraries.yml
+@@ -4,3 +4,6 @@ webform_bootstrap_test_module:
+       css/webform_bootstrap_test_module.css: {}
+   js:
+     js/webform_bootstrap_test_module.js: {}
++  dependencies:
++    - core/jquery
++    - core/drupal
+diff --git a/modules/webform_bootstrap/webform_bootstrap.libraries.yml b/modules/webform_bootstrap/webform_bootstrap.libraries.yml
+index 77259f115a0e5ac284a0445b3d8007b213c53c4a..546e9a1777a05e65d19694029fd151c95205f242 100644
+--- a/modules/webform_bootstrap/webform_bootstrap.libraries.yml
++++ b/modules/webform_bootstrap/webform_bootstrap.libraries.yml
+@@ -5,4 +5,6 @@ webform_bootstrap:
+     theme:
+       css/webform_bootstrap.css: {}
+   dependencies:
++    - core/jquery
++    - core/drupal
+     - webform/webform.states
+diff --git a/modules/webform_clientside_validation/webform_clientside_validation.libraries.yml b/modules/webform_clientside_validation/webform_clientside_validation.libraries.yml
+index 6073b461e790aaa98a784b8be4ef2fdb30e78bba..0cd727a725b1cba19657a8423a488a9768a7c03a 100644
+--- a/modules/webform_clientside_validation/webform_clientside_validation.libraries.yml
++++ b/modules/webform_clientside_validation/webform_clientside_validation.libraries.yml
+@@ -2,6 +2,9 @@ webform_clientside_validation.novalidate:
+   js:
+     js/webform_clientside_validation.novalidate.js: {}
+   dependencies:
++    - core/jquery
++    - core/drupal
++    - core/once
+     - clientside_validation_jquery/cv.jquery.validate
+ 
+ webform_clientside_validation.ife:
+@@ -11,4 +14,7 @@ webform_clientside_validation.ife:
+     component:
+       css/webform_clientside_validation.ife.css: { }
+   dependencies:
++    - core/jquery
++    - core/drupalSettings
++    - core/once
+     - clientside_validation_jquery/cv.jquery.validate.ife
+diff --git a/modules/webform_jqueryui_buttons/webform_jqueryui_buttons.libraries.yml b/modules/webform_jqueryui_buttons/webform_jqueryui_buttons.libraries.yml
+index 5e01e7d569b651a38b25a11314bc653c894cc33e..24f0b26a25c572afe1f426a6b4d21e1b4bf5e4c4 100644
+--- a/modules/webform_jqueryui_buttons/webform_jqueryui_buttons.libraries.yml
++++ b/modules/webform_jqueryui_buttons/webform_jqueryui_buttons.libraries.yml
+@@ -2,5 +2,8 @@ webform_jqueryui_buttons.element:
+   js:
+     js/webform_jqueryui_buttons.element.js: {}
+   dependencies:
++    - core/jquery
++    - core/drupal
++    - core/once
+     - jquery_ui_button/button
+   deprecated: The "%library_id%" asset library is deprecated. jQueryUI is no longer maintained. See https://www.drupal.org/node/3064015
+diff --git a/modules/webform_jqueryui_datepicker/webform_jqueryui_datepicker.libraries.yml b/modules/webform_jqueryui_datepicker/webform_jqueryui_datepicker.libraries.yml
+index ec85876feacbf59fbb6636a21a564cd1efe9b006..061b100884d11cfde9ca15c2b522fae7fe82f730 100644
+--- a/modules/webform_jqueryui_datepicker/webform_jqueryui_datepicker.libraries.yml
++++ b/modules/webform_jqueryui_datepicker/webform_jqueryui_datepicker.libraries.yml
+@@ -5,6 +5,7 @@ webform_jqueryui_datepicker.element:
+   js:
+     js/webform_jqueryui_datepicker.element.js: {}
+   dependencies:
++    - core/drupal
+     - core/drupalSettings
+     - core/drupal.date
+     - core/jquery
+diff --git a/modules/webform_share/webform_share.libraries.yml b/modules/webform_share/webform_share.libraries.yml
+index 63d43c09a14ebe420ccbe7735420be09636513d0..055cc136d50be6b1e60f43fdc0bcb0474a2c219d 100644
+--- a/modules/webform_share/webform_share.libraries.yml
++++ b/modules/webform_share/webform_share.libraries.yml
+@@ -6,6 +6,8 @@ webform_share.admin:
+     js/webform_share.admin.js: {}
+   dependencies:
+     - core/jquery
++    - core/drupal
++    - core/once
+     - core/drupal.announce
+ 
+ webform_share.page:
+diff --git a/modules/webform_ui/webform_ui.libraries.yml b/modules/webform_ui/webform_ui.libraries.yml
+index f8443abf48c174f5fa141038c0e20c3e3835dba5..a114c42ee4e95a528f89e405f011b1ea990ddf8f 100644
+--- a/modules/webform_ui/webform_ui.libraries.yml
++++ b/modules/webform_ui/webform_ui.libraries.yml
+@@ -4,3 +4,8 @@ webform_ui:
+       css/webform_ui.module.css: {}
+   js:
+     js/webform_ui.js: {}
++  dependencies:
++    - core/jquery
++    - core/drupal
++    - core/drupalSettings
++    - core/once
+diff --git a/webform.libraries.yml b/webform.libraries.yml
+index ac30e45f265f1d54b4d46de191a77febaa576459..26a94b4310696f3f69c82a304cd7fe7ff70d5fe6 100644
+--- a/webform.libraries.yml
++++ b/webform.libraries.yml
+@@ -9,6 +9,8 @@ webform.admin:
+   dependencies:
+     - core/jquery
+     - core/drupal
++    - core/once
++    - core/drupal.debounce
+     - webform/webform.form
+     - webform/webform.filter
+     - webform/webform.xss
+@@ -23,6 +25,7 @@ webform.filter:
+   dependencies:
+     - core/jquery
+     - core/drupal
++    - core/once
+     - core/drupal.announce
+     - core/drupal.debounce
+ 
+@@ -40,6 +43,10 @@ webform.admin.dialog:
+   js:
+     js/webform.admin.js: {}
+   dependencies:
++    - core/jquery
++    - core/drupal
++    - core/once
++    - core/drupal.debounce
+     - core/drupal.dialog.ajax
+     - webform/drupal.dialog
+     - webform/webform.ajax
+@@ -59,18 +66,27 @@ webform.admin.dropbutton:
+   js:
+     js/webform.admin.dropbutton.js: {}
+   dependencies:
++    - core/jquery
++    - core/drupal
++    - core/once
+     - core/drupal.dropbutton
+ 
+ webform.admin.machine-name:
+   js:
+     js/webform.admin.machine-name.js: {}
+   dependencies:
++    - core/jquery
++    - core/drupal
++    - core/once
+     - core/drupal.machine-name
+ 
+ webform.admin.off_canvas:
+   js:
+     js/webform.admin.off-canvas.js: {}
+   dependencies:
++    - core/jquery
++    - core/drupal
++    - core/once
+     - core/drupal.debounce
+     - core/drupal.dialog.off_canvas
+ 
+@@ -86,6 +102,8 @@ webform.admin.tabledrag:
+   js:
+     js/webform.admin.tabledrag.js: {}
+   dependencies:
++    - core/jquery
++    - core/drupal
+     - core/drupal.tabledrag
+ 
+ webform.admin.toolbar:
+@@ -134,6 +152,9 @@ webform.announce:
+ webform.behaviors:
+   js:
+     js/webform.behaviors.js: {}
++  dependencies:
++    - core/jquery
++    - core/drupal
+ 
+ # Block.
+ 
+@@ -141,6 +162,8 @@ webform.block:
+   js:
+     js/webform.block.js: {}
+   dependencies:
++    - core/jquery
++    - core/drupal
+     - webform/webform.element.codemirror.yaml
+     - webform/webform.element.select2
+ 
+@@ -182,6 +205,10 @@ webform.dialog:
+   js:
+     js/webform.dialog.js: {}
+   dependencies:
++    - core/jquery
++    - core/drupal
++    - core/drupalSettings
++    - core/once
+     - core/drupal.dialog.ajax
+     - webform/drupal.dialog
+ 
+@@ -189,6 +216,9 @@ drupal.dialog:
+   js:
+     js/webform.drupal.dialog.js: {}
+   dependencies:
++    - core/jquery
++    - core/drupal
++    - core/once
+     - core/drupal.dialog
+     - core/tabbable
+ 
+@@ -200,6 +230,10 @@ webform.help:
+       css/webform.help.css: {}
+   js:
+     js/webform.help.js: {}
++  dependencies:
++    - core/jquery
++    - core/drupal
++    - core/once
+ 
+ webform.help.support:
+   css:
+@@ -274,6 +308,9 @@ webform.states:
+   js:
+     js/webform.states.js: {}
+   dependencies:
++    - core/jquery
++    - core/drupal
++    - core/once
+     - webform/webform.behaviors
+     - core/drupal.states
+ 
+@@ -472,6 +509,9 @@ webform.element.codemirror:
+   js:
+     js/webform.element.codemirror.js: { weight: -1 }
+   dependencies:
++    - core/jquery
++    - core/drupal
++    - core/once
+     - core/tabbable
+ 
+ webform.element.codemirror.text:
+@@ -521,6 +561,9 @@ webform.element.color:
+   js:
+     js/webform.element.color.js: {}
+   dependencies:
++    - core/jquery
++    - core/drupal
++    - core/once
+     - webform/webform.element.inputmask
+ 
+ webform.element.composite:
+@@ -542,6 +585,7 @@ webform.element.computed:
+     js/webform.element.computed.js: {}
+   dependencies:
+     - core/jquery
++    - core/drupal
+     - core/once
+     - webform/webform.announce
+ 
+@@ -677,6 +721,9 @@ webform.element.likert:
+   css:
+     component:
+       css/webform.element.likert.css: {}
++  dependencies:
++    - core/jquery
++    - core/drupal
+ 
+ webform.element.managed_file:
+   css:
+@@ -717,6 +764,10 @@ webform.element.multiple:
+       css/webform.element.multiple.css: {}
+   js:
+     js/webform.element.multiple.js: {}
++  dependencies:
++    - core/jquery
++    - core/drupal
++    - core/once
+ 
+ webform.element.options:
+   css:
+@@ -724,6 +775,9 @@ webform.element.options:
+       css/webform.element.options.css: {}
+   js:
+     js/webform.element.options.js: {}
++  dependencies:
++    - core/jquery
++    - core/drupal
+ 
+ webform.element.options.admin:
+   css:
+@@ -753,6 +807,10 @@ webform.element.range:
+       css/webform.element.range.css: {}
+   js:
+     js/webform.element.range.js: {}
++  dependencies:
++    - core/jquery
++    - core/drupal
++    - core/once
+ 
+ webform.element.rating:
+   css:
+@@ -761,6 +819,9 @@ webform.element.rating:
+   js:
+     js/webform.element.rating.js: {}
+   dependencies:
++    - core/jquery
++    - core/drupal
++    - core/once
+     - webform/libraries.jquery.rateit
+ 
+ webform.element.roles:
+@@ -803,7 +864,9 @@ webform.element.signature:
+   js:
+     js/webform.element.signature.js: {}
+   dependencies:
++    - core/jquery
+     - core/drupal
++    - core/once
+     - core/drupal.debounce
+     - webform/libraries.signature_pad
+ 
+@@ -815,6 +878,7 @@ webform.element.states:
+     js/webform.element.states.js: {}
+   dependencies:
+     - core/drupal
++    - core/drupalSettings
+     - core/drupal.autocomplete
+     - core/jquery
+     - core/once
+@@ -824,6 +888,7 @@ webform.element.telephone:
+     js/webform.element.telephone.js: {}
+   dependencies:
+     - core/drupal
++    - core/drupalSettings
+     - core/jquery
+     - core/once
+     - webform/libraries.jquery.intl-tel-input
+@@ -851,6 +916,10 @@ webform.element.text_format:
+       css/webform.element.text_format.css: {}
+   js:
+     js/webform.element.text_format.js: {}
++  dependencies:
++    - core/jquery
++    - core/drupal
++    - core/once
+ 
+ webform.element.table:
+   css:
+@@ -863,6 +932,10 @@ webform.element.tableselect:
+   css:
+     component:
+       css/webform.element.tableselect.css: {}
++  dependencies:
++    - core/jquery
++    - core/drupal
++    - core/once
+ 
+ webform.element.tableselect_sort:
+   css:
+@@ -873,7 +946,9 @@ webform.element.time:
+   js:
+     js/webform.element.time.js: {}
+   dependencies:
++    - core/jquery
+     - core/drupal
++    - core/once
+     - webform/libraries.jquery.timepicker
+ 
+ webform.element.video_file:
+@@ -901,6 +976,8 @@ imce.input:
+   js:
+     js/webform.imce.js: {}
+   dependencies:
++    - core/jquery
++    - core/drupal
+     - imce/drupal.imce.input
+ 
+ 

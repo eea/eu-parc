@@ -44,6 +44,8 @@ props:
 libraryOverrides:
   dependencies:
     - core/drupal
+    - core/drupalSettings
+    - core/jquery
     - core/once
   js:
     parc-relations.js: {}
