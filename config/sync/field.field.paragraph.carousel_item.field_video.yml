@@ -4,14 +4,15 @@ status: true
 dependencies:
   config:
     - field.storage.paragraph.field_video
+    - media.type.image
     - media.type.video
     - paragraphs.paragraphs_type.carousel_item
 id: paragraph.carousel_item.field_video
 field_name: field_video
 entity_type: paragraph
 bundle: carousel_item
-label: Video
-description: 'Plays muted and looped. Takes the place of the images.'
+label: 'Video or GIF'
+description: 'A video plays muted and looped. A GIF is used as uploaded, without resizing. Either takes the place of the images.'
 required: false
 translatable: true
 default_value: {  }
@@ -20,6 +21,7 @@ settings:
   handler: 'default:media'
   handler_settings:
     target_bundles:
+      image: image
       video: video
     sort:
       field: _none

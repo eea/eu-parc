@@ -13,7 +13,6 @@ use Drupal\Core\Session\AccountInterface;
 use Drupal\Core\Url;
 use Drupal\file\Entity\File;
 use Drupal\node\Entity\Node;
-use Drupal\menu_link_content\MenuLinkContentInterface;
 use Drupal\parc_core\ParcCoreViews;
 use Drupal\views\ViewExecutable;
 use Drupal\views\Plugin\views\query\QueryPluginBase;
@@ -134,53 +133,20 @@ function parc_core_theme() {
 }
 
 /**
- * Implements hook_preprocess_page().
- */
-function parc_core_preprocess_page(&$variables) {
-  $node = $variables['node'] ?? NULL;
-  if ($node instanceof Node) {
-    $variables['#attached']['library'][] = 'parc_core/ajax_links';
-  }
-}
-
-/**
  * Implements template_preprocess_menu().
  */
 function parc_core_preprocess_menu(&$variables) {
   // Hide links to news/events terms if there are no nodes
   // tagged with them.
   if ($variables['menu_name'] == 'main') {
-    // The links need to appear again if a tag is added to a node.
-    $variables['#cache']['tags'][] = 'node_list';
+    // The links need to appear again when a node of these bundles is tagged
+    // with their term: see _parc_core_preprocess_menu_alter_category_links().
+    foreach (['events', 'deliverables', 'thematic_areas', 'article', 'resource'] as $bundle) {
+      $variables['#cache']['tags'][] = "node_list:$bundle";
+    }
     $items = &$variables['items'];
     _parc_core_preprocess_menu_alter_category_links($items);
     _parc_core_preprocess_menu_publication_year_links($items);
-  }
-
-  $items = $variables['items'];
-  foreach ($items as $item) {
-    /** @var \Drupal\Core\Menu\MenuLinkInterface $menu_link */
-    $menu_link = $item['original_link'] ?? NULL;
-    if (!empty($menu_link)) {
-      $options = ($menu_link instanceof MenuLinkContentInterface) ?
-        $menu_link->link->first()->options : $menu_link->getOptions();
-      if (!empty($options['attributes']['data-enable-ajax']) &&
-        $options['attributes']['data-enable-ajax'] == 'true') {
-        if ('entity.node.canonical' == $menu_link->getRouteName()) {
-          $params = $menu_link->getRouteParameters();
-          $nid = $params['node'];
-        }
-        // Set ajax link attributes.
-        $attributes = [
-          'class' => 'ajax-link',
-          'data-ajax-link-after-execution' => 'false',
-          'data-ajax-link-selector' => '.node--basic-page--compact',
-          'data-ajax-link-history' => 1,
-          'nid' => $nid ?? NULL,
-        ] + $options['attributes'];
-        $item['url']->setOption('attributes', $attributes);
-      }
-    }
   }
 }
 
@@ -426,6 +392,9 @@ function parc_core_metatags_alter(array &$metatags, array &$context) {
         if (!empty($queryParameters['publication-anchor'])) {
           $nid = $queryParameters['publication-anchor'];
           $node = Node::load($nid);
+          if (!$node?->access('view')) {
+            return;
+          }
           $image_full_url = '';
           $body = '';
           $title = '';
@@ -906,14 +875,7 @@ function parc_core_preprocess_node(&$variables) {
 
   if ($variables['view_mode'] == 'full' || $node->bundle() == 'chemical') {
     if ($node->hasField('field_survey') && !$node->get('field_survey')->isEmpty()) {
-      $variables['#cache']['max-age'] = 0;
-
-      /** @var \Drupal\parc_core\Form\SurveyForm $form_object */
-      $form_object = \Drupal::service('class_resolver')->getInstanceFromDefinition(SurveyForm::class);
-      $form_id = 'eu_parc_survey_form_' . $node->getEntityTypeId() . '_' . $node->id();
-      $form_object->setFormId($form_id);
-
-      $variables['survey_form'] = \Drupal::formBuilder()->getForm($form_object, $node);
+      $variables['survey_form'] = SurveyForm::placeholder($node);
     }
   }
 }
@@ -925,14 +887,7 @@ function parc_core_preprocess_taxonomy_term(&$variables) {
   if ($variables['view_mode'] == 'full') {
     $term = $variables['term'];
     if ($term instanceof TermInterface && $term->hasField('field_survey') && !$term->get('field_survey')->isEmpty()) {
-      $variables['#cache']['max-age'] = 0;
-
-      /** @var \Drupal\parc_core\Form\SurveyForm $form_object */
-      $form_object = \Drupal::service('class_resolver')->getInstanceFromDefinition(SurveyForm::class);
-      $form_id = 'eu_parc_survey_form_' . $term->getEntityTypeId() . '_' . $term->id();
-      $form_object->setFormId($form_id);
-
-      $variables['survey_form'] = \Drupal::formBuilder()->getForm($form_object, $term);
+      $variables['survey_form'] = SurveyForm::placeholder($term);
     }
   }
 }

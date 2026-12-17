@@ -349,9 +349,11 @@ function parc_preprocess_facets_result_item(&$variables) {
 
   $text = $variables['value'];
   if (str_contains($text, 'PM10') || str_contains($text, 'PM2.5')) {
-    $text = str_replace('PM10', 'PM<sub>10</sub>', $text);
-    $text = str_replace('PM2.5', 'PM<sub>2.5</sub>', $text);
-    $variables['value'] = Markup::create($text);
+    $variables['value'] = Markup::create(str_replace(
+      ['PM10', 'PM2.5'],
+      ['PM<sub>10</sub>', 'PM<sub>2.5</sub>'],
+      Html::escape($text),
+    ));
   }
 }
 
@@ -975,6 +977,9 @@ function parc_preprocess_paragraph__carousel_item(array &$variables) {
   // the template builds them from these values.
   $metadata = CacheableMetadata::createFromRenderArray($variables);
   $variables['video'] = parc_responsive_video_source($paragraph, 'field_video', $metadata);
+  // An image here is an animated GIF: served as is, since image styles would
+  // flatten it to its first frame.
+  $variables['video_is_image'] = $paragraph->get('field_video')->entity?->bundle() == 'image';
   $variables['poster'] = parc_responsive_video_source($paragraph, 'field_preview_image', $metadata);
   $metadata->applyTo($variables);
 
@@ -1333,7 +1338,9 @@ function parc_preprocess_paragraph__chapter_title(&$variables) {
   $title = $paragraph->get('field_short_title')->value ?? $paragraph->get('field_title')->value;
   $long_title = $paragraph->get('field_title')->value;
   $syllable = new Syllable('en-gb');
-  $variables['long_title'] = $syllable->hyphenateText(strip_tags($long_title));
+  // Syllable inserts &shy; entities: keep them, escape the rest.
+  $hyphenated = Html::escape($syllable->hyphenateText(strip_tags($long_title)));
+  $variables['long_title'] = Markup::create(str_replace('&amp;shy;', '&shy;', $hyphenated));
   $variables['title_id'] = Html::getId($title);
 }
 

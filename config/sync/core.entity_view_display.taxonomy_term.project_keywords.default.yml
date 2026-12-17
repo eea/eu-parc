@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - field.field.taxonomy_term.project_keywords.field_color
+    - field.field.taxonomy_term.project_keywords.field_main_theme
     - field.field.taxonomy_term.project_keywords.rabbit_hole__settings
     - taxonomy.vocabulary.project_keywords
   module:
@@ -31,5 +32,6 @@ content:
     weight: 2
     region: content
 hidden:
+  field_main_theme: true
   rabbit_hole__settings: true
   search_api_excerpt: true

@@ -5,6 +5,8 @@ dependencies:
   config:
     - field.storage.paragraph.field_carousel_width
     - paragraphs.paragraphs_type.media_carousel
+  module:
+    - options
 id: paragraph.media_carousel.field_carousel_width
 field_name: field_carousel_width
 entity_type: paragraph

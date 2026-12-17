@@ -25,6 +25,7 @@ dependencies:
     - path
     - select2
     - text
+    - text_with_summary
 id: node.institution.default
 targetEntityType: node
 bundle: institution

@@ -11,7 +11,7 @@ dependencies:
     - node.type.resource
   module:
     - datetime
-    - text
+    - text_with_summary
     - user
 id: node.resource.teaser
 targetEntityType: node

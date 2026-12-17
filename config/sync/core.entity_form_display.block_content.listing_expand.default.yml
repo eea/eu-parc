@@ -11,7 +11,7 @@ dependencies:
     - field.field.block_content.listing_expand.field_title
   module:
     - media_library
-    - text
+    - text_with_summary
 id: block_content.listing_expand.default
 targetEntityType: block_content
 bundle: listing_expand

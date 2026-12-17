@@ -6,7 +6,7 @@ dependencies:
     - field.storage.node.body
     - node.type.press_release
   module:
-    - text
+    - text_with_summary
 id: node.press_release.body
 field_name: body
 entity_type: node

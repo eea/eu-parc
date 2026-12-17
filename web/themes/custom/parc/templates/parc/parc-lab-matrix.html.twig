@@ -20,7 +20,7 @@
           {% set prev_air = air_env %}
         </div>
         <div class="table-cell matrix-item {% if loop.last and last_air %}last{% endif %}">
-          {{ substance_group|replace({'PM10': 'PM<sub>10</sub>', 'PM2.5': 'PM<sub>2.5</sub>'})|raw }}
+          {{ substance_group|e|replace({'PM10': 'PM<sub>10</sub>', 'PM2.5': 'PM<sub>2.5</sub>'})|raw }}
         </div>
         <div class="table-cell {% if loop.last and last_air %}last{% endif %} substances">
           {% for matrix, qualified in matrices %}
@@ -44,7 +44,7 @@
                 </div>
               {% endif %}
               <div class="substance">
-                {{ matrix|replace({'PM10': 'PM<sub>10</sub>', 'PM2.5': 'PM<sub>2.5</sub>'})|raw }}
+                {{ matrix|e|replace({'PM10': 'PM<sub>10</sub>', 'PM2.5': 'PM<sub>2.5</sub>'})|raw }}
               </div>
             </div>
           {% endfor %}

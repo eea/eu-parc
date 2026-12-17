@@ -2,16 +2,19 @@
 
 namespace Drupal\parc_core\Form;
 
+use Drupal\Component\Utility\Html;
+use Drupal\Core\Entity\EntityInterface;
 use Drupal\Core\Form\FormBase;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Render\Markup;
+use Drupal\Core\Security\TrustedCallbackInterface;
 use Drupal\votingapi\Entity\Vote;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * The survey form.
  */
-class SurveyForm extends FormBase {
+class SurveyForm extends FormBase implements TrustedCallbackInterface {
 
   /**
    * The current node/term.
@@ -59,6 +62,43 @@ class SurveyForm extends FormBase {
     }
 
     return 'eu_parc_survey_form';
+  }
+
+  /**
+   * Returns the survey of an entity as a placeholder.
+   *
+   * What the form shows depends on the visitor's IP address: it is rendered on
+   * every request, while the page around it stays cacheable.
+   */
+  public static function placeholder(EntityInterface $entity): array {
+    return [
+      '#lazy_builder' => [static::class . '::lazyBuild', [
+        $entity->getEntityTypeId(),
+        $entity->id(),
+      ]],
+      '#create_placeholder' => TRUE,
+    ];
+  }
+
+  /**
+   * Lazy builder for the survey form.
+   */
+  public static function lazyBuild(string $entity_type, string $entity_id): array {
+    // The internal page cache ignores max-age.
+    \Drupal::service('page_cache_kill_switch')->trigger();
+    $entity = \Drupal::entityTypeManager()->getStorage($entity_type)->load($entity_id);
+    $form_object = \Drupal::classResolver(static::class);
+    $form_object->setFormId("eu_parc_survey_form_{$entity_type}_{$entity_id}");
+    $form = \Drupal::formBuilder()->getForm($form_object, $entity);
+    $form['#cache']['max-age'] = 0;
+    return $form;
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public static function trustedCallbacks() {
+    return ['lazyBuild'];
   }
 
   /**
@@ -296,6 +336,7 @@ class SurveyForm extends FormBase {
       if ($entity) {
         $wrapper_id .= '-' . $entity->getEntityTypeId() . '-' . $entity->id();
       }
+      $color = Html::escape($color);
       $form['#prefix'] = Markup::create("<div class=\"survey-form-wrapper $color_class\" style=\"--survey-color: $color;\" id=\"$wrapper_id\">");
       $form['#suffix'] = '</div>';
     }

@@ -11,6 +11,7 @@ dependencies:
     - field.field.node.institution.field_coordinates
     - field.field.node.institution.field_country
     - field.field.node.institution.field_institution_roles
+    - field.field.node.institution.field_main_theme
     - field.field.node.institution.field_media_image
     - field.field.node.institution.field_nhcp_email
     - field.field.node.institution.field_nhcp_name
@@ -117,6 +118,7 @@ hidden:
   addtoany: true
   field_abbreviation: true
   field_coordinates: true
+  field_main_theme: true
   field_original_abbreviation: true
   links: true
   search_api_excerpt: true

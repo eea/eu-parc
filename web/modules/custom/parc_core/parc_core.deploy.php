@@ -2842,3 +2842,24 @@ function parc_core_deploy_header_vimeo_link() {
   $block->set('body', $body);
   $block->save();
 }
+
+/**
+ * Remove the data-enable-ajax attribute of the removed ajax links.
+ */
+function parc_core_deploy_remove_ajax_link_attribute() {
+  $storage = \Drupal::entityTypeManager()->getStorage('menu_link_content');
+  $ids = $storage->getQuery()
+    ->accessCheck(FALSE)
+    ->condition('link.options', '%data-enable-ajax%', 'LIKE')
+    ->execute();
+  foreach ($storage->loadMultiple($ids) as $link) {
+    $options = $link->link->first()->options;
+    unset($options['attributes']['data-enable-ajax']);
+    if (empty($options['attributes'])) {
+      unset($options['attributes']);
+    }
+    $link->link->first()->options = $options;
+    $link->save();
+  }
+  return t('@count menu links updated.', ['@count' => count($ids)]);
+}

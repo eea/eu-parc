@@ -1,0 +1,23 @@
+uuid: 4c4bde26-6fb4-476c-8503-2870a634fd21
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.chemicals_studies_chart.field_image
+    - paragraphs.paragraphs_type.chemicals_studies_chart
+id: paragraph.chemicals_studies_chart.default
+targetEntityType: paragraph
+bundle: chemicals_studies_chart
+mode: default
+content:
+  field_image:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  search_api_excerpt: true

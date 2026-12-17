@@ -10,7 +10,7 @@ dependencies:
     - field.field.node.thematic_areas.field_survey
     - node.type.thematic_areas
   module:
-    - text
+    - text_with_summary
     - user
 id: node.thematic_areas.teaser
 targetEntityType: node

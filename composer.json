@@ -64,11 +64,10 @@
         "drupal/color_field": "^3.0",
         "drupal/colorbox": "^2.1",
         "drupal/conditional_fields": "^4.0@alpha",
-        "drupal/core-composer-scaffold": "11.4.14",
-        "drupal/core-project-message": "11.4.14",
-        "drupal/core-recommended": "11.4.14",
+        "drupal/core-composer-scaffold": "11.5.1",
+        "drupal/core-project-message": "11.5.1",
+        "drupal/core-recommended": "11.5.1",
         "drupal/ctools": "^4.0",
-        "drupal/devel": "^5.2",
         "drupal/draggableviews": "^2.1",
         "drupal/easy_breadcrumb": "^2.0",
         "drupal/edw_healthcheck": "^1.20",
@@ -240,7 +239,7 @@
                 "#3368736 - 'no config schema' Error after update to Drupal 10.1.0": "patches/ckeditor5_font/error-after-drupal-10.1.0-3368736-19.patch"
             },
             "drupal/core": {
-                "#2769407 - Views UI should offer a 'Treat NULL values as FALSE' on boolean field filtering to expose the already existing code path for handling this": "patches/core/2769407-D11.3.x-116-reroll-11.4.patch",
+                "#2769407 - Views UI should offer a 'Treat NULL values as FALSE' on boolean field filtering to expose the already existing code path for handling this": "patches/core/2769407-D11.3.x-116-reroll-11.5.patch",
                 "#2842858 - Basic Auth module conflicts with server-level \"Site Lock\" implementations": "patches/core/basic_auth_route_check.patch"
             },
             "drupal/conditional_fields": {
@@ -280,6 +279,7 @@
         }
     },
     "require-dev": {
+        "drupal/devel": "^5.2",
         "drupal/stage_file_proxy": "^3.1"
     },
     "scripts": {

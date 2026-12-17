@@ -19,8 +19,6 @@ dependencies:
     - entity_reference_revisions
     - image_field_caption
     - metatag
-    - parc_core
-    - text
     - user
 _core:
   default_config_hash: 7fb0j9HnIXfP9ndewzgPPzzeX_SV532wuYpkscrCMCk

@@ -94,6 +94,7 @@ module:
   mysql: 0
   node: 0
   options: 0
+  page_cache: 0
   parc_core: 0
   parc_mind_map: 0
   parc_zenodo_api: 0
@@ -129,6 +130,7 @@ module:
   taxonomy_machine_name: 0
   taxonomy_menu: 0
   text: 0
+  text_with_summary: 0
   token: 0
   toolbar: 0
   tour: 0

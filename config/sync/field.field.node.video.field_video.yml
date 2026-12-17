@@ -7,8 +7,6 @@ dependencies:
     - media.type.remote_video
     - media.type.video
     - node.type.video
-  module:
-    - media
 id: node.video.field_video
 field_name: field_video
 entity_type: node

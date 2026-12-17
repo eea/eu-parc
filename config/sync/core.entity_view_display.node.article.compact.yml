@@ -20,8 +20,6 @@ dependencies:
     - entity_reference_revisions
     - image_field_caption
     - layout_builder
-    - parc_core
-    - text
     - user
 third_party_settings:
   layout_builder:

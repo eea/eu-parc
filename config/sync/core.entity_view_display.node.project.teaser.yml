@@ -7,7 +7,9 @@ dependencies:
     - field.field.node.project.body
     - field.field.node.project.field_audio_file
     - field.field.node.project.field_date_range
+    - field.field.node.project.field_main_theme
     - field.field.node.project.field_partners
+    - field.field.node.project.field_policy
     - field.field.node.project.field_project_abbreviation
     - field.field.node.project.field_project_contacts
     - field.field.node.project.field_project_keywords
@@ -107,6 +109,8 @@ content:
 hidden:
   addtoany: true
   field_audio_file: true
+  field_main_theme: true
+  field_policy: true
   field_related_projects: true
   field_related_publications: true
   field_show_link: true

@@ -2,8 +2,8 @@ uuid: 88b409c9-657a-48ea-b643-d2599e0be184
 langcode: en
 status: true
 dependencies:
-  config:
-    - system.menu.main
+  module:
+    - menu_link_content
 id: menu_link_content.main.default
 targetEntityType: menu_link_content
 bundle: main

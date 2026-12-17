@@ -8,7 +8,6 @@ dependencies:
     - taxonomy.vocabulary.news_category
   module:
     - color_field
-    - media_library
     - path
     - text
 id: taxonomy_term.news_category.default

@@ -1,5 +1,5 @@
 {
-    "_hash": "2cfb6c1d8e7184be3d1ca2aaf1980e92a4214e4340d092232b36e4efcd4bf298",
+    "_hash": "75fba2390ead0f12725c1a66d923de1d9b80b8966596f57fdc1e3134b28900ab",
     "patches": {
         "drupal/color_field": [
             {
@@ -61,8 +61,8 @@
             {
                 "package": "drupal/core",
                 "description": "#2769407 - Views UI should offer a 'Treat NULL values as FALSE' on boolean field filtering to expose the already existing code path for handling this",
-                "url": "patches/core/2769407-D11.3.x-116-reroll-11.4.patch",
-                "sha256": "f596732773a07aca8e6910d90e392cd9356e5ac14a0774bda29313bc110d8dbe",
+                "url": "patches/core/2769407-D11.3.x-116-reroll-11.5.patch",
+                "sha256": "db37f41db637edb4202f3249dec9ef636bc0d81c3fd421a00b04384c9ff8a595",
                 "depth": 2,
                 "extra": {
                     "provenance": "root"

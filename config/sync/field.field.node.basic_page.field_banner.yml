@@ -7,7 +7,7 @@ dependencies:
     - media.type.image
     - node.type.basic_page
   content:
-    - 'media:image:ad776013-14da-4a86-ab4f-0c0ef3cecff4'
+    - 'media:image:67db440f-2181-4526-8e7e-ad1633ce9c56'
 id: node.basic_page.field_banner
 field_name: field_banner
 entity_type: node

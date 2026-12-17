@@ -12,7 +12,7 @@ dependencies:
     - node.type.video
   module:
     - media_library
-    - text
+    - text_with_summary
 id: node.video.default
 targetEntityType: node
 bundle: video

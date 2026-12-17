@@ -7,7 +7,7 @@ dependencies:
     - node.type.documentation
   module:
     - path
-    - text
+    - text_with_summary
 id: node.documentation.default
 targetEntityType: node
 bundle: documentation

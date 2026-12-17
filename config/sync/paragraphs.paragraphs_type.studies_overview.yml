@@ -1,0 +1,10 @@
+uuid: f9b81d7c-4a08-4038-a45f-2f54846931a8
+langcode: en
+status: true
+dependencies: {  }
+id: studies_overview
+label: 'Studies overview'
+icon_uuid: null
+icon_default: null
+description: 'Interactive chart of the PARC Aligned Studies participants.'
+behavior_plugins: {  }

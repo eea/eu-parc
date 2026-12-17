@@ -1,11 +1,3 @@
-ajax_links:
-  js:
-    js/ajax-links.js: {}
-  dependencies:
-    - core/jquery
-    - core/drupal.ajax
-    - core/once
-
 edit_node_event:
   css:
     component:

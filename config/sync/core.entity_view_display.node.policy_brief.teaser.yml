@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - core.entity_view_mode.node.teaser
+    - field.field.node.policy_brief.body
     - field.field.node.policy_brief.field_d_date
     - field.field.node.policy_brief.field_media
     - node.type.policy_brief

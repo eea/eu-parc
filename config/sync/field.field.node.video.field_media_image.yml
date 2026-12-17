@@ -6,8 +6,6 @@ dependencies:
     - field.storage.node.field_media_image
     - media.type.image
     - node.type.video
-  module:
-    - media
 id: node.video.field_media_image
 field_name: field_media_image
 entity_type: node

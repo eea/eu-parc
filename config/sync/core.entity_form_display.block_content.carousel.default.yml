@@ -9,7 +9,6 @@ dependencies:
     - field.field.block_content.carousel.field_hero_carousel
     - field.field.block_content.carousel.field_paragraphs
   module:
-    - options
     - paragraphs
 id: block_content.carousel.default
 targetEntityType: block_content

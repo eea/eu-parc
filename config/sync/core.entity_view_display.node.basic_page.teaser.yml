@@ -17,7 +17,7 @@ dependencies:
     - field.field.node.basic_page.rabbit_hole__settings
     - node.type.basic_page
   module:
-    - text
+    - text_with_summary
     - user
 id: node.basic_page.teaser
 targetEntityType: node
